@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>零番線　PLATFORM 0｜Possibility Games</title>
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}body{margin:0;background:#061014;color:#e3eae6;font:15px system-ui;overflow:hidden}#canvas{display:block;outline:none;width:100vw;height:100vh;height:100dvh}#load,#portrait{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:20px;background:radial-gradient(ellipse at 50% 10%,#1a343b,#050b0f 78%);text-align:center;padding:6vw}#portrait{display:none;z-index:5}h1{font:clamp(38px,10vh,88px) serif;letter-spacing:.18em;margin:0}h1:first-letter{color:#fa6548}small{letter-spacing:.3em;color:#9eb6b5;font:12px monospace;letter-spacing:.3em}progress{height:5px;width: min(70vw,330px);accent-color:#e98859}#fs{position:fixed;z-index:4;bottom:max(3px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.1em;color:#eaf2f1;background:#09151daa;border:1px solid #9fbdbd66;border-radius:20px;padding:5px 12px}#info{max-width:90vw;overflow-wrap:anywhere;white-space:pre-wrap}#load[hidden]{display:none}@media(orientation:portrait){#portrait{display:grid}}@media(display-mode:fullscreen){#fs{display:none}}
+</style></head>
+<body><canvas id="canvas" tabindex="0">WebGL 2 対応ブラウザが必要です。</canvas>
+<div id="load"><small>POSSIBILITY GAMES</small><h1>零番線</h1><progress id="meter"></progress><div id="info">御影駅を読み込み中…</div></div>
+<div id="portrait"><small>PLATFORM 0</small><h1>零番線</h1><div>画面を横向きにしてください</div><small>自動回転をオンにしてプレイ</small></div>
+<button id="fs" hidden>全画面</button>
+<script src="index.js"></script>
+<script>
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3403992,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const engine=new Engine(config),get=id=>document.getElementById(id);
+const root=document.documentElement;
+if(root.requestFullscreen||root.webkitRequestFullscreen)get("fs").hidden=false;
+get("fs").onclick=async()=>{
+ try{await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);await screen.orientation?.lock?.("landscape")}catch{}
+ get("canvas").focus();
+};
+document.addEventListener("contextmenu",e=>e.preventDefault());
+function fail(e){get("info").textContent="起動できませんでした。WebGL 2 対応のブラウザで開いてください。\n"+String(e);get("meter").hidden=true}
+if(Engine.getMissingFeatures({threads:false}).length)fail(Engine.getMissingFeatures({threads:false}).join(" / "));
+else engine.startGame({onProgress:(n,m)=>{if(m>0){get("meter").value=n/m;get("info").textContent=n>=m?"御影駅を準備中…":"読み込み中　"+Math.floor(n/m*100)+"%"}}}).then(()=>{get("load").hidden=true;get("canvas").focus()}).catch(fail);
+</script></body></html>
+
