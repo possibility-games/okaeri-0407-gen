@@ -1,0 +1,417 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>おかえりなさい。｜407号室</title>
+<link rel="preload" href="night.png" as="image"><style>
+#scene.monster{background-image:url(night.png);background-size:300% 200%;filter:brightness(1.13) contrast(1.05)}
+#scene.m6{background-position:0 0}#scene.m7{background-position:50% 0}#scene.m8{background-position:100% 0}
+#scene.m9{background-position:0 100%}#scene.m10{background-position:50% 100%}#scene.m11{background-position:100% 100%}
+#app #scene.monster{animation:none}
+@media(prefers-reduced-motion:reduce){#scene{animation:none!important}}
+
+*{box-sizing:border-box}body{margin:0;background:#030708;color:#eef4ee;font:16px 'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP',serif;overflow:hidden}main{height:100dvh;min-height:340px;position:relative;isolation:isolate;overflow:hidden}#back,#scene,#grain,.shade,#view{position:absolute;inset:0;pointer-events:none}#back{background:url(people.png) left top/200% auto;filter:blur(20px) brightness(.32);transform:scale(1.15)}.pic{background-image:url(people.png);background-size:200% 200%;background-position:0 0}.p1{background-position:100% 0}.p2{background-position:0 100%}.p3{background-position:100% 100%}#scene{margin:auto;width:max(100vw,100dvh);height:max(100vw,100dvh);filter:brightness(.74);animation:drift 15s infinite alternate ease-in-out}@keyframes drift{to{transform:scale(1.045)}}.playing #scene{height:min(100vw,100dvh);width:min(100vw,100dvh);animation:none;filter:none;mask-image:linear-gradient(to right,transparent,black 14% 86%,transparent)}@media(max-aspect-ratio:1){.playing #scene{mask-image:linear-gradient(transparent,black 12% 88%,transparent);top:-12dvh}}.shade{background:radial-gradient(ellipse,#0001 22%,#0205078a 75%,#000d),linear-gradient(#0009,transparent 23%,transparent 52%,#020506eb 98%)}.playing .shade{background:linear-gradient(#010508bf,transparent 25%,transparent 55%,#010507ed 88%)}#grain{width:100%;height:100%;opacity:.105}main:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0002 0 1px,transparent 1px 4px);z-index:1}
+header,footer{position:absolute;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:center;font:13px monospace;letter-spacing:2px;z-index:3;text-shadow:0 1px 4px black}header{top:4dvh}footer{bottom:5dvh;color:#bfd1d1;font-size:12px}.dot{background:#ff3934;display:inline-block;width:9px;height:9px;border-radius:50%;box-shadow:0 0 10px red;margin-right:9px;animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.45}}button{touch-action:manipulation;color:inherit;cursor:pointer;background:#0b1417a8;font:inherit;border:1px solid #cededc90;padding:15px 26px;letter-spacing:.18em;transition:.18s}button:hover,button:focus-visible{background:#e4efe9;color:black}button:active{transform:scale(.96)}#audio{display:flex;gap:10px;align-items:center;font:12px monospace;letter-spacing:1px;padding:10px;border:none;background:none;color:white}svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5}#view{display:grid;place-items:center;text-align:center;z-index:2}#view button,#view section{pointer-events:auto}.home{margin-top:9dvh;text-shadow:0 3px 15px black}.tag{font:12px monospace;letter-spacing:.38em;color:#d1dbd8;display:flex;justify-content:center;align-items:center;gap:15px}.tag:before,.tag:after{content:'';width:46px;height:1px;background:#aab8b59c}h1{font-size:min(9.7vw,10dvh);letter-spacing:.12em;font-weight:500;white-space:nowrap;margin:3dvh 0 1.8dvh;text-shadow:2px 0 #99373380,-2px 0 #6eefff60,0 2px 18px #000;transform:translateX(.25em)}em{color:#ee453b;font-style:normal}.home p{font-size:clamp(13px,2.1dvh,19px);letter-spacing:.22em;margin:0 0 10dvh}.start{width:235px;padding:17px;background:#040909ad;border-color:#e9f1e6;box-shadow:0 0 25px #0005}.start svg{margin-right:18px}.aux{display:block;margin:15px auto 0;font-size:13px;padding:10px;border:0;background:none;color:#cfdbda}.aux:hover{background:#0008;color:white;text-decoration:underline}.panel{max-height:77dvh;overflow:auto;width:min(92vw,500px);padding:clamp(16px,4vw,34px);background:#070e10f5;border:1px solid #93acab65;box-shadow:0 10px 80px black}h2{letter-spacing:.16em;font-size:25px;font-weight:400;margin:16px 0}p{line-height:1.9;white-space:pre-line}.panel p{font-size:15px}.photos{display:flex;gap:10px;margin:22px 0;justify-content:center}.photos div{flex:1;max-width:124px}.photos i{display:block;aspect-ratio:1;margin-bottom:8px}.photos small{font:12px sans-serif;color:#abb}.photos .ok{color:#86e0bc}.controls{position:absolute;bottom:10dvh;left:0;width:100%;text-shadow:0 2px 6px black}.controls p{font-size:clamp(16px,2.7dvh,23px);margin:0 0 2dvh}.controls button{width:min(42vw,195px);padding:15px 0;margin:0 5px}.open{background:#922f2bee;border-color:#eb7669}.open:hover{background:#bd4239;color:white}#roster{position:absolute;top:12dvh;display:flex;align-items:center;gap:13px;font:14px sans-serif;padding:10px 16px;letter-spacing:1px;color:white;background:#060d11b5}#roster span{color:#98e7c6}#bar{height:3px;width:min(87vw,400px);margin:16px auto 0;background:#ffffff36}#fill{height:100%;background:#c3dfdc;transform-origin:left}.eye{position:absolute;border-radius:50%;width:3%;height:2%;background:#ebf9ff;box-shadow:0 0 10px #fff}.intruder{position:absolute;right:8%;top:24%;width:17%;height:29%;border-radius:50% 50% 10% 10%;background:#000;filter:blur(2px);box-shadow:0 20px 20px #000}.intruder:before{content:'•　•';color:#fff;font:2.8vmin monospace;position:absolute;top:28%;width:100%;text-align:center}.flip{transform:scaleX(-1)}.shock #scene{animation:zoom .65s forwards}@keyframes zoom{to{transform:scale(2.6);filter:contrast(2) brightness(.42) sepia(1) saturate(6) hue-rotate(320deg)}}.frame{position:absolute;inset:2.5dvh 2vw;pointer-events:none;opacity:.6;background:linear-gradient(white,white) top left,linear-gradient(white,white) top right,linear-gradient(white,white) bottom left,linear-gradient(white,white) bottom right;background-repeat:no-repeat;background-size:24px 1px}.frame:after{content:"";position:absolute;inset:0;background:inherit;background-size:1px 24px}
+@media(max-width:600px){header,footer{left:6vw;right:6vw;font-size:11px}.frame{inset:2.8dvh 3vw}.home p{letter-spacing:.13em}.controls{bottom:12dvh}.tag{font-size:10px}.panel p{font-size:14px}}@media(max-height:520px){#roster{top:17%;left:4%;font-size:12px}.controls{bottom:6%}.controls button{padding:9px}.controls p{margin:2px}.home p{margin-bottom:4vh}.home{margin-top:4vh}.start{padding:10px}footer{font-size:9px}.aux{margin-top:3px}}
+#room{background:none;color:inherit;border:none;font:inherit;letter-spacing:inherit;padding:9px 0}
+.playing #room{text-decoration:underline dotted;text-underline-offset:5px;cursor:pointer}
+.mother{position:absolute;top:calc(12dvh + 48px);font-size:13px;padding:9px 14px;color:#ffb6a4;background:#220807cc}
+.red{color:#ffab98}
+.archive{display:flex;align-items:center;width:100%;text-align:left;padding:12px 4px;letter-spacing:.04em;border:0;border-top:1px solid #ffffff26;font-size:15px}
+.archive b{color:#c46b58;margin-right:18px;font:14px monospace}.archive small{margin-left:auto;font-size:12px}
+#view .ep{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;width:min(92vw,960px);background:#050a0beF;max-height:77dvh;overflow:auto;box-shadow:0 10px 60px black}
+.still{width:100%;aspect-ratio:1;animation:reveal 1.8s ease-out;display:block}
+.copy{padding:22px 14px}.copy p{font-size:clamp(14px,1.7vw,17px);margin:16px auto 22px}.copy button{padding:12px 14px;font-size:14px}
+.copy .aux{display:inline-block;margin:10px 4px 0}
+@keyframes reveal{from{filter:brightness(.08)}to{filter:brightness(1)}}
+#scene.loop{background-image:url(after.png);background-size:300% 200%;background-position:100% 100%;animation:reveal 2s}
+@media(max-width:740px) and (orientation:portrait){#view .ep{display:block;max-height:78dvh}.ep .still{width:min(100%,38dvh);margin:auto}.copy{padding:15px 9px}.copy h2{margin:9px 0;font-size:21px}.copy p{line-height:1.65;margin:10px auto}.copy .aux{margin:0 2px}}
+@media(max-height:520px){.mother{top:33%;left:4%}.copy{padding:12px}.copy p{line-height:1.45;margin:8px auto}.copy h2{margin:6px auto}.copy .aux{margin:0}}
+.panel.library{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.libraryHead{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;gap:4px;padding:10px 14px;border-bottom:1px solid #93acab65}
+.libraryHead h2{font-size:clamp(15px,4vw,21px);margin:0;letter-spacing:.06em}
+.libraryHead small{font:12px monospace;color:#adc2c0;white-space:nowrap}
+.libraryHead button.aux{margin:0;border:1px solid #829392;min-height:44px;letter-spacing:.05em;color:white;white-space:nowrap}
+.entries{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 16px 12px;touch-action:pan-y}
+.entries .archive:first-child{border:none}
+#scene.loop~#view .home{margin:0;max-height:76dvh;overflow:auto;padding:6px}
+#scene.loop~#view .home button{display:block;margin:12px auto;width:min(80vw,245px);background:#070d10e6;color:white}
+#scene.loop~#view .home button:hover{background:#243235}
+#scene.loop~#view .home p{margin-bottom:4dvh}
+.mix{display:flex;align-items:center;background:#03090a80}
+#bgm{padding:12px 9px;font:12px monospace;letter-spacing:1px;border:0;border-left:1px solid #ffffff45;background:none;color:#fff}
+@media(max-width:480px){#audio,#bgm{font-size:10px;letter-spacing:0;padding:10px 7px;gap:5px}header{letter-spacing:1px}}
+.home:has(.checkStart){max-height:77dvh;overflow:auto;margin:0;padding:5px 0}.home:has(.checkStart) p{margin-bottom:5dvh}
+.checkStart{display:block;margin:12px auto 0;background:#213b39db;border-color:#a6d9c9}
+.checkNow{position:absolute;top:calc(12dvh + 50px);background:#17332ff2;border-color:#91d1bb;font:14px sans-serif;padding:12px 20px}
+.thread,.questions{display:grid;gap:7px;margin:12px 0}.bubble,.note,.ask{padding:10px 12px;background:#152526;text-align:left;font:14px/1.6 sans-serif;letter-spacing:.03em}
+.bubble{display:flex;gap:12px;align-items:center}.bubble i{width:60px;height:60px;flex:none}.bubble small{color:#9ac6b8;margin-left:12px}
+.panel p.rules{font-size:14px;line-height:1.65;text-align:left}.ask{border:1px solid #617777;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}.ask strong{margin-left:auto;color:#b7e9d9}.ask:hover strong,.ask:focus-visible strong{color:#154039}
+.finding{position:absolute;top:59%;max-width:90%;background:#071010ed;padding:12px;line-height:1.6}
+@media(max-height:520px){.checkNow{left:4%;top:33%}.home:has(.checkStart) button{padding:8px;margin-top:5px}.home:has(.checkStart) h1{margin:0}}
+#scene.monster:is(.m15,.m16,.m17,.m18){background-image:url(echo.png);background-size:200% 200%}
+#scene.m15{background-position:0 0}#scene.m16{background-position:100% 0}#scene.m17{background-position:0 100%}#scene.m18{background-position:100% 100%}
+.sunrise .copy p{font-size:clamp(14px,1.28vw,16px);line-height:1.75}
+@media(max-width:740px) and (orientation:portrait){#view .sunrise .still{width:min(100%,32dvh);margin:0 auto}.sunrise .copy p{font-size:14px;line-height:1.6}.sunrise .copy button{padding:10px}}
+
+.sunrise .still{position:relative;overflow:hidden}
+.sunrise .still::before{content:'';position:absolute;inset:-1%;background:url(memory.png) var(--col) var(--row)/300% 300% no-repeat}
+.sunrise .still.voicemail::before{background:center/cover no-repeat url(platform.png)}
+#view .thought{font-size:clamp(16px,4.4vw,24px);font-weight:400;letter-spacing:.06em;line-height:1.65;max-width:90%;text-wrap:balance}
+.sunrise .recording::after{content:'●  録画履歴   18:04';position:absolute;bottom:6%;left:6%;color:white;font:12px monospace;letter-spacing:.1em;text-shadow:0 1px 4px black}
+.sunrise #story{white-space:pre-line;line-break:strict;text-wrap:pretty}
+</style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
+<header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
+<div id="view"></div><footer><button id="room" onclick="room()">407号室　玄関</button><span id="clock">23:47:00</span></footer></main>
+<script>
+const $=s=>document.getElementById(s),app=$('app'),scene=$('scene'),v=$('view'),names=['','母','父','妹'],ctx=$('grain').getContext('2d'),noise=ctx.createImageData(340,220)
+setInterval(()=>{let d=new Uint32Array(noise.data.buffer);for(let i=0;i<d.length;i++)d[i]=0xff000000|Math.random()*255*65793;ctx.putImageData(noise,0,0)},95)
+const icon=path=>'<svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>',key=icon('M7 8a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M12 13h10v4m-5-4v3'),sound=icon('M3 9h4l5-4v14l-5-4H3Z M15 8q4 4 0 8 M18 5q7 7 0 14')
+let ac,on=true,home=[],q=[],now,index,remaining,run=false,after,seen=new Set(),seconds=0
+try{seen=new Set(JSON.parse(localStorage.okaeri407||'[]'))}catch{}
+const score=new Audio('okaerinasai.mp3')
+score.loop=true
+let music=true,unlocked=false,mixNode
+const newGuests=[[4,15],[4,16],[4,17],[4,18]]
+const isCreature=k=>(k>=6&&k<=11)||(k>=15&&k<=18)
+const extraLines={
+ 15:['見えてるぞ。','片方の目が、顔の奥へゆっくりと続いていた。',8],
+ 16:['助けてくれ！','背中の電話から、今はもう使われていない実家の番号が聞こえた。',7],
+ 17:['開けてくれー。','身体じゅうの鍵が、全部うちの合鍵だった。',5],
+ 18:['行かないでくれ。','父の喪服の襟元に、誰の顔もなかった。',9]
+}
+const takes={
+ mom0:'ただいま〜！',mom1:'開けてちょうだい。',mom2:'早く。',mom3:'行かないで！',mom4:'見えてるのよ？',
+ ghost0:'ただいまー。',ghost1:'開けて開けて開けてアケテ。',ghost2:'早く！！',ghost3:'行かないで行かないでイカナイデ！',ghost4:'見えてるよ。',
+ m0:'開けてくれー。',m1:'早く開けろってば。',m2:'助けてくれ！',m3:'見えてるぞ。',m4:'行かないでくれ。',m5:'ただいま',
+ f0:'開けてよ。',f1:'開けてってば。',f2:'助けて！',f3:'見えてるよ。',f4:'行かないで。',f5:'ただいま'
+}
+const scares={6:'tick',8:'tick',10:'tick',16:'phone',17:'tick',18:'phone'}
+const familyClips=[['mom0','mom1','mom2','mom3','mom4'],['m0','m1','m2','m3','m4','m5'],['f0','f1','f2','f3','f4','f5']]
+const ghostClips=['ghost0','ghost1','ghost2','ghost3','ghost4']
+let take
+// 照合モードの声。1＝母、2＝父、3＝妹。家族の姿をした訪問者は表示中の人物に合わせる。
+const creatureSpeaker={6:3,7:2,8:2,9:1,10:3,11:2,15:2,16:2,17:2,18:2}
+function visitorVoice(n,k){
+ if(verify&&n!==0){
+  const speaker=creatureSpeaker[k]??n
+  return pick(familyClips[speaker-1])
+ }
+ if(k)return pick(pick(familyClips))
+ return n===1?pick(['mom0','mom1','mom2','mom4']):n===2?'m5':'f5'
+}
+function reaction(open){
+ const clip=open?pick(ghostClips):'ghost4'
+ say(clip,.05)
+ return clip
+}
+let voiceToken=0,activeClips=[],voiceFiles={}
+function cacheVoices(){
+ if(!ac||voiceFiles.mom0)return
+ for(const name of [...Object.keys(takes),'message','tick','phone']){
+  voiceFiles[name]=fetch('cast/'+name+'.wav').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null)
+ }
+}
+function silence(){
+ voiceToken++
+ for(const src of activeClips){try{src.stop()}catch{}}
+ activeClips=[]
+}
+async function playClip(name,when,token){
+ const clip=await voiceFiles[name]
+ if(!clip||token!==voiceToken||document.hidden||!on)return
+ const src=ac.createBufferSource()
+ src.buffer=clip
+ src.connect(ac.destination)
+ activeClips.push(src)
+ src.start(Math.max(ac.currentTime,when))
+}
+function say(name,delay=.68,fx){
+ silence()
+ if(!ac||!on||document.hidden)return
+ cacheVoices()
+ const t=ac.currentTime
+ if(fx)playClip(fx,t,voiceToken)
+ playClip(name,t+delay,voiceToken)
+}
+function dawn(page=0){
+ const scenes=[
+ [
+  "湯気の立つ味噌汁",
+  "「冷めるよ」\n\n母の声で目が覚めた。\n味噌汁の向こうで、妹が僕の卵焼きを取る。\n父が新聞を少し下げて、こっちを見て笑う。\n\n何度も見た朝だ。\nあの日も、ここまでは同じだった。"
+ ],
+ [
+  "朝の食卓で家族と言い争う僕",
+  "二十歳の僕は大学生で、その日は授業がなかった。\n「休みなら、たまには家のこと手伝ってよ」\n妹のひと言に、僕はむきになった。\n\n父と母にまで食ってかかって、最後に言った。\n「もう、誰も僕に話しかけないでくれよ」\n\n父は仕事へ、妹は学校へ。\n母が買い物に出ると、家は本当に静かになった。"
+ ],
+ [
+  "電車の窓に映る僕",
+  "一人で、どこか遠くへ行きたかった。\n行き先も見ずに電車に乗った。\n\n夕方、窓に映った自分の顔を見て、\n朝の僕はずっとこんな顔をしてたのか、と思った。\n\n帰ろう。今日、三人が帰ってきたら、\nちゃんと顔を見て謝ろう。"
+ ],
+ [
+  "四人で笑った夕食",
+  "帰りのホームで、前に一度、父と大喧嘩した日のことを思い出した。\n\n仲直りのきっかけは、僕の口の端についたハヤシライスだった。\n妹が自分の頬を指して、僕が反対側を拭いて。\nあのときは、父がいちばん笑っていた。\n\n今日は、何から話せばいいんだろう。\n迷っているうちに、目の前で電車のドアが閉まった。"
+ ],
+ [
+  "駅のホームに立ち、スマホを耳に当てて母の留守電を聞く僕",
+  "次の電車を待つ間に、母の留守電に気づいた。\n\n「あら、まだ帰ってない？\n私たちの方が早く着きそうね。\n今日は18時には帰るからね、\nあなた好きなハヤシライス作ってあげるから機嫌直してね」\n\n母はもう、仲直りするつもりでいてくれた。"
+ ],
+ [
+  "インターホンに映る妹と背後の男たち",
+  "午後六時ごろ、母と父はもう家にいた。\n三人のうち、最後に帰ったのは妹だった。\n\n午後六時四分。妹が呼び鈴を押した。\n「ただいま」\n\n父と母が玄関に出て、ドアを開けた。\nそのほんの数秒の間に、廊下の奥から男たちが走ってきて、妹のすぐ後ろから家に押し入った。"
+ ],
+ [
+  "受話器が外れたままの電話と誰もいない部屋",
+  "僕が着いたとき、廊下には警察官がいた。\n自分の家なのに、中に入れてもらえなかった。\n\n妹は玄関で、父はリビングで、\n母は電話機の前で殺された。\n\n後日、ニュースで「トクリュウ」という言葉を聞いた。\n三人を殺した男たちは、その犯罪グループに集められた、互いの本名も知らない連中だった。"
+ ],
+ [
+  "妹の帰宅映像を繰り返し見る僕",
+  "あとでインターホンの録画を見た。\n妹の肩越しに、男たちが映っていた。\n\nあの電車に乗っていれば、僕が先に帰れた。\n僕なら、後ろの二人に気づけたかもしれない。\n\n何度巻き戻しても、妹は僕の目の前で振り返る。\n\nその夜からだ。眠ると呼び鈴が鳴る。\n母の声で、父の声で、妹の声で、\n知らない何かが「開けて」と言う。"
+ ],
+ [
+  "四脚の椅子と一人分の朝食",
+  "目を開けると、味噌汁はすっかり冷めていた。\n今朝、僕が作った、一人分の味噌汁だ。\n\n「冷めるよ」って、何度言われたんだろう。\nあの頃は、返事さえしない朝もあった。\n明日もまた、言ってもらえると思っていた。\n\n何度夢の中で鍵を開けても、三人は帰ってこない。\n\n空いた三つの席に、ようやく言えた。\n「……朝は、ごめんね」"
+ ]
+]
+ const [alt,story]=scenes[page]
+ const photo='<div role="img" aria-label="'+alt+'" class="still'+(page===4?' voicemail':page===5?' recording':'')+'" style="--col:'+page%3*50+'%;--row:'+Math.floor(page/3)*50+'%"></div>'
+ silence()
+ if(page===0){unlockSound();tone(294,0,3,.032);tone(440,.6,3,.02)}
+ if(page===4)say('message',.12)
+ const nav=(page===4?button('もう一度聞く','dawn(4)')+' ':'')+(page<scenes.length-1?button(page===3?'留守電を再生する':'次へ','dawn('+(page+1)+')'):button('もう一度','guide(false)'))
+ v.innerHTML='<section class="ep sunrise">'+photo+'<div class="copy"><div class="tag">END 04　/　'+(page+1)+' OF '+scenes.length+'</div><h2>おかえりなさい。</h2><p id="story"></p>'+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+')">前へ</button>':'')+'<button class="aux" onclick="records()">結末の記録</button>'+back()+'</div></section>'
+ $('story').textContent=story
+}
+
+function unlockSound(){
+ unlocked=true
+ try{
+ ac??=new AudioContext();cacheVoices()
+ if(on)ac.resume().catch(()=>{})
+ if(!mixNode){
+ const source=ac.createMediaElementSource(score)
+ mixNode=ac.createGain();mixNode.gain.value=.14
+ source.connect(mixNode).connect(ac.destination)
+ }
+ }catch{}
+ syncMusic()
+}
+function syncMusic(){
+ $('bgm').textContent='BGM '+(music&&on?'ON':'OFF')
+ if(unlocked&&on&&music&&!document.hidden)score.play().catch(()=>{})
+ else score.pause()
+}
+function toggleMusic(){
+ if(!on){music=true;mute();return}
+ music=!music;unlockSound()
+}
+function mute(toggle=true){if(toggle)on=!on;if(!on)silence();$('audio').innerHTML=sound+' SOUND '+(on?'ON':'OFF');if(toggle&&on)unlockSound();else{if(ac&&!on)ac.suspend();syncMusic()}}
+mute(false)
+function tone(h,t=0,d=1,g=.08,type='sine'){if(!on||!ac)return;let o=ac.createOscillator(),a=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=h;a.gain.setValueAtTime(.0001,s);a.gain.exponentialRampToValueAtTime(g,s+.025);a.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(a).connect(ac.destination);o.start(s);o.stop(s+d)}
+function init(){unlockSound();tone(170,0,.2)}
+function feed(n=0){silence();scene.className='pic p'+n;scene.innerHTML='';app.className=n?'playing':''}
+let party=false
+function showGameTitle(){verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML='<div class="home"><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。</p><button class="start" onclick="guide(false)">'+key+'通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　'+seen.size+' / 10</button>'+(seen.has(3)?'<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>':'')+'</div>'}
+function panel(tag,heading,body,btn){v.innerHTML='<section class="panel"><div class="tag">'+tag+'</div><h2>'+heading+'</h2>'+body+btn+'</section>'}
+const button=(label,fn)=>'<button onclick="'+fn.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+label+'</button>',back=()=>'<button class="aux" onclick="showGameTitle()">タイトルへ</button>'
+let verify=false,plans=[],answers=[],asked=[],duration=15000
+const places=['駅前の薬局','商店街のパン屋','北口の本屋','川沿いのスーパー','郵便局','花屋','コンビニ','駅ビルの雑貨屋']
+const details=['ベランダの窓','お風呂の栓','寝室の電気','玄関の電球','猫の水','明日のゴミ出し','冷蔵庫のプリン','洗濯物']
+const prompts=['寄り道した先は？','頼み事は何だっけ？','携帯に電話する']
+
+const wrong=(list,x)=>pick(list.filter(a=>a!==x))
+function prepare(){
+ const a=shuffle([...places]),b=shuffle([...details])
+ plans=[null,...[1,2,3].map(n=>[a.pop(),b.pop()])]
+}
+function messages(){
+ return '<div class="thread">'+[1,2,3].map(n=>'<div class="bubble"><i class="pic p'+n+'"></i><div><b>'+names[n]+'</b><small>'+(home.includes(n)?'帰宅済み':'外出中')+'</small><div>帰りに'+plans[n][0]+'に寄るね。<br>'+plans[n][1]+'、お願い！</div></div></div>').join('')+'</div>'
+}
+function briefing(pause){
+ if(!pause){party=false;home=[];seconds=0;prepare()}
+ panel('407 / CHECK','家族照合モード',messages()+'<p class="rules">合言葉は「月がきれい」。顔も言葉も真似される。<br>「照合する」で２つの質問と電話を確認。<br>本物なら携帯の音が玄関から聞こえる。<br>扉は左。顔・廊下・返事に異常がある人や、連れがいる人、帰宅済みの人は見送って。<br>制限は30秒。メモと照合中は時間が止まる。</p>',(pause&&home.length>=2?'<button class="aux red" onclick="end(4)">メモの裏を見る</button>':'')+button(pause?'モニターに戻る':'照合を始める',pause?'render()':'start()')+back())
+}
+function checkQueue(){
+ const [a,b,c]=shuffle([1,2,3]), [x,y,z]=shuffle([12,13,14]),[u,w]=shuffle([1,2,3,5])
+ const extra=[pick(newGuests),pick([[4,6],[4,7],[4,8],[3,10],[2,11]])]
+ const out=[[a,0],[b,0],[c,0]]
+ const insert=(item,last)=>out.splice(Math.floor(Math.random()*(last+1)),0,item)
+ for(const [n,k] of shuffle([[b,x],[c,y],[c,z],[b,u],[c,w]])){
+ insert([n,k],out.findIndex(e=>e[0]===n&&e[1]===0))
+ }
+ const first=out.findIndex(e=>e[0]===a&&e[1]===0)
+ out.splice(first+1+Math.floor(Math.random()*(out.length-first)),0,[a,4])
+ for(const item of [...extra,[1,9]])insert(item,out.length)
+ while(isCreature(out[0][1]))out.push(out.shift())
+ return out
+}
+function setReply(n,k){
+ asked=[false,false,false]
+ if(!verify||party||n>3)return
+ const [place,task]=plans[n]
+ answers=[k===12?wrong(places,place):place,k===13?wrong(details,task):task,k===14?pick(['「まだ駅だよ。誰か来たの？」','「今、信号待ち。あと５分」']):home.includes(n)?'背後のリビングで携帯が鳴った。':'玄関の向こうで携帯が鳴った。']
+}
+function inspectVisitor(step=-1){silence();
+ run=false
+ if(step>=0){
+ asked[step]=true
+ if(step===2){tone(815,0,.32,.045);tone(970,.32,.4,.04)}else tone(340,0,.14,.04)
+ }
+ const n=now[0]
+ const rows=prompts.map((p,i)=>'<button class="ask" onclick="inspectVisitor('+i+')"><span>'+p+'</span><strong>'+(asked[i]?answers[i]:'確認する 〉')+'</strong></button>').join('')
+ panel('INTERCOM / 407',names[n]+'の本人確認','<div class="note">家族のメッセージ　・　'+(home.includes(n)?'帰宅済み':'外出中')+'<br>「帰りに'+plans[n][0]+'に寄るね。<br>'+plans[n][1]+'、お願い！」</div><div class="questions">'+rows+'</div><small>電話は玄関の着信音を確認。見た目も忘れずに。</small><br><br>',button('モニターに戻る','render()'))
+}
+function mismatch(n,k){
+ if(k===12)return '寄り道は'+plans[n][0]+'。訪問者は「'+answers[0]+'」と答えた。'
+ if(k===13)return '頼まれたのは'+plans[n][1]+'。返事は「'+answers[1]+'」だった。'
+ if(k===14)return names[n]+'の携帯は玄関で鳴らなかった。\n'+answers[2]
+ return reasons[k]
+}
+
+function guide(pause){silence();init();run=false;if(verify&&!party)return briefing(pause);if(pause&&party)return panel('407 / GUEST','招待状','<p>今夜のお客様は六人。<br>全員を迎え入れてください。</p>',button('モニターに戻る','render()')+back())
+if(!pause){party=false;home=[];seconds=0;}panel('407 / FAMILY','家族のメモ','<div class="photos">'+[1,2,3].map(n=>'<div><i class="pic p'+n+'"></i>'+names[n]+'　<small class="'+(home.includes(n)?'ok">帰宅済':'">外出中')+'</small></div>').join('')+'</div><p>今夜、家族は一人ずつ帰ってくる。<br>知らない人や化け物も、合言葉を知っている。<br>合言葉は「月がきれい」。</p><p>顔・廊下・合言葉が写真やメモと違ったら、<br>誰かが一緒にいたら、帰宅済みの人なら、<br>決して開けないで。</p><p>15秒で自動的に見送ります。<br>家族のメモを開くと時間が止まります。</p>',(pause&&home.length>=2?'<button class="aux red" onclick="end(4)">メモの裏を見る</button>':'')+button(pause?'モニターに戻る':'留守番を始める',pause?'render()':'start()')+back())}
+const pick=a=>a[Math.floor(Math.random()*a.length)]
+function shuffle(list){
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ return list
+}
+const monsters=[
+ ['イカナイデ。','黒髪の隙間から、裂けた口がのぞいていた。'],
+ ['早く開けろってば。','男がチェンソーを抱えていた。'],
+ ['助けてくれ！','毛に覆われた男が、玄関で鼻を鳴らしていた。'],
+ ['助けて！','母の三つの顔が、同時に口を開いた。'],
+ ['見えてるよ。','妹は包丁を手に笑っていた。'],
+ ['見えてるぞ。','父の眼鏡の奥で、瞳がレンズいっぱいに広がっていた。']
+]
+function effect(k){
+ if(k===6){tone(466,0,2,.045);tone(473,.1,2,.04)}
+ if(k===8){tone(48,0,1.8,.1,'triangle');tone(53,.12,1.7,.07,'triangle')}
+ if(k===9)[0,.27,.54].forEach(t=>tone(138,t,.44,.11))
+ if(k===10){tone(1340,0,1.5,.035);tone(1990,.06,1.1,.024)}
+ if(k===11)[0,.15,.72,.87].forEach(t=>tone(74,t,.29,.14))
+}
+const thoughts=[
+ '帰ってきて。','僕が先に着いてれば。','あの日を思い出した。','電話をかけてみようかな。',
+ '何て言うか、決めてたのに。','もう怒ってないよ。','顔を見て言いたかった。','まだ、消せないでいる。',
+ '振り返る前に、声をかけたかった。','まだ、ホームの匂いがする。','たった一本だったのに。','夕飯、何だっけ。',
+ 'もう一度、鳴らしてよ。','あの朝に戻りたい。','時計、四分進んでる？','鍵の音だけ覚えてる。',
+ '明日でいいと思ってた。','どこからやり直せばいい？','今日は僕が皿を洗うよ。','あの声、もう一度だけ。'
+]
+let unsaid=[]
+function start(){
+ unsaid=shuffle([...thoughts])
+ init();index=0;if(verify){q=checkQueue();next();return}
+ const [a,b,c]=shuffle([1,2,3]), [x,y]=shuffle([1,2,3,5])
+ const creatures=shuffle([[4,6],[4,7],[4,8],[1,9],[3,10],[2,11]])
+ const others=[[pick([b,c]),x],[a,0],[pick([b,c]),y],[b,0],[pick([a,b]),4]]
+ if(Math.random()<.5)[others[0],others[1]]=[others[1],others[0]]
+ if(others[4][0]===a&&Math.random()<.5)[others[3],others[4]]=[others[4],others[3]]
+ do{q=shuffle([...others.map(()=>0),...creatures.map(()=>1)])}
+ while(!q.slice(0,2).includes(1)||q.join('').includes('111'))
+ q=q.map(flag=>flag?creatures.pop():others.shift())
+ const arrivals=shuffle([...newGuests])
+ for(let i=0;i<4;i++)q.splice(i*4+1+Math.floor(Math.random()*3),0,arrivals[i])
+ q.push([c,0])
+ next()
+}
+function line(n,k){
+ return (isCreature(k)?'':(k===3?'星がきれい':'月がきれい')+'。')+takes[take]
+}
+const eyes=[[],[47,59.8,45.5],[47.6,61.2,42.7],[47.6,60.5,47]]
+function room(){
+ if(!run||party)return
+ silence()
+ run=false
+ panel('407 / LINE','管理室からの着信','<p>「お部屋の番号を、もう一度」</p>',button('407号室です','end(5)')+' '+button('切る','render()'))
+}
+function invite(){
+ verify=false;party=true;home=[];index=0;init()
+ q=shuffle([[4,6],[4,7],[4,8],[1,9],[3,10],[2,11]])
+ next()
+}
+function next(){if(party&&index===q.length)return end(7);if(index===q.length)return last();now=q[index++];duration=verify?30000:15000;remaining=duration;seconds=index*(q.length===16?45:60);let [n,k]=now;setReply(n,k);feed(n);if(isCreature(k)){scene.className='pic monster m'+k;effect(k)}if(k===1)scene.classList.add('flip');if(k===2)scene.innerHTML='<i class="intruder"></i>';if(k===5){let [a,b,y]=eyes[n];scene.innerHTML=[a,b].map(x=>'<i class="eye" style="left:'+(x-1.5)+'%;top:'+(y-1)+'%"></i>').join('')}tone(660);tone(524,.48,1.8);take=visitorVoice(n,k);say(take,.68,scares[k]);render()}
+function render(){let [n,k]=now;v.innerHTML='<button id="roster" onclick="guide(true)">家族のメモ　'+[1,2,3].map(x=>home.includes(x)?'<span>'+names[x]+' ✓</span>':names[x]).join(' ')+' 〉</button><div class="controls"><p>「'+line(n,k)+'」</p>'+button('見送る','decide(false)')+'<button class="open" onclick="decide(true)">'+key+' 解錠</button><div id="bar"><div id="fill"></div></div></div>';if(party)$('roster').textContent='招待状　'+(index-1)+' / 6'
+else if(k===9)$('roster').insertAdjacentHTML('afterend','<button class="mother" onclick="end(6)">お母さん、助けて</button>')
+if(verify&&n<=3&&!(k>=6&&k<=11))$('roster').insertAdjacentHTML('afterend','<button class="checkNow" onclick="inspectVisitor()">照合する　'+asked.filter(Boolean).length+' / 3</button>')
+run=true;tick(0)}
+function tick(dt){if(!run)return;remaining-=dt;$('fill').style.transform='scaleX('+Math.max(0,remaining/duration)+')';if(remaining<=0)decide(false)}
+setInterval(()=>{if(!document.hidden){tick(100);if(run)seconds+=.1;$('clock').textContent=new Date((85620+seconds)*1000).toISOString().slice(11,19)}},100)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence();if(document.hidden&&run)guide(true);syncMusic()})
+const reasons=['','廊下が左右逆だった。扉は左側にある。','背後にもう一人、立っていた。','合言葉は「月がきれい」だった。','その人はもう家にいる。','両目が白く光っていた。',...monsters.map(m=>m[1]),null,null,null,...newGuests.map(([,k])=>extraLines[k][1])]
+function decide(open){
+ if(!run)return
+ silence();run=false
+ const [n,k]=now
+ if(party){
+  if(!open){end(0,'断った客が、勝手口から入ってきた。');return}
+  feed()
+  const clip=reaction(true)
+  v.innerHTML='<h2>お客様　'+index+' / 6</h2><p>「'+takes[clip]+'」</p>'
+  setTimeout(next,clip==='ghost3'?3500:2100);return
+ }
+ if(open&&k){
+  app.classList.add('shock');v.innerHTML=''
+  setTimeout(()=>{end(0,mismatch(n,k));reaction(true)},500);return
+ }
+ if(!open&&!k){
+  end(1,names[n]+'は本物だった。\n'+names[n]+'の携帯から着信があった。\n「どうして開けてくれなかったの？」')
+  if(n===1)say('mom3',.35)
+  return
+ }
+ if(open)home.push(n)
+ tone(open?222:92,0,.28);tone(113,.2,.3);feed()
+ if(open)v.innerHTML='<h2>'+names[n]+'が帰宅した。</h2>'
+ else{
+  const thought=unsaid.pop()
+  v.innerHTML='<h2 class="thought">'+thought+'</h2>'+(verify?'<div class="finding">'+mismatch(n,k)+'</div>':'')
+ }
+ setTimeout(next,open?1500:verify?3200:2250)
+}
+function finalChoice(open){
+ if(open){end(2);reaction(true);return}
+ feed();reaction(false)
+ v.innerHTML='<h2>「見えてるよ。」</h2>'
+ setTimeout(()=>end(3),1900)
+}
+function last(){seconds=780;feed();take=visitorVoice(0,1);say(take,.68,'phone');tone(660);tone(524,.48);panel('407 / 00:00','もう一度、呼び鈴が鳴った。','<div class="photos">'+[1,2,3].map(n=>'<div><i class="pic p'+n+'"></i></div>').join('')+'</div><p>玄関の外に、三人が並んでいる。<br>「月がきれい。'+takes[take]+'……中に誰がいるの？」</p><p>背後から、母がささやく。<br>「一人ずつ、だったよね」</p>',button('見送る','finalChoice(false)')+' '+button('解錠','finalChoice(true)')+'<button class="aux red" onclick="outside()">自分で外を確かめる</button>')}
+const endings=['侵入','置き去り','六人家族','おかえりなさい。','留守番','407号室','母の愛','満員御礼','外側','二周目']
+const hints=['本物ではない誰かに、鍵を開ける。','帰ってきた家族を見送る。','最後に三人を迎える。','最後まで「一人ずつ」を守る。','二人が帰ったら、次の訪問中にメモを開く。','訪問中、左下の部屋番号に触れる。','三つの顔が見えたら、母を呼ぶ。','一つ結末を見てから、記録の招待状を開く。','最後の呼び鈴で、外へ出る。','朝を迎えた後、タイトル画面をよく見る。']
+const num=i=>String(i+1).padStart(2,'0')
+function still(i){
+ const col=i<4?2:3,j=i<4?i:i-4
+ return '<div class="still" role="img" aria-label="'+endings[i]+'" style="background-image:url('+(i<4?'before':'after')+'.png);background-size:'+col*100+'% 200%;background-position:'+j%col*100/(col-1)+'% '+Math.floor(j/col)*100+'%"></div>'
+}
+function outside(){
+ feed();tone(94,0,2)
+ v.innerHTML='<section class="ep">'+still(8)+'<div class="copy"><div class="tag">CAM 01 / OUT</div><h2>鍵が、ない。</h2><p>ドアが背中で閉まった。<br>中から僕の声がする。<br>「誰か来たよ」</p>'+button('呼び鈴を押す','end(8)')+'</div></section>'
+}
+function finishLoop(){end(9,'',true)}
+function end(i,reason='',replay=false){
+ run=false;party=false;feed()
+ if(!replay){
+ seen.add(i)
+ try{localStorage.okaeri407=JSON.stringify([...seen]);if(reason)localStorage['407note'+i]=reason}catch{}
+ }else{try{reason=localStorage['407note'+i]||''}catch{}}
+ if(i===9&&!replay){
+ app.className='playing';scene.className='pic loop'
+ v.innerHTML='<div class="home"><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の僕だけ、家に入れて。</p>'+button('結末を見る','finishLoop()')+button('通常ゲームへ戻る','showGameTitle()')+'</div>'
+ tone(660);tone(524,.48);return
+ }
+ if(i===3)return dawn()
+ const words=[
+ (reason||'本物ではない誰かが入ってきた。')+'\n鍵が開く音がした。\n「次は、わたしが留守番するね」',
+ reason||'廊下で携帯が鳴っている。\n「どうして開けてくれなかったの？」',
+ '食卓には母が二人、父が二人、妹が二人。\nみんなが僕の隣の空席を見ている。\n\n「あと一人、帰ってくるよ」',
+ '',
+ 'メモの裏は、僕の一周忌の案内だった。\n\n母が仏壇に向かって手を合わせる。\n「今年も留守番、ありがとうね」',
+ '「うちは406の隣が408ですよ」\n\n壁の向こうで管理人が首をかしげる。\n僕の返事は、水の染みになって滲んだ。',
+ '三つの口が、順番に僕の名を呼んだ。\n母は僕を背中に隠して、影を追い払った。\n\n「顔が変わったくらいで、忘れないでよ」',
+ '六人目にお茶を出したら、全員が笑った。\n「今年は誰も追い返されなかったね」\n\n朝まで、誰も帰らなかった。',
+ '「月がきれい。僕だよ、開けて」\n\n向こうで十五秒の電子音が鳴り止んだ。\n僕は、見送られた。',
+ 'タイトルに戻ったはずだった。\n画面の中の僕が、僕より先に笑った。\n\n「次はそっちが、帰ってくる番だよ」']
+ const pitch=[66,440,110,392,294,86,330,262,660,98][i]
+ tone(pitch,0,2);tone(i===8?524:pitch*(i===3||i===7?1.5:1.024),.38,2)
+ v.innerHTML='<section class="ep">'+still(i)+'<div class="copy"><div class="tag">END '+num(i)+' / 10</div><h2>'+endings[i]+'</h2><p id="story"></p>'+button('もう一度','guide(false)')+'<br><button class="aux" onclick="records()">結末の記録</button>'+back()+'</div></section>'
+ $('story').textContent=words[i]
+}
+function hint(i){panel('HINT / '+num(i),'未発見の結末','<p>'+hints[i]+'</p>',button('記録に戻る','records()')+back())}
+function invitation(){panel('407 / GUEST','差出人のない招待状','<p>今夜だけ、留守番の決まりを忘れて。<br>六人のお客様を、全員招き入れてください。<br>一人でも断れば、宴は終わり。</p>',button('招待状を受け取る','invite()')+back())}
+function records(){feed();run=false;v.innerHTML='<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>'+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?'<button class="aux red" onclick="invitation()">封のされた招待状</button>':'')+endings.map((x,i)=>'<button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:'？？？')+'<small>'+(seen.has(i)?'再生':'ヒント')+' 〉</small></button>').join('')+'</div></section>'}
+showGameTitle()
+</script></html>
