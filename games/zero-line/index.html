@@ -12,7 +12,15 @@
 <button id="fs" hidden>全画面</button>
 <script src="index.js"></script>
 <script>
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3403992,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+window.stationPA=(line)=>{
+ if(!window.speechSynthesis)return;
+ speechSynthesis.cancel();
+ if(!line)return;
+ const u=new SpeechSynthesisUtterance(line.replaceAll('朝凪','あさなぎ'));
+ u.lang='ja-JP';u.rate=.94;u.pitch=.88;u.volume=.8;
+ speechSynthesis.speak(u);
+};
+const config={"mainPack":"story10.pck","args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"story10.pck":3466248,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const engine=new Engine(config),get=id=>document.getElementById(id);
 const root=document.documentElement;
 if(root.requestFullscreen||root.webkitRequestFullscreen)get("fs").hidden=false;
