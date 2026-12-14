@@ -24,8 +24,25 @@ section,footer{padding:35px var(--pad) 54px}h2{font:900 italic 30px Arial;letter
 .bio h3{margin:0 0 20px;flex-wrap:wrap}
 .projects{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:22px;font:600 clamp(12px,1vw,16px)/1.6 sans-serif;color:#e3e5ea}
 .projects span{white-space:nowrap;border-left:2px solid var(--g);padding-left:9px}
+
+.sound{display:flex;align-items:center;gap:6px;margin-right:12px;border:1px solid #383b40;border-radius:7px;height:43px;padding:0 8px;background:#101315}
+#bgmSwitch,#skip{height:100%;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:bold;padding:0 4px}
+#skip{border-left:1px solid #383b40;padding-left:10px;color:#ddd}
+#skip svg{width:15px;fill:currentColor}
+#bgmSwitch[aria-pressed=true],#skip:hover{color:var(--g)}
+.eq{height:19px;display:flex;gap:2px;align-items:center}
+.eq i{height:5px;width:3px;background:var(--g)}
+.eq i:nth-child(2){height:13px;animation-delay:-.4s}
+.eq i:nth-child(3){height:18px;animation-delay:-.2s}
+.eq i:nth-child(4){height:9px;animation-delay:-.6s}
+@media(prefers-reduced-motion:no-preference){[aria-pressed=true] .eq i{animation:wave .7s infinite alternate ease-in-out}}
+@keyframes wave{to{transform:scaleY(.3)}}
+@media(max-width:990px){#fav{font-size:0;gap:0;padding:0 9px;height:41px}nav{gap:15px;font-size:12px}.sound{margin-left:auto;margin-right:6px}}
+@media(max-width:800px){nav{display:none}header{padding:0 3vw}.sound{padding:0 5px;gap:3px;height:41px}#skip{padding-left:7px}}
+@media(max-width:420px){.brand{font-size:13px}.brand svg{width:36px}.brand small{font-size:9px;letter-spacing:4px}#bgmSwitch{font-size:11px;gap:5px}}
+@media(max-width:355px){.brand svg{display:none}.eq{display:none}}
 </style></head>
-<body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 70 40"><path fill-rule="evenodd" d="M0 38 11 2H39L33 24H15L11 38ZM18 16H26L28 10H20ZM44 2H70L67 11H51L45 29H54L56 23H49L52 15H68L61 38H31Z"/></svg><span>POSSIBILITY<small>GAMES</small></span></a><nav><a href="#top">ホーム</a><a href="#games" onclick="filterBy(0)">ゲーム一覧</a><a href="#about">ABOUT</a></nav><button id="fav" onclick="filterBy(3);location.hash='games';document.querySelector('#games').scrollIntoView()">お気に入り</button></header>
+<body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 70 40"><path fill-rule="evenodd" d="M0 38 11 2H39L33 24H15L11 38ZM18 16H26L28 10H20ZM44 2H70L67 11H51L45 29H54L56 23H49L52 15H68L61 38H31Z"/></svg><span>POSSIBILITY<small>GAMES</small></span></a><nav><a href="#top">ホーム</a><a href="#games" onclick="filterBy(0)">ゲーム一覧</a><a href="#about">ABOUT</a></nav><div class="sound"><audio id="music" preload="none" loop playsinline src="kasasagi.m4a"></audio><button id="bgmSwitch" aria-pressed="false" aria-label="鵲-kasasagi- BGMの再生・一時停止"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="track">BGM OFF</span></button><button id="skip" aria-label="次の曲"><svg viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M19 4V20"/></svg></button></div><button id="fav" aria-label="お気に入り" onclick="filterBy(3);location.hash='games';document.querySelector('#games').scrollIntoView()">お気に入り</button></header>
 <main><div class="hero"><div class="art"></div><div id="feature" aria-live="polite"></div><div class="bars"><button onclick="show(0)" aria-label="おかえりなさい。"></button><button onclick="show(1)" aria-label="呪いのジェンガ"></button></div><div class="pager"><button class="circle" aria-label="前の作品" onclick="show(1-current)"></button><div class="number"></div><button class="circle" aria-label="次の作品" onclick="show(1-current)"></button></div></div>
 <section id="games"><div class="row"><h2>GAMES <small>ゲーム一覧</small></h2><div class="filters"></div></div><div class="grid"></div></section>
 <section id="about"><h2>ABOUT <small>Possibility Games について</small></h2>
@@ -48,4 +65,35 @@ const dlg=$('dialog')
 function detail(i){dlg.innerHTML='<button class="circle" aria-label="閉じる" onclick="dlg.close()">✕</button><img alt="" src="'+(i?pics[i]:'mother.webp')+'"><article><h3 id="detailTitle">'+titles[i]+'</h3>'+meta(i)+'<p>'+rules[i]+'</p><div class="actions">'+play(i)+'<a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent('『'+titles[i]+'』 #Possibilitygames '+urls[i])+'">𝕏 でシェア</a></div></article>';dlg.showModal()}
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
 $('#fav').insertAdjacentHTML('afterbegin',heart);$('.pager button').innerHTML=icon('M15 5 8 12 15 19');$('.pager button:last-child').innerHTML=icon('M9 5 16 12 9 19');show(0);filterBy(0)
+
+const music=$('#music'),switcher=$('#bgmSwitch'),cut=233.842125
+let wanted=false,failed=false
+function musicUI(){
+ const name=music.currentTime>=cut?'ANARCHY':'リザンテラ'
+ const label=failed?'再試行':music.paused?'BGM OFF':name
+ if($('#track').textContent!==label)$('#track').textContent=label
+ switcher.setAttribute('aria-pressed',String(!music.paused))
+ switcher.title='鵲-kasasagi- / '+name+(music.paused?' を再生':' を一時停止')
+}
+async function startMusic(){
+ wanted=true
+ if(failed){failed=false;music.load()}
+ try{await music.play()}catch(e){if(e.name!=='AbortError'){wanted=false;failed=e.name!=='NotAllowedError'}}
+ musicUI()
+}
+function silence(){wanted=false;music.pause();musicUI()}
+for(const event of ['playing','pause','timeupdate','seeked'])music.addEventListener(event,musicUI)
+music.addEventListener('error',()=>{failed=true;wanted=false;musicUI()})
+switcher.onclick=()=>{if(!music.paused){silence();try{localStorage.pgMusic='off'}catch{}}else{try{localStorage.pgMusic='on'}catch{}startMusic()}}
+$('#skip').onclick=()=>{
+ const next=music.currentTime>=cut?0:cut
+ const seek=()=>{music.currentTime=next;musicUI()}
+ if(music.readyState)seek();else music.addEventListener('loadedmetadata',seek,{once:true})
+ try{localStorage.pgMusic='on'}catch{}
+ startMusic()
+}
+for(const event of ['click','auxclick'])document.addEventListener(event,e=>{if(e.target.closest('a.primary'))silence()},true)
+window.addEventListener('pagehide',silence)
+musicUI()
+try{if(localStorage.pgMusic!=='off')startMusic()}catch{}
 </script></body></html>
