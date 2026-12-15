@@ -71,6 +71,25 @@ header,footer{position:absolute;left:4vw;right:4vw;display:flex;justify-content:
 .record407 .archive b{margin-right:10px}
 .record407 .share407{font-size:12px;letter-spacing:0;padding:0 8px;min-height:38px}
 @media(max-width:400px){.record407 .archive{font-size:13px;letter-spacing:0}.record407 .archive b{margin-right:6px}.entries{padding-inline:9px}.record407 .archive small{font-size:11px}}
+#shareBox{box-sizing:border-box;width:min(94vw,670px);max-height:90dvh;max-width:96vw;margin:auto;overflow:auto;background:#091215;color:#eaf3f2;border:1px solid #546b6d;padding:clamp(12px,3vw,24px);font:14px/1.5 system-ui,sans-serif;letter-spacing:0;text-align:left}
+#shareBox::backdrop{background:#020509dc}
+#shareBox h2{margin:0;font:600 20px serif}
+#shareBox .bar407{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#shareBox .body407{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:18px}
+#shareBox img{width:100%;aspect-ratio:9/16;display:block;background:#030708;object-fit:contain}
+#shareBox .actions407{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+#shareBox :is(button,a){display:flex;align-items:center;justify-content:center;min-height:42px;box-sizing:border-box;text-decoration:none;font:14px system-ui,sans-serif;letter-spacing:0;cursor:pointer;color:#eaf3f2;background:#142226;border:1px solid #516366;padding:7px}
+#shareBox :is(button,a):is(:hover,:focus-visible){color:#091215;background:#dfefec}
+#shareBox [hidden]{display:none!important}
+#shareBox #closeShare{border:none;background:transparent;color:#c8d5d5}
+#shareBox label{display:flex;gap:6px;align-items:center;padding:8px 0}
+#shareBox input{width:18px;height:18px;accent-color:#a04137}
+#shareBox small{display:block;font-size:12px;color:#b8c9c9}
+#shareBox #save407{background:#d5e4df;color:#0c171a}
+#shareBox textarea{box-sizing:border-box;width:100%;font-size:16px;background:#081013;color:white}
+#shareBox #message407{font-size:13px;color:#ebc2af;margin:6px 0}
+#shareBox .wide407{grid-column:1/-1}
+@media(max-width:550px){#shareBox .body407{display:block}#shareBox img{width:auto;height:clamp(115px,26dvh,245px);margin:auto}#shareBox .preview407{background:#030809;margin-bottom:8px}}
 </style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
 <header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
 <div id="view"></div><footer><button id="room" onclick="room()">407号室　玄関</button><span id="clock">23:47:00</span></footer></main>
@@ -81,6 +100,26 @@ header,footer{position:absolute;left:4vw;right:4vw;display:flex;justify-content:
 <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Google によるデータの利用</a>
 <div><button id="statsNo">許可しない</button><button id="statsYes">許可する</button></div>
 </dialog>
+<dialog id="shareBox" aria-labelledby="shareHeading">
+<div class="bar407"><h2 id="shareHeading">結末をシェア</h2><button id="closeShare">閉じる ×</button></div>
+<div class="body407"><div class="preview407"><img id="card407" alt="ストーリーズ用画像のプレビュー"></div>
+<div><strong id="result407"></strong>
+<label><input type="checkbox" id="hide407">結末名を隠す</label>
+<div class="actions407">
+<a id="postX" target="_blank" rel="noopener noreferrer">X</a>
+<a id="postThreads" target="_blank" rel="noopener noreferrer">Threads</a>
+<a id="postLine" target="_blank" rel="noopener noreferrer">LINE</a>
+<button id="copy407">結果をコピー</button>
+<button id="native407" class="wide407" hidden>その他のアプリで共有</button>
+</div>
+<small>投稿文にはゲームのURLが入ります。</small>
+<div class="actions407">
+<a id="save407" class="wide407" hidden>縦画像を保存（9:16）</a>
+<button class="wide407" id="file407" hidden>画像を共有</button>
+</div>
+<small>Instagramのストーリーズには、保存した画像を選んでください。保存できないときは画像を長押ししてください。</small>
+<p id="message407" role="status"></p><textarea id="manual407" aria-label="コピー用の投稿文" rows="5" readonly hidden></textarea>
+</div></div></dialog>
 <script>
 const $=s=>document.getElementById(s),app=$('app'),scene=$('scene'),v=$('view'),names=['','母','父','妹'],ctx=$('grain').getContext('2d'),noise=ctx.createImageData(340,220)
 setInterval(()=>{let d=new Uint32Array(noise.data.buffer);for(let i=0;i<d.length;i++)d[i]=0xff000000|Math.random()*255*65793;ctx.putImageData(noise,0,0)},95)
@@ -399,12 +438,110 @@ const hints=['本物ではない誰かに、鍵を開ける。','帰ってきた
 const num=i=>String(i+1).padStart(2,'0')
 function share407(i,compact=false){
  if(!seen.has(i))return ''
- const result='END '+num(i)+'：'+endings[i]
+ const link='<button class="share407" aria-label="END '+num(i)+' をシェア" onclick="openShare407('+i+')">'+(compact?'シェア':'結果をシェア')+'</button>'
+ return compact?link:'<div class="shareRow"><span>発見した結末 '+seen.size+' / '+endings.length+'</span>'+link+'</div>'
+}
+const box407=$('shareBox'),notice407=$('message407')
+let chosen407,serial407=0,body407='',blobURL407='',file407=null
+function resetCard407(){
+ serial407++
+ $('save407').hidden=$('file407').hidden=$('manual407').hidden=true
+ $('save407').removeAttribute('href')
+ $('card407').removeAttribute('src')
+ file407=null
+ if(blobURL407)URL.revokeObjectURL(blobURL407)
+ blobURL407=''
+}
+function openShare407(i){
+ if(!seen.has(i))return
+ chosen407=i
+ box407.showModal()
+ box407.scrollTop=0
+ refresh407()
+}
+function refresh407(){
+ resetCard407()
+ const i=chosen407,hidden=$('hide407').checked
+ const title='END '+num(i)+(hidden?'':'：'+endings[i])
  const progress=seen.size+' / '+endings.length
- const text=['『おかえりなさい。』で私が辿り着いた結末は','【'+result+'】','発見した結末 '+progress,'','あなたは本物の家族を見抜けますか？','https://possibility-games.github.io/okaeri-0407-gen/','','#ここ何処やねん可能性事案 #Possibilitygames'].join('\n')
- const href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)
- const link='<a class="share407" target="_blank" rel="noopener noreferrer" aria-label="'+result+'をXでシェア（投稿画面を開く）" href="'+href+'">'+(compact?'Xでシェア':'Xで結果をシェア')+'</a>'
- return compact?link:'<div class="shareRow"><span>発見した結末 '+progress+'</span>'+link+'</div>'
+ body407=['『おかえりなさい。』で私が辿り着いた結末は','【'+title+'】','発見した結末 '+progress,'','あなたは本物の家族を見抜けますか？','https://possibility-games.github.io/okaeri-0407-gen/','','#ここ何処やねん可能性事案 #Possibilitygames'].join('\n')
+ $('result407').textContent=title+'　発見 '+progress
+ const query=encodeURIComponent(body407)
+ $('postX').href='https://twitter.com/intent/tweet?text='+query
+ $('postThreads').href='https://www.threads.com/intent/post?text='+query
+ $('postLine').href='https://line.me/R/share?text='+query
+ $('native407').hidden=typeof navigator.share!=='function'
+ $('manual407').value=body407
+ notice407.textContent='画像を準備中…'
+ const job=serial407
+ build407(i,hidden).then(blob=>{
+  if(job!==serial407)return
+  if(!blob)throw Error()
+  const name='okaeri-end-'+num(i)+'.png'
+  blobURL407=URL.createObjectURL(blob)
+  $('card407').src=$('save407').href=blobURL407
+  $('save407').download=name
+  $('save407').hidden=false
+  notice407.textContent=''
+  if(navigator.share&&navigator.canShare&&typeof File!=='undefined'){
+   try{file407=new File([blob],name,{type:'image/png'});$('file407').hidden=!navigator.canShare({files:[file407]})}catch{}
+  }
+ }).catch(()=>{if(job===serial407)notice407.textContent='画像を作成できませんでした。投稿文は共有できます。'})
+}
+$('closeShare').onclick=()=>box407.close()
+box407.onclose=()=>{if(!box407.open)resetCard407()}
+$('hide407').onchange=refresh407
+$('copy407').onclick=async()=>{
+ const job=serial407
+ try{await navigator.clipboard.writeText(body407);if(job===serial407)notice407.textContent='結果とURLをコピーしました。'}
+ catch{if(job!==serial407)return
+  const field=$('manual407');field.hidden=false;field.focus();field.select()
+  notice407.textContent='下の文章を選択してコピーしてください。'}
+}
+async function native407(data){
+ try{await navigator.share(data)}catch(e){if(e.name!=='AbortError')notice407.textContent='共有できませんでした。コピーか画像の保存をお試しください。'}
+}
+$('native407').onclick=()=>native407({text:body407})
+$('file407').onclick=()=>{if(file407)native407({files:[file407]})}
+const art407=[
+ ['before',2,0],['before',2,1],['people',2,3],['before',2,3],
+ ['people',2,0],['after',3,1],['people',2,1],['people',2,2],['after',3,4],['after',3,5]
+]
+async function build407(i,hide){
+ const [asset,cols,tile]=art407[i]
+ const img=new Image()
+ await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=asset+'.png'})
+ const canvas=document.createElement('canvas')
+ canvas.width=1080;canvas.height=1920
+ paint407(canvas.getContext('2d'),img,i,hide)
+ return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+}
+function paint407(c,img,i,hide){
+ const [,cols,tile]=art407[i],w=img.width/cols,h=img.height/2
+ const paper='#edf3ed',red='#f15344',gray='#abc4c4'
+ const type=(str,x,y,px,color=paper,font='monospace',align='left')=>{
+  c.fillStyle=color;c.textAlign=align;c.font=px+'px '+font;c.fillText(str,x,y)
+ }
+ const serif='"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif'
+ c.fillStyle='#04090c';c.fillRect(0,0,1080,1920)
+ c.drawImage(img,tile%cols*w+4,Math.floor(tile/cols)*h+4,w-8,h-8,0,40,1080,1080)
+ const g=c.createLinearGradient(0,40,0,1120)
+ for(const [k,a] of [[0,1],[.32,.06],[.6,0],[.91,.93],[1,1]])g.addColorStop(k,'rgba(4,9,12,'+a+')')
+ c.fillStyle=g;c.fillRect(0,40,1080,1080)
+ c.fillStyle='#03090c22';for(let y=40;y<1120;y+=5)c.fillRect(0,y,1080,2)
+ c.fillStyle=red;c.beginPath();c.arc(101,245,12,0,Math.PI*2);c.fill()
+ type('REC   407',134,257,34)
+ type('23:59:59',986,257,34,paper,'monospace','right')
+ type('END',88,1042,62,gray)
+ type(num(i),248,1042,160)
+ c.fillStyle=red;c.fillRect(90,1090,80,5)
+ type(hide?'結末の記録':endings[i],84,1236,i===3?91:112,paper,serif)
+ type('発見した結末',90,1352,36,gray,serif)
+ type(String(seen.size).padStart(2,'0')+' / 10',984,1354,44,paper,'monospace','right')
+ for(let j=0;j<10;j++){c.fillStyle=j===i?red:seen.has(j)?paper:'#314045';c.fillRect(90+91*j,1400,78,8)}
+ type('おかえりなさい',88,1560,77,paper,serif)
+ type('。',630,1560,77,red,serif)
+ type('P O S S I B I L I T Y   G A M E S',92,1640,25,gray)
 }
 function still(i){
  const col=i<4?2:3,j=i<4?i:i-4
