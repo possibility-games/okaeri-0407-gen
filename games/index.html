@@ -41,7 +41,7 @@ section,footer{padding:35px var(--pad) 54px}h2{font:900 italic 30px Arial;letter
 @media(max-width:800px){nav{display:none}header{padding:0 3vw}.sound{padding:0 5px;gap:3px;height:41px}#skip{padding-left:7px}}
 @media(max-width:420px){.brand{font-size:13px}.brand svg{width:36px}.brand small{font-size:9px;letter-spacing:4px}#bgmSwitch{font-size:11px;gap:5px}}
 @media(max-width:355px){.brand svg{display:none}.eq{display:none}}
-</style></head>
+footer{flex-wrap:wrap;gap:14px}#analyticsNotice{max-height:85vh;overflow:auto}</style></head>
 <body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 70 40"><path fill-rule="evenodd" d="M0 38 11 2H39L33 24H15L11 38ZM18 16H26L28 10H20ZM44 2H70L67 11H51L45 29H54L56 23H49L52 15H68L61 38H31Z"/></svg><span>POSSIBILITY<small>GAMES</small></span></a><nav><a href="#top">ホーム</a><a href="#games" onclick="filterBy(0)">ゲーム一覧</a><a href="#about">ABOUT</a></nav><div class="sound"><audio id="music" preload="none" loop playsinline src="kasasagi.m4a"></audio><button id="bgmSwitch" aria-pressed="false" aria-label="鵲-kasasagi- BGMの再生・一時停止"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="track">BGM OFF</span></button><button id="skip" aria-label="次の曲"><svg viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M19 4V20"/></svg></button></div><button id="fav" aria-label="お気に入り" onclick="filterBy(3);location.hash='games';document.querySelector('#games').scrollIntoView()">お気に入り</button></header>
 <main><div class="hero"><div class="art"></div><div id="feature" aria-live="polite"></div><div class="bars"><button onclick="show(0)" aria-label="おかえりなさい。"></button><button onclick="show(1)" aria-label="呪いのジェンガ"></button></div><div class="pager"><button class="circle" aria-label="前の作品" onclick="show(1-current)"></button><div class="number"></div><button class="circle" aria-label="次の作品" onclick="show(1-current)"></button></div></div>
 <section id="games"><div class="row"><h2>GAMES <small>ゲーム一覧</small></h2><div class="filters"></div></div><div class="grid"></div></section>
@@ -51,7 +51,7 @@ section,footer{padding:35px var(--pad) 54px}h2{font:900 italic 30px Arial;letter
 <div class="bio"><h3>gen<span>鵲-kasasagi- / Vocal</span></h3>
 <div class="projects"><span>GEN×gen journey</span><span>歌謡食堂</span><span>ナナマルキカク</span></div>
 <p>ひとりで息をひそめる夜も、みんなで笑い転げる夜も。<br>Possibility Games は、gen が手がけるオリジナルゲームのコレクションです。</p></div></div></section></main>
-<footer>© 2026 Possibility Games<a href="#top">ページ上部へ ↑</a></footer><dialog aria-labelledby="detailTitle"></dialog>
+<footer>© 2026 Possibility Games<a href="#top">ページ上部へ ↑</a><button id="pgSettings">アクセス解析設定</button></footer><aside id="analyticsNotice" hidden aria-label="アクセス解析の設定" style="position:fixed;bottom:12px;left:3%;width:min(94%,460px);z-index:8;background:#101315;color:white;border:1px solid #535b60;padding:18px;border-radius:12px;font-size:13px;line-height:1.65;box-shadow:0 5px 30px #0008">サイト改善のため、同意いただいた場合にGoogle アナリティクスでCookieを使用し、閲覧状況、ゲームへのクリック、BGMの再生状況を計測します。選択はページ下部で変更できます。<br><a style="text-decoration:underline" target="_blank" rel="noopener" href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの利用</a><div style="display:flex;gap:12px;margin-top:10px"><button class="btn" id="pgNo" style="flex:1;padding:0">許可しない</button><button class="btn" id="pgYes" style="flex:1;padding:0;color:var(--g)">許可する</button></div></aside><dialog aria-labelledby="detailTitle"></dialog>
 <script>
 const $=s=>document.querySelector(s),icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>',heart=icon('M12 21 3 12C-2 5 6 0 12 6C18 0 26 5 21 12Z'),person=icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 0 1 16 0Z'),pad=icon('M8 5h8q4 0 5 6l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-6 5-6ZM6 11h4M8 9v4M15 12h.2M18 10h.2')
 const titles=['おかえりなさい。','呪いのジェンガ'],genre=['心理ホラー','パーティー'],players=['1人用','複数人用'],urls=['okaeri-0407-gen','curse-jenga'].map(x=>'https://possibility-games.github.io/'+x+'/'),pics=['okaeri.webp','jenga.webp'],copy=['「ただいま。」その声、本当に家族ですか？<br>インターホン越しに、本物の家族を見極めろ。','抜くたび、呪いが増えていく。<br>次の一本、左手だけで抜けますか？'],rules=['雨の夜、407号室に帰ってくる母、父、妹。映像と声を頼りに、ドアを開けるか、見送るかを選ぼう。通常モードと家族照合モードで、10通りの結末を探してみよう。','実物のジェンガを用意して、代表者がルームを作成。ほかの人はルームコードで参加しよう。順番にブロックを抜き、ルーレットを回して、増え続ける呪いを守りながら遊ぼう。全42種類。']
@@ -96,4 +96,55 @@ for(const event of ['click','auxclick'])document.addEventListener(event,e=>{if(e
 window.addEventListener('pagehide',silence)
 musicUI()
 try{if(localStorage.pgMusic!=='off')startMusic()}catch{}
+
+// Possibility Games — optional analytics
+const analyticsId='G-PVP91FB76E'
+let analyticsEnabled=false, lastTrack=''
+function sendEvent(name, params){
+ if(analyticsEnabled)window.gtag('event', name, params)
+}
+function startAnalytics(){
+ if(analyticsEnabled||!/^G-[A-Z0-9]+$/.test(analyticsId))return
+ window.dataLayer=window.dataLayer||[]
+ window.gtag=function(){window.dataLayer.push(arguments)}
+ window['ga-disable-'+analyticsId]=false
+ window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+ window.gtag('js',new Date())
+ window.gtag('config',analyticsId,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_path:'/okaeri-0407-gen/games/'})
+ analyticsEnabled=true
+ const tag=document.createElement('script')
+ tag.async=true
+ tag.src='https://www.googletagmanager.com/gtag/js?id='+analyticsId
+ document.head.appendChild(tag)
+}
+const notice=$('#analyticsNotice')
+function preference(ok){
+ try{localStorage.setItem('pgAnalytics',ok?'yes':'no')}catch{}
+ notice.hidden=true
+ if(ok)startAnalytics()
+ else if(analyticsEnabled){window['ga-disable-'+analyticsId]=true;location.reload()}
+}
+$('#pgYes').onclick=()=>preference(true)
+$('#pgNo').onclick=()=>preference(false)
+$('#pgSettings').onclick=()=>{notice.hidden=false;$('#pgNo').focus()}
+let choice
+try{choice=localStorage.getItem('pgAnalytics')}catch{}
+if(choice==='yes')startAnalytics()
+else if(choice!=='no')notice.hidden=false
+function recordTrack(){
+ if(!analyticsEnabled||music.paused||music.seeking||music.readyState<2)return
+ const track=music.currentTime>=cut?'ANARCHY':'リザンテラ'
+ if(lastTrack===track)return
+ lastTrack=track
+ sendEvent('bgm_play',{track_name:track})
+}
+for(const evt of ['playing','timeupdate'])music.addEventListener(evt,recordTrack)
+music.addEventListener('pause',()=>lastTrack='')
+for(const evt of ['click','auxclick'])document.addEventListener(evt,e=>{
+ if(evt==='auxclick'&&e.button!==1)return
+ const a=e.target.closest('a.primary')
+ if(!a)return
+ const i=urls.indexOf(a.href)
+ if(i>=0)sendEvent('game_play_click',{game_title:titles[i],placement:a.closest('dialog')?'details':'featured'})
+},true)
 </script></body></html>
