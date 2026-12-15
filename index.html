@@ -401,7 +401,7 @@ function share407(i,compact=false){
  if(!seen.has(i))return ''
  const result='END '+num(i)+'：'+endings[i]
  const progress=seen.size+' / '+endings.length
- const text=['『おかえりなさい。』で私が辿り着いた結末は','【'+result+'】','発見した結末 '+progress,'','あなたは本物の家族を見抜けますか？','https://possibility-games.github.io/okaeri-0407-gen/','','#おかえりなさいゲーム #Possibilitygames'].join('\n')
+ const text=['『おかえりなさい。』で私が辿り着いた結末は','【'+result+'】','発見した結末 '+progress,'','あなたは本物の家族を見抜けますか？','https://possibility-games.github.io/okaeri-0407-gen/','','#ここ何処やねん可能性事案 #Possibilitygames'].join('\n')
  const href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)
  const link='<a class="share407" target="_blank" rel="noopener noreferrer" aria-label="'+result+'をXでシェア（投稿画面を開く）" href="'+href+'">'+(compact?'Xでシェア':'Xで結果をシェア')+'</a>'
  return compact?link:'<div class="shareRow"><span>発見した結末 '+progress+'</span>'+link+'</div>'
