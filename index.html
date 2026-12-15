@@ -90,6 +90,15 @@ header,footer{position:absolute;left:4vw;right:4vw;display:flex;justify-content:
 #shareBox #message407{font-size:13px;color:#ebc2af;margin:6px 0}
 #shareBox .wide407{grid-column:1/-1}
 @media(max-width:550px){#shareBox .body407{display:block}#shareBox img{width:auto;height:clamp(115px,26dvh,245px);margin:auto}#shareBox .preview407{background:#030809;margin-bottom:8px}}
+#view .entries .reset407{display:block;margin:18px auto 6px;min-height:44px;padding:10px 14px;border:0;background:transparent;color:#cea59c;font:13px sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px}
+#view .entries .reset407:focus-visible,#view .entries .reset407:hover{color:#ffe1da;background:#361a19}
+#resetDialog{box-sizing:border-box;margin:auto;padding:22px;width:min(92vw,400px);max-height:88dvh;overflow:auto;background:#0a1214;color:#edf2ef;border:1px solid #687a7a;font:14px/1.7 sans-serif;text-align:left}
+#resetDialog::backdrop{background:#000b}
+#resetDialog h2{font:600 18px serif;margin:0 0 14px}
+#resetDialog div{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+#resetDialog button{min-height:46px;flex:1 0 115px;padding:9px 4px;letter-spacing:.04em}
+#resetDialog .erase407{color:#ffcbc1;background:#341916;border-color:#975348}
+#resetError{color:#ffb9aa}
 </style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
 <header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
 <div id="view"></div><footer><button id="room" onclick="room()">407号室　玄関</button><span id="clock">23:47:00</span></footer></main>
@@ -99,6 +108,12 @@ header,footer{position:absolute;left:4vw;right:4vw;display:flex;justify-content:
 許可しなくても遊べます。タイトル画面でいつでも変更できます。<br>
 <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Google によるデータの利用</a>
 <div><button id="statsNo">許可しない</button><button id="statsYes">許可する</button></div>
+</dialog>
+<dialog id="resetDialog" aria-labelledby="resetHeading" aria-describedby="resetInfo">
+<h2 id="resetHeading">結末の記録を消しますか？</h2>
+<p id="resetInfo">このブラウザで見つけた結末と関連メモをすべて消し、0 / 10 に戻します。解放した特典も最初の状態に戻ります。<br>この操作は取り消せません。</p>
+<p id="resetError" role="alert" hidden>記録を完全に消去できませんでした。ブラウザの保存設定を確認してください。</p>
+<div><button type="button" autofocus onclick="this.closest('dialog').close()">キャンセル</button><button type="button" class="erase407" onclick="clearEndings407()">記録を消す</button></div>
 </dialog>
 <dialog id="shareBox" aria-labelledby="shareHeading">
 <div class="bar407"><h2 id="shareHeading">結末をシェア</h2><button id="closeShare">閉じる ×</button></div>
@@ -583,7 +598,27 @@ function end(i,reason='',replay=false){
 }
 function hint(i){panel('HINT / '+num(i),'未発見の結末','<p>'+hints[i]+'</p>',button('記録に戻る','records()')+back())}
 function invitation(){panel('407 / GUEST','差出人のない招待状','<p>今夜だけ、留守番の決まりを忘れて。<br>六人のお客様を、全員招き入れてください。<br>一人でも断れば、宴は終わり。</p>',button('招待状を受け取る','invite()')+back())}
-function records(){feed();run=false;v.innerHTML='<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>'+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?'<button class="aux red" onclick="invitation()">封のされた招待状</button>':'')+endings.map((x,i)=>'<div class="record407"><button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:'？？？')+'<small>'+(seen.has(i)?'再生':'ヒント')+' 〉</small></button>'+share407(i,true)+'</div>').join('')+'</div></section>'}
+function records(){feed();run=false;v.innerHTML='<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>'+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?'<button class="aux red" onclick="invitation()">封のされた招待状</button>':'')+endings.map((x,i)=>'<div class="record407"><button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:'？？？')+'<small>'+(seen.has(i)?'再生':'ヒント')+' 〉</small></button>'+share407(i,true)+'</div>').join('')+(seen.size?'<button type="button" class="reset407" onclick="askReset407()">結末の記録をリセット</button>':'')+'</div></section>'}
+function askReset407(){
+ if(!seen.size)return
+ $('resetError').hidden=true
+ $('resetDialog').showModal()
+}
+function clearEndings407(){
+ const dialog=$('resetDialog')
+ if(!dialog.open||!seen.size)return
+ try{
+  for(let i=0;i<endings.length;i++)localStorage.removeItem('407note'+i)
+  localStorage.removeItem('okaeri407')
+ }catch{
+  $('resetError').hidden=false
+  return
+ }
+ seen.clear()
+ home=[];q=[];index=0;now=null;statsMode=null
+ dialog.close()
+ showGameTitle()
+}
 const statsId='G-PVP91FB76E',statsKey='okaeri407Analytics',statsPanel=$('stats407')
 let statsOn=false,statsLoaded=false,statsMode=null
 function openStats(){if(!statsPanel.open)statsPanel.showModal()}
