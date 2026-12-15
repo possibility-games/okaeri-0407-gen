@@ -63,6 +63,14 @@ header,footer{position:absolute;left:4vw;right:4vw;display:flex;justify-content:
 #stats407 div{display:flex;gap:10px;margin-top:16px}
 #stats407 button{flex:1;padding:10px 2px;letter-spacing:.06em}
 #view .home .statsLink{display:block;margin:8px auto 0;font:12px sans-serif;color:#c5d5d5;padding:7px;background:transparent;border:0;text-decoration:underline;letter-spacing:.07em}
+.share407{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;color:#f0f6f5;background:#070d10;border:1px solid #7a9092;text-decoration:none;font-size:14px;letter-spacing:.05em;white-space:nowrap;pointer-events:auto;touch-action:manipulation}
+.share407:hover,.share407:focus-visible{background:#ecf4f2;color:#081012}
+.shareRow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px auto;color:#bbc9c9;font-size:13px}
+.record407{display:flex;align-items:center;border-top:1px solid #ffffff26;gap:5px}
+.record407 .archive{flex:1;min-width:0;min-height:50px;border:0}
+.record407 .archive b{margin-right:10px}
+.record407 .share407{font-size:12px;letter-spacing:0;padding:0 8px;min-height:38px}
+@media(max-width:400px){.record407 .archive{font-size:13px;letter-spacing:0}.record407 .archive b{margin-right:6px}.entries{padding-inline:9px}.record407 .archive small{font-size:11px}}
 </style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
 <header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
 <div id="view"></div><footer><button id="room" onclick="room()">407号室　玄関</button><span id="clock">23:47:00</span></footer></main>
@@ -189,7 +197,7 @@ function dawn(page=0){
  if(page===0){unlockSound();tone(294,0,3,.032);tone(440,.6,3,.02)}
  if(page===4)say('message',.12)
  const nav=(page===4?button('もう一度聞く','dawn(4)')+' ':'')+(page<scenes.length-1?button(page===3?'留守電を再生する':'次へ','dawn('+(page+1)+')'):button('もう一度','guide(false)'))
- v.innerHTML='<section class="ep sunrise">'+photo+'<div class="copy"><div class="tag">END 04　/　'+(page+1)+' OF '+scenes.length+'</div><h2>おかえりなさい。</h2><p id="story"></p>'+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+')">前へ</button>':'')+'<button class="aux" onclick="records()">結末の記録</button>'+back()+'</div></section>'
+ v.innerHTML='<section class="ep sunrise">'+photo+'<div class="copy"><div class="tag">END 04　/　'+(page+1)+' OF '+scenes.length+'</div><h2>おかえりなさい。</h2><p id="story"></p>'+(page===scenes.length-1?share407(3):'')+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+')">前へ</button>':'')+'<button class="aux" onclick="records()">結末の記録</button>'+back()+'</div></section>'
  $('story').textContent=story
 }
 
@@ -389,6 +397,15 @@ function last(){seconds=780;feed();take=visitorVoice(0,1);say(take,.68,'phone');
 const endings=['侵入','置き去り','六人家族','おかえりなさい。','留守番','407号室','母の愛','満員御礼','外側','二周目']
 const hints=['本物ではない誰かに、鍵を開ける。','帰ってきた家族を見送る。','最後に三人を迎える。','最後まで「一人ずつ」を守る。','二人が帰ったら、次の訪問中にメモを開く。','訪問中、左下の部屋番号に触れる。','三つの顔が見えたら、母を呼ぶ。','一つ結末を見てから、記録の招待状を開く。','最後の呼び鈴で、外へ出る。','朝を迎えた後、タイトル画面をよく見る。']
 const num=i=>String(i+1).padStart(2,'0')
+function share407(i,compact=false){
+ if(!seen.has(i))return ''
+ const result='END '+num(i)+'：'+endings[i]
+ const progress=seen.size+' / '+endings.length
+ const text=['『おかえりなさい。』で私が辿り着いた結末は','【'+result+'】','発見した結末 '+progress,'','あなたは本物の家族を見抜けますか？','https://possibility-games.github.io/okaeri-0407-gen/','','#おかえりなさいゲーム #Possibilitygames'].join('\n')
+ const href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)
+ const link='<a class="share407" target="_blank" rel="noopener noreferrer" aria-label="'+result+'をXでシェア（投稿画面を開く）" href="'+href+'">'+(compact?'Xでシェア':'Xで結果をシェア')+'</a>'
+ return compact?link:'<div class="shareRow"><span>発見した結末 '+progress+'</span>'+link+'</div>'
+}
 function still(i){
  const col=i<4?2:3,j=i<4?i:i-4
  return '<div class="still" role="img" aria-label="'+endings[i]+'" style="background-image:url('+(i<4?'before':'after')+'.png);background-size:'+col*100+'% 200%;background-position:'+j%col*100/(col-1)+'% '+Math.floor(j/col)*100+'%"></div>'
@@ -424,12 +441,12 @@ function end(i,reason='',replay=false){
  'タイトルに戻ったはずだった。\n画面の中の僕が、僕より先に笑った。\n\n「次はそっちが、帰ってくる番だよ」']
  const pitch=[66,440,110,392,294,86,330,262,660,98][i]
  tone(pitch,0,2);tone(i===8?524:pitch*(i===3||i===7?1.5:1.024),.38,2)
- v.innerHTML='<section class="ep">'+still(i)+'<div class="copy"><div class="tag">END '+num(i)+' / 10</div><h2>'+endings[i]+'</h2><p id="story"></p>'+button('もう一度','guide(false)')+'<br><button class="aux" onclick="records()">結末の記録</button>'+back()+'</div></section>'
+ v.innerHTML='<section class="ep">'+still(i)+'<div class="copy"><div class="tag">END '+num(i)+' / 10</div><h2>'+endings[i]+'</h2><p id="story"></p>'+share407(i)+button('もう一度','guide(false)')+'<br><button class="aux" onclick="records()">結末の記録</button>'+back()+'</div></section>'
  $('story').textContent=words[i]
 }
 function hint(i){panel('HINT / '+num(i),'未発見の結末','<p>'+hints[i]+'</p>',button('記録に戻る','records()')+back())}
 function invitation(){panel('407 / GUEST','差出人のない招待状','<p>今夜だけ、留守番の決まりを忘れて。<br>六人のお客様を、全員招き入れてください。<br>一人でも断れば、宴は終わり。</p>',button('招待状を受け取る','invite()')+back())}
-function records(){feed();run=false;v.innerHTML='<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>'+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?'<button class="aux red" onclick="invitation()">封のされた招待状</button>':'')+endings.map((x,i)=>'<button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:'？？？')+'<small>'+(seen.has(i)?'再生':'ヒント')+' 〉</small></button>').join('')+'</div></section>'}
+function records(){feed();run=false;v.innerHTML='<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>'+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?'<button class="aux red" onclick="invitation()">封のされた招待状</button>':'')+endings.map((x,i)=>'<div class="record407"><button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:'？？？')+'<small>'+(seen.has(i)?'再生':'ヒント')+' 〉</small></button>'+share407(i,true)+'</div>').join('')+'</div></section>'}
 const statsId='G-PVP91FB76E',statsKey='okaeri407Analytics',statsPanel=$('stats407')
 let statsOn=false,statsLoaded=false,statsMode=null
 function openStats(){if(!statsPanel.open)statsPanel.showModal()}
