@@ -7,7 +7,7 @@ const Lines=(()=>{
  ];
  const lengths=[[2.61, 2.708, 1.528, 1.848, 1.458, 1.368, 2.178, 1.958, 1.898, 2.408, 3.178, 4.578], [3.17, 3.268, 2.048, 2.718, 2.638, 2.248, 2.318, 3.038, 1.878, 3.128, 4.078, 5.248], [1.9, 4.1, 1.808, 2.76, 2.588, 1.838, 2.44, 3.98, 3.088, 3.948, 1.983, 6.155], [2.498, 2.348, 2.468, 2.198, 1.561, 1.487, 0.728, 0.714, 2.198, 1.418, 2.498, 3.818]];
  const el=id=>document.getElementById(id),caption=el('caption'),cache=new Map();
- let stage=0,who='',current=null,seq=0,last=-1,turns=0,lastTurn=-10,launched=false;
+ let stage=0,who='',current=null,seq=0,last=-1,turns=0,lastTurn=-10;
  const file=(s,n)=>'voices/'+s+'-'+String(n).padStart(2,'0')+'.mp3';
  function prepare(s){for(let i=0;i<12;i++){
   const key=file(s,i);
@@ -73,11 +73,10 @@ const Lines=(()=>{
   Cinema.duck(value>0);
  }
  el('voiceVol').oninput=volume;el('sound').addEventListener('change',volume);
- function enter(){launched=true;el('seat').hidden=true;el('choices').hidden=false;Cinema.unlock();say(0)}
- return {enter,stop,
-  reset(s,name){stop();stage=s;who=name;turns=0;last=-1;lastTurn=-10;prepare(s);
-   el('seat').hidden=launched;el('choices').hidden=!launched;
-   if(launched)say(0);
+ return {stop,
+  reset(s,name,lobby){stop();stage=s;who=name;turns=0;last=-1;lastTurn=-10;prepare(s);
+   el('seat').hidden=!lobby;el('choices').hidden=lobby;
+   if(!lobby)say(0);
   },
   item(){say(8)},
   open(turn,p,used){turns++;if(turn===1&&!used)say(p===1?2:3)},
