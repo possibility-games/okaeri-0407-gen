@@ -1,4 +1,15 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>おかえりなさい。｜407号室</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>おかえりなさい。｜407号室のインターホン心理ホラー｜Possibility Games</title>
+<meta name="description" content="雨の夜、407号室に帰ってくる家族。インターホンの映像と声で本物を見極め、解錠するか決めよう。スマホ・PCで遊べる無料の心理ホラーゲーム。全10種類の結末を収録。">
+<link rel="canonical" href="https://possibility-games.github.io/okaeri-0407-gen/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Possibility Games">
+<meta property="og:title" content="おかえりなさい。｜407号室のインターホン心理ホラー｜Possibility Games">
+<meta property="og:description" content="雨の夜、407号室に帰ってくる家族。インターホンの映像と声で本物を見極め、解錠するか決めよう。スマホ・PCで遊べる無料の心理ホラーゲーム。全10種類の結末を収録。">
+<meta property="og:url" content="https://possibility-games.github.io/okaeri-0407-gen/">
+<meta property="og:image" content="https://possibility-games.github.io/okaeri-0407-gen/games/okaeri.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"おかえりなさい。","url":"https://possibility-games.github.io/okaeri-0407-gen/","description":"雨の夜、407号室に帰ってくる家族。インターホンの映像と声で本物を見極め、解錠するか決めよう。スマホ・PCで遊べる無料の心理ホラーゲーム。全10種類の結末を収録。","image":"https://possibility-games.github.io/okaeri-0407-gen/games/okaeri.webp","inLanguage":"ja","author":{"@type":"Person","name":"gen"},"genre":"心理ホラー","gamePlatform":"Web browser","isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"Possibility Games","url":"https://possibility-games.github.io/okaeri-0407-gen/games/"}}</script>
 <link rel="preload" href="night.png" as="image"><style>
 #scene.monster{background-image:url(night.png);background-size:300% 200%;filter:brightness(1.13) contrast(1.05)}
 #scene.m6{background-position:0 0}#scene.m7{background-position:50% 0}#scene.m8{background-position:100% 0}
@@ -114,6 +125,7 @@ html[lang=en] .panel p{line-height:1.5}
 html[lang=en] .thought{font-size:clamp(17px,4vw,24px);padding:0 6vw}
 html[lang=en] .archive small{white-space:nowrap}
 @media(max-width:420px){html[lang=en] .entries{padding:0 8px 10px}html[lang=en] .record407 .archive{font-size:13px;gap:4px}html[lang=en] .record407 .share407{padding:0 7px}}
+.pg407{display:block;width:fit-content;max-width:100%;margin:5px auto;padding:7px;color:#d1e5e4;font:13px/1.45 sans-serif;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}.pg407:hover,.pg407:focus-visible{color:white;background:#223536}
 </style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
 <header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
 <div id="view"></div><footer><button id="room" onclick="room()"><span class="jp407">407号室　玄関</span><span class="en407">Room 407 · Entry</span></button><span id="clock">23:47:00</span></footer></main>
@@ -318,7 +330,7 @@ function dawn(page=0){
  if(page===0){unlockSound();tone(294,0,3,.032);tone(440,.6,3,.02)}
  if(page===4)say('message',.12)
  const nav=(page===4?button(L('もう一度聞く','Listen again'),'dawn(4)')+' ':'')+(page<scenes.length-1?button(page===3?L('留守電を再生する','Play voicemail'):L('次へ','Next'),'dawn('+(page+1)+')'):button(L('もう一度','Play again'),'guide(false)'))
- v.innerHTML='<section class="ep sunrise">'+photo+L('<div class="copy"><div class="tag">END 04　/　','<div class="copy"><div class="tag">END 04 / ')+(page+1)+' OF '+scenes.length+L('</div><h2>おかえりなさい。</h2><p id="story"></p>','</div><h2>Welcome Home.</h2><p id="story"></p>')+(page===scenes.length-1?share407(3):'')+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+L(')">前へ</button>',')">Back</button>'):'')+L('<button class="aux" onclick="records()">結末の記録</button>','<button class="aux" onclick="records()">Endings</button>')+back()+'</div></section>'
+ v.innerHTML='<section class="ep sunrise">'+photo+L('<div class="copy"><div class="tag">END 04　/　','<div class="copy"><div class="tag">END 04 / ')+(page+1)+' OF '+scenes.length+L('</div><h2>おかえりなさい。</h2><p id="story"></p>','</div><h2>Welcome Home.</h2><p id="story"></p>')+(page===scenes.length-1?share407(3):'')+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+L(')">前へ</button>',')">Back</button>'):'')+L('<button class="aux" onclick="records()">結末の記録</button>','<button class="aux" onclick="records()">Endings</button>')+back()+moreGames407()+'</div></section>'
  $('story').textContent=story
 }
 
@@ -350,7 +362,8 @@ function tone(h,t=0,d=1,g=.08,type='sine'){if(!on||!ac)return;let o=ac.createOsc
 function init(){unlockSound();tone(170,0,.2)}
 function feed(n=0){silence();scene.className='pic p'+n;scene.innerHTML='';app.className=n?'playing':''}
 let party=false
-function showGameTitle(){verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML=L('<div class="home"><nav class="lang407" aria-label="Language / 言語"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button></nav><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。</p><button class="start" onclick="guide(false)">','<div class="home"><nav class="lang407" aria-label="Language / 言語"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button></nav><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let your real family in.</p><button class="start" onclick="guide(false)">')+key+L('通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　','Normal Mode</button><button class="start checkStart" onclick="verify=true;guide(false)">Family Check</button><button class="aux" onclick="records()">Endings ')+seen.size+' / 10</button>'+(seen.has(3)?L('<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>','<button class="aux red" onclick="end(9)">Wait for morning again</button>'):'')+L('<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>','<button class="statsLink" onclick="openStats()">Analytics settings</button></div>')}
+function moreGames407(){return '<a class="pg407" href="https://possibility-games.github.io/okaeri-0407-gen/games/">Possibility Games · '+L('他のゲームで遊ぶ','More games')+'</a>'}
+function showGameTitle(){verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML=L('<div class="home"><nav class="lang407" aria-label="Language / 言語"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button></nav><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。</p><button class="start" onclick="guide(false)">','<div class="home"><nav class="lang407" aria-label="Language / 言語"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button></nav><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let your real family in.</p><button class="start" onclick="guide(false)">')+key+L('通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　','Normal Mode</button><button class="start checkStart" onclick="verify=true;guide(false)">Family Check</button><button class="aux" onclick="records()">Endings ')+seen.size+' / 10</button>'+(seen.has(3)?L('<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>','<button class="aux red" onclick="end(9)">Wait for morning again</button>'):'')+moreGames407()+L('<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>','<button class="statsLink" onclick="openStats()">Analytics settings</button></div>')}
 function panel(tag,heading,body,btn){v.innerHTML='<section class="panel"><div class="tag">'+tag+'</div><h2>'+heading+'</h2>'+body+btn+'</section>'}
 const button=(label,fn)=>'<button onclick="'+fn.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+label+'</button>',back=()=>L('<button class="aux" onclick="showGameTitle()">タイトルへ</button>','<button class="aux" onclick="showGameTitle()">Title screen</button>')
 let verify=false,plans=[],answers=[],asked=[],duration=15000
@@ -683,12 +696,12 @@ function end(i,reason='',replay=false){
  L('タイトルに戻ったはずだった。\n画面の中の僕が、僕より先に笑った。\n\n「次はそっちが、帰ってくる番だよ」','I thought I was back at the title screen.\nThe me on the screen smiled before I did.\n\n“Next time, it’s your turn to come home.”')]
  const pitch=[66,440,110,392,294,86,330,262,660,98][i]
  tone(pitch,0,2);tone(i===8?524:pitch*(i===3||i===7?1.5:1.024),.38,2)
- v.innerHTML='<section class="ep">'+still(i)+'<div class="copy"><div class="tag">END '+num(i)+' / 10</div><h2>'+endings[i]+'</h2><p id="story"></p>'+share407(i)+button(L('もう一度','Play again'),'guide(false)')+L('<br><button class="aux" onclick="records()">結末の記録</button>','<br><button class="aux" onclick="records()">Endings</button>')+back()+'</div></section>'
+ v.innerHTML='<section class="ep">'+still(i)+'<div class="copy"><div class="tag">END '+num(i)+' / 10</div><h2>'+endings[i]+'</h2><p id="story"></p>'+share407(i)+button(L('もう一度','Play again'),'guide(false)')+L('<br><button class="aux" onclick="records()">結末の記録</button>','<br><button class="aux" onclick="records()">Endings</button>')+back()+moreGames407()+'</div></section>'
  $('story').textContent=words[i]
 }
 function hint(i){panel('HINT / '+num(i),L('未発見の結末','Undiscovered ending'),'<p>'+hints[i]+'</p>',button(L('記録に戻る','Back to endings'),'records()')+back())}
 function invitation(){panel('407 / GUEST',L('差出人のない招待状','An unsigned invitation'),L('<p>今夜だけ、留守番の決まりを忘れて。<br>六人のお客様を、全員招き入れてください。<br>一人でも断れば、宴は終わり。</p>','<p>Just for tonight, forget the rules.<br>Welcome all six guests.<br>Turn even one away and the party ends.</p>'),button(L('招待状を受け取る','Accept invitation'),'invite()')+back())}
-function records(){feed();run=false;v.innerHTML=L('<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>','<section class="panel library"><div class="libraryHead"><h2>Endings <small>')+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?L('<button class="aux red" onclick="invitation()">封のされた招待状</button>','<button class="aux red" onclick="invitation()">Sealed invitation</button>'):'')+endings.map((x,i)=>'<div class="record407"><button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:L('？？？','???'))+'<small>'+(seen.has(i)?L('再生','Replay'):L('ヒント','Hint'))+' 〉</small></button>'+share407(i,true)+'</div>').join('')+(seen.size?L('<button type="button" class="reset407" onclick="askReset407()">結末の記録をリセット</button>','<button type="button" class="reset407" onclick="askReset407()">Reset endings</button>'):'')+'</div></section>'}
+function records(){feed();run=false;v.innerHTML=L('<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>','<section class="panel library"><div class="libraryHead"><h2>Endings <small>')+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?L('<button class="aux red" onclick="invitation()">封のされた招待状</button>','<button class="aux red" onclick="invitation()">Sealed invitation</button>'):'')+endings.map((x,i)=>'<div class="record407"><button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:L('？？？','???'))+'<small>'+(seen.has(i)?L('再生','Replay'):L('ヒント','Hint'))+' 〉</small></button>'+share407(i,true)+'</div>').join('')+(seen.size?L('<button type="button" class="reset407" onclick="askReset407()">結末の記録をリセット</button>','<button type="button" class="reset407" onclick="askReset407()">Reset endings</button>'):'')+'</div>'+moreGames407()+'</section>'}
 function askReset407(){
  if(!seen.size)return
  $('resetError').hidden=true
@@ -764,7 +777,7 @@ function setLang(english,save=true){
  en=english
  ;({names,extraLines,takes,places,details,prompts,monsters,thoughts,reasons,endings,hints,realNote,guestNote,describe}=packs[+en])
  document.documentElement.lang=L('ja','en')
- document.title=L('おかえりなさい。｜407号室','Welcome Home. | Room 407')
+ document.title=L('おかえりなさい。｜407号室のインターホン心理ホラー｜Possibility Games','Welcome Home. | Room 407 | Possibility Games')
  $('card407').alt=L('ストーリーズ用画像のプレビュー','Story image preview')
  $('manual407').setAttribute('aria-label',L('コピー用の投稿文','Post text to copy'))
  $('googleInfo').href='https://policies.google.com/technologies/partner-sites?hl='+document.documentElement.lang
