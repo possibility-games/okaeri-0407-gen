@@ -99,44 +99,59 @@ header,footer{position:absolute;left:4vw;right:4vw;display:flex;justify-content:
 #resetDialog button{min-height:46px;flex:1 0 115px;padding:9px 4px;letter-spacing:.04em}
 #resetDialog .erase407{color:#ffcbc1;background:#341916;border-color:#975348}
 #resetError{color:#ffb9aa}
+html[lang=ja] .en407,html[lang=en] .jp407{display:none!important}
+#view .home{pointer-events:auto;max-width:95vw}
+.lang407{display:flex;justify-content:center;gap:4px;margin:0 auto 2dvh}
+.lang407 button,#stats407 .lang407 button{flex:none;padding:8px 14px;font:13px/1.4 sans-serif;letter-spacing:.04em;border:1px solid #647678;color:#dce4e3;background:#081216c9}
+html[lang=en] .lang407 button[lang=en],html[lang=ja] .lang407 button[lang=ja],.lang407 button:hover{background:#d3dfda!important;color:#071113!important}
+html[lang=en] :is(h1,h2,button,p,.archive){letter-spacing:.025em}
+html[lang=en] h1{font-size:min(10vw,10dvh);transform:none}
+html[lang=en] #roster{font-size:clamp(11px,3.5vw,14px);letter-spacing:0;gap:5px;padding:10px;max-width:94vw}
+html[lang=en] .controls p{padding:0 6vw;line-height:1.45;text-wrap:balance}
+html[lang=en] .sunrise .recording::after{content:'● PLAYBACK   18:04'}
+html[lang=en] .copy p{text-align:left;line-height:1.5;max-width:44ch}
+html[lang=en] .panel p{line-height:1.5}
+html[lang=en] .thought{font-size:clamp(17px,4vw,24px);padding:0 6vw}
+html[lang=en] .archive small{white-space:nowrap}
+@media(max-width:420px){html[lang=en] .entries{padding:0 8px 10px}html[lang=en] .record407 .archive{font-size:13px;gap:4px}html[lang=en] .record407 .share407{padding:0 7px}}
 </style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
 <header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
-<div id="view"></div><footer><button id="room" onclick="room()">407号室　玄関</button><span id="clock">23:47:00</span></footer></main>
-<dialog id="stats407" aria-labelledby="statsHeading">
-<h2 id="statsHeading">アクセス解析の設定</h2>
-ゲームの改善のため、許可した場合のみ Google アナリティクスの Cookie を使い、閲覧、プレイ開始、モード、到達した結末、ゲームオーバーの原因を集計します。<br>
-許可しなくても遊べます。タイトル画面でいつでも変更できます。<br>
-<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Google によるデータの利用</a>
-<div><button id="statsNo">許可しない</button><button id="statsYes">許可する</button></div>
+<div id="view"></div><footer><button id="room" onclick="room()"><span class="jp407">407号室　玄関</span><span class="en407">Room 407 · Entry</span></button><span id="clock">23:47:00</span></footer></main>
+<dialog id="stats407" aria-labelledby="statsHeading"><nav class="lang407" aria-label="Language / 言語"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button></nav>
+<h2 id="statsHeading"><span class="jp407">アクセス解析の設定</span><span class="en407">Analytics settings</span></h2>
+<span class="jp407">ゲームの改善のため、許可した場合のみ Google アナリティクスの Cookie を使い、閲覧、プレイ開始、モード、到達した結末、ゲームオーバーの原因を集計します。</span><span class="en407">With your permission, we use Google Analytics cookies to count visits, game starts, modes, endings and causes of game over to improve the game.</span><br>
+<span class="jp407">許可しなくても遊べます。タイトル画面でいつでも変更できます。</span><span class="en407">You can play either way and change this on the title screen.</span><br>
+<a id="googleInfo" href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer"><span class="jp407">Google によるデータの利用</span><span class="en407">How Google uses data</span></a>
+<div><button id="statsNo"><span class="jp407">許可しない</span><span class="en407">Decline</span></button><button id="statsYes"><span class="jp407">許可する</span><span class="en407">Allow</span></button></div>
 </dialog>
 <dialog id="resetDialog" aria-labelledby="resetHeading" aria-describedby="resetInfo">
-<h2 id="resetHeading">結末の記録を消しますか？</h2>
-<p id="resetInfo">このブラウザで見つけた結末と関連メモをすべて消し、0 / 10 に戻します。解放した特典も最初の状態に戻ります。<br>この操作は取り消せません。</p>
-<p id="resetError" role="alert" hidden>記録を完全に消去できませんでした。ブラウザの保存設定を確認してください。</p>
-<div><button type="button" autofocus onclick="this.closest('dialog').close()">キャンセル</button><button type="button" class="erase407" onclick="clearEndings407()">記録を消す</button></div>
+<h2 id="resetHeading"><span class="jp407">結末の記録を消しますか？</span><span class="en407">Erase your endings?</span></h2>
+<p id="resetInfo"><span class="jp407">このブラウザで見つけた結末と関連メモをすべて消し、0 / 10 に戻します。解放した特典も最初の状態に戻ります。</span><span class="en407">This clears all endings and notes in this browser, resets progress to 0 / 10 and locks all bonuses again.</span><br><span class="jp407">この操作は取り消せません。</span><span class="en407">This cannot be undone.</span></p>
+<p id="resetError" role="alert" hidden><span class="jp407">記録を完全に消去できませんでした。ブラウザの保存設定を確認してください。</span><span class="en407">Some records could not be cleared. Check your browser storage settings.</span></p>
+<div><button type="button" autofocus onclick="this.closest('dialog').close()"><span class="jp407">キャンセル</span><span class="en407">Cancel</span></button><button type="button" class="erase407" onclick="clearEndings407()"><span class="jp407">記録を消す</span><span class="en407">Erase records</span></button></div>
 </dialog>
 <dialog id="shareBox" aria-labelledby="shareHeading">
-<div class="bar407"><h2 id="shareHeading">結末をシェア</h2><button id="closeShare">閉じる ×</button></div>
+<div class="bar407"><h2 id="shareHeading"><span class="jp407">結末をシェア</span><span class="en407">Share ending</span></h2><button id="closeShare"><span class="jp407">閉じる ×</span><span class="en407">Close ×</span></button></div>
 <div class="body407"><div class="preview407"><img id="card407" alt="ストーリーズ用画像のプレビュー"></div>
 <div><strong id="result407"></strong>
-<label><input type="checkbox" id="hide407">結末名を隠す</label>
+<label><input type="checkbox" id="hide407"><span class="jp407">結末名を隠す</span><span class="en407">Hide ending title</span></label>
 <div class="actions407">
 <a id="postX" target="_blank" rel="noopener noreferrer">X</a>
 <a id="postThreads" target="_blank" rel="noopener noreferrer">Threads</a>
 <a id="postLine" target="_blank" rel="noopener noreferrer">LINE</a>
-<button id="copy407">結果をコピー</button>
-<button id="native407" class="wide407" hidden>その他のアプリで共有</button>
+<button id="copy407"><span class="jp407">結果をコピー</span><span class="en407">Copy result</span></button>
+<button id="native407" class="wide407" hidden><span class="jp407">その他のアプリで共有</span><span class="en407">Share to other apps</span></button>
 </div>
-<small>投稿文にはゲームのURLが入ります。</small>
+<small><span class="jp407">投稿文にはゲームのURLが入ります。</span><span class="en407">The post includes a link to the game.</span></small>
 <div class="actions407">
-<a id="save407" class="wide407" hidden>縦画像を保存（9:16）</a>
-<button class="wide407" id="file407" hidden>画像を共有</button>
+<a id="save407" class="wide407" hidden><span class="jp407">縦画像を保存（9:16）</span><span class="en407">Save image (9:16)</span></a>
+<button class="wide407" id="file407" hidden><span class="jp407">画像を共有</span><span class="en407">Share image</span></button>
 </div>
-<small>Instagramのストーリーズには、保存した画像を選んでください。保存できないときは画像を長押ししてください。</small>
+<small><span class="jp407">Instagramのストーリーズには、保存した画像を選んでください。保存できないときは画像を長押ししてください。</span><span class="en407">For Instagram Stories, select the saved image. If saving fails, press and hold the image.</span></small>
 <p id="message407" role="status"></p><textarea id="manual407" aria-label="コピー用の投稿文" rows="5" readonly hidden></textarea>
 </div></div></dialog>
 <script>
-const $=s=>document.getElementById(s),app=$('app'),scene=$('scene'),v=$('view'),names=['','母','父','妹'],ctx=$('grain').getContext('2d'),noise=ctx.createImageData(340,220)
+const $=s=>document.getElementById(s),app=$('app'),scene=$('scene'),v=$('view'),ctx=$('grain').getContext('2d'),noise=ctx.createImageData(340,220)
 setInterval(()=>{let d=new Uint32Array(noise.data.buffer);for(let i=0;i<d.length;i++)d[i]=0xff000000|Math.random()*255*65793;ctx.putImageData(noise,0,0)},95)
 const icon=path=>'<svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>',key=icon('M7 8a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M12 13h10v4m-5-4v3'),sound=icon('M3 9h4l5-4v14l-5-4H3Z M15 8q4 4 0 8 M18 5q7 7 0 14')
 let ac,on=true,home=[],q=[],now,index,remaining,run=false,after,seen=new Set(),seconds=0
@@ -146,18 +161,69 @@ score.loop=true
 let music=true,unlocked=false,mixNode
 const newGuests=[[4,15],[4,16],[4,17],[4,18]]
 const isCreature=k=>(k>=6&&k<=11)||(k>=15&&k<=18)
+let en=false,names,extraLines,takes,places,details,prompts,monsters,thoughts,reasons,endings,hints,realNote,guestNote,describe
+const L=(ja,english)=>en?english:ja
+function languagePack(en){
+ const L=(ja,english)=>en?english:ja
+ const names=L(['','母','父','妹'],['','Mom','Dad','Sis'])
 const extraLines={
- 15:['見えてるぞ。','片方の目が、顔の奥へゆっくりと続いていた。',8],
- 16:['助けてくれ！','背中の電話から、今はもう使われていない実家の番号が聞こえた。',7],
- 17:['開けてくれー。','身体じゅうの鍵が、全部うちの合鍵だった。',5],
- 18:['行かないでくれ。','父の喪服の襟元に、誰の顔もなかった。',9]
+ 15:[L('見えてるぞ。','I can see you.'),L('片方の目が、顔の奥へゆっくりと続いていた。','One eye spiraled slowly into the depths of its face.'),8],
+ 16:[L('助けてくれ！','Help me!'),L('背中の電話から、今はもう使われていない実家の番号が聞こえた。','The phone on its back recited our old number. That line was disconnected years ago.'),7],
+ 17:[L('開けてくれー。','Let me in!'),L('身体じゅうの鍵が、全部うちの合鍵だった。','Every key hanging from its body was a copy of ours.'),5],
+ 18:[L('行かないでくれ。','Please don’t go.'),L('父の喪服の襟元に、誰の顔もなかった。','Above the collar of Dad’s black funeral suit, there was no face.'),9]
 }
 const takes={
- mom0:'ただいま〜！',mom1:'開けてちょうだい。',mom2:'早く。',mom3:'行かないで！',mom4:'見えてるのよ？',
- ghost0:'ただいまー。',ghost1:'開けて開けて開けてアケテ。',ghost2:'早く！！',ghost3:'行かないで行かないでイカナイデ！',ghost4:'見えてるよ。',
- m0:'開けてくれー。',m1:'早く開けろってば。',m2:'助けてくれ！',m3:'見えてるぞ。',m4:'行かないでくれ。',m5:'ただいま',
- f0:'開けてよ。',f1:'開けてってば。',f2:'助けて！',f3:'見えてるよ。',f4:'行かないで。',f5:'ただいま'
+ mom0:L('ただいま〜！','I’m home!'),mom1:L('開けてちょうだい。','Let me in, please.'),mom2:L('早く。','Hurry up.'),mom3:L('行かないで！','Don’t go!'),mom4:L('見えてるのよ？','You know I can see you, right?'),
+ ghost0:L('ただいまー。','I’m home…'),ghost1:L('開けて開けて開けてアケテ。','Open up, open up, OPEN UP.'),ghost2:L('早く！！','HURRY!!'),ghost3:L('行かないで行かないでイカナイデ！','Don’t go, don’t go, DON’T GO!'),ghost4:L('見えてるよ。','I can see you.'),
+ m0:L('開けてくれー。','Let me in!'),m1:L('早く開けろってば。','Hurry up and open the door.'),m2:L('助けてくれ！','Help me!'),m3:L('見えてるぞ。','I can see you.'),m4:L('行かないでくれ。','Please don’t go.'),m5:L('ただいま','I’m home.'),
+ f0:L('開けてよ。','Open up.'),f1:L('開けてってば。','I said, open up.'),f2:L('助けて！','Help me!'),f3:L('見えてるよ。','I can see you.'),f4:L('行かないで。','Don’t go.'),f5:L('ただいま','I’m home.')
 }
+const places=[L('駅前の薬局','the pharmacy by the station'),L('商店街のパン屋','the bakery on Main Street'),L('北口の本屋','the bookstore by the north exit'),L('川沿いのスーパー','the riverside supermarket'),L('郵便局','the post office'),L('花屋','the flower shop'),L('コンビニ','the convenience store'),L('駅ビルの雑貨屋','the gift shop in the station')]
+const details=[L('ベランダの窓','close the balcony window'),L('お風呂の栓','plug the bathtub'),L('寝室の電気','turn off the bedroom light'),L('玄関の電球','change the porch light'),L('猫の水','refill the cat’s water'),L('明日のゴミ出し','put out tomorrow’s trash'),L('冷蔵庫のプリン','save the pudding in the fridge'),L('洗濯物','bring in the laundry')]
+const prompts=[L('寄り道した先は？','Where did you stop?'),L('頼み事は何だっけ？','What did you ask me to do?'),L('携帯に電話する','Call their phone')]
+const monsters=[
+ [L('イカナイデ。','DON’T GO.'),L('黒髪の隙間から、裂けた口がのぞいていた。','A split mouth peeked through strands of black hair.')],
+ [L('早く開けろってば。','Hurry up and open the door.'),L('男がチェンソーを抱えていた。','The man was cradling a chainsaw.')],
+ [L('助けてくれ！','Help me!'),L('毛に覆われた男が、玄関で鼻を鳴らしていた。','A man covered in hair was sniffing at the door.')],
+ [L('助けて！','Help me!'),L('母の三つの顔が、同時に口を開いた。','All three of Mom’s mouths opened at once.')],
+ [L('見えてるよ。','I can see you.'),L('妹は包丁を手に笑っていた。','My sister smiled, a kitchen knife in her hand.')],
+ [L('見えてるぞ。','I can see you.'),L('父の眼鏡の奥で、瞳がレンズいっぱいに広がっていた。','Behind Dad’s glasses, his eyes had grown to fill the lenses.')]
+]
+const thoughts=[
+ L('帰ってきて。','Come home.'),L('僕が先に着いてれば。','If only I’d gotten here first.'),L('あの日を思い出した。','I remembered that day.'),L('電話をかけてみようかな。','Maybe I should call.'),
+ L('何て言うか、決めてたのに。','I knew what I wanted to say.'),L('もう怒ってないよ。','I’m not angry anymore.'),L('顔を見て言いたかった。','I wanted to say it to your face.'),L('まだ、消せないでいる。','I still can’t delete it.'),
+ L('振り返る前に、声をかけたかった。','I wanted to call out before you turned.'),L('まだ、ホームの匂いがする。','I can still smell the platform.'),L('たった一本だったのに。','It was just one train.'),L('夕飯、何だっけ。','What were we having for dinner?'),
+ L('もう一度、鳴らしてよ。','Ring it one more time.'),L('あの朝に戻りたい。','Take me back to that morning.'),L('時計、四分進んでる？','Is the clock four minutes fast?'),L('鍵の音だけ覚えてる。','All I remember is the sound of keys.'),
+ L('明日でいいと思ってた。','I thought it could wait until tomorrow.'),L('どこからやり直せばいい？','Where do I start over?'),L('今日は僕が皿を洗うよ。','I’ll do the dishes tonight.'),L('あの声、もう一度だけ。','Let me hear that voice just once more.')
+]
+const reasons=['',L('廊下が左右逆だった。扉は左側にある。','The hallway was reversed. The door should be on the left.'),L('背後にもう一人、立っていた。','Someone else was standing behind them.'),L('合言葉は「月がきれい」だった。','The passphrase was “The moon is beautiful.”'),L('その人はもう家にいる。','They were already home.'),L('両目が白く光っていた。','Both eyes glowed white.'),...monsters.map(m=>m[1]),null,null,null,...newGuests.map(([,k])=>extraLines[k][1])]
+const endings=[L('侵入','Intrusion'),L('置き去り','Left Behind'),L('六人家族','Family of Six'),L('おかえりなさい。','Welcome Home.'),L('留守番','Home Alone'),L('407号室','Room 407'),L('母の愛','A Mother’s Love'),L('満員御礼','Full House'),L('外側','Outside'),L('二周目','Second Time Around')]
+const hints=[L('本物ではない誰かに、鍵を開ける。','Let in an impostor.'),L('帰ってきた家族を見送る。','Turn away a real family member.'),L('最後に三人を迎える。','Let all three in at the end.'),L('最後まで「一人ずつ」を守る。','Stick to “one at a time” until the end.'),L('二人が帰ったら、次の訪問中にメモを開く。','Once two are home, open the notes during the next visit.'),L('訪問中、左下の部屋番号に触れる。','During a visit, tap the room number at bottom left.'),L('三つの顔が見えたら、母を呼ぶ。','When you see three faces, call for Mom.'),L('一つ結末を見てから、記録の招待状を開く。','Find one ending, then open the invitation in Endings.'),L('最後の呼び鈴で、外へ出る。','Step outside at the last ring.'),L('朝を迎えた後、タイトル画面をよく見る。','After seeing morning, look closely at the title screen.')]
+function realNote(n){return names[n]+L('は本物だった。\n',' really was there.\nThen ')+names[n]+L('の携帯から着信があった。\n「どうして開けてくれなかったの？」',' called.\n“Why didn’t you let me in?”')}
+function guestNote(){return L('断った客が、勝手口から入ってきた。','The guest I turned away came in through the back door.')}
+function describe(n,k,plans,answers){
+ if(k===12)return L('寄り道は','The stop was ')+plans[n][0]+L('。訪問者は「','. They said “')+answers[0]+L('」と答えた。','.”')
+ if(k===13)return L('頼まれたのは','The request was to ')+plans[n][1]+L('。返事は「','. They said “')+answers[1]+L('」だった。','.”')
+ if(k===14)return names[n]+L('の携帯は玄関で鳴らなかった。\n','’s phone didn’t ring outside.\n')+answers[2]
+ return reasons[k]
+}
+
+ return {names,extraLines,takes,places,details,prompts,monsters,thoughts,reasons,endings,hints,realNote,guestNote,describe}
+}
+const packs=[languagePack(false),languagePack(true)]
+
+
+
+
+
+
+
+
+
+
+
+
+
 const scares={6:'tick',8:'tick',10:'tick',16:'phone',17:'tick',18:'phone'}
 const familyClips=[['mom0','mom1','mom2','mom3','mom4'],['m0','m1','m2','m3','m4','m5'],['f0','f1','f2','f3','f4','f5']]
 const ghostClips=['ghost0','ghost1','ghost2','ghost3','ghost4']
@@ -174,7 +240,8 @@ function visitorVoice(n,k){
 }
 function reaction(open){
  const clip=open?pick(ghostClips):'ghost4'
- say(clip,.05)
+ say(clip,.05) 
+ if(en&&open&&!party)$('story').textContent='“'+takes[clip]+'”\n\n'+$('story').textContent
  return clip
 }
 let voiceToken=0,activeClips=[],voiceFiles={}
@@ -209,40 +276,40 @@ function say(name,delay=.68,fx){
 function dawn(page=0){
  const scenes=[
  [
-  "湯気の立つ味噌汁",
-  "「冷めるよ」\n\n母の声で目が覚めた。\n味噌汁の向こうで、妹が僕の卵焼きを取る。\n父が新聞を少し下げて、こっちを見て笑う。\n\n何度も見た朝だ。\nあの日も、ここまでは同じだった。"
+  L("湯気の立つ味噌汁","Steam rising from miso soup"),
+  L("「冷めるよ」\n\n母の声で目が覚めた。\n味噌汁の向こうで、妹が僕の卵焼きを取る。\n父が新聞を少し下げて、こっちを見て笑う。\n\n何度も見た朝だ。\nあの日も、ここまでは同じだった。","“It’s getting cold.”\n\nMom’s voice woke me. Across the steam rising from my soup, my little sister stole a piece of my omelet. Dad lowered his paper just enough to grin at me.\n\nI’d seen this morning a thousand times.\nThat day, too, was just like any other. Up to that point.")
  ],
  [
-  "朝の食卓で家族と言い争う僕",
-  "二十歳の僕は大学生で、その日は授業がなかった。\n「休みなら、たまには家のこと手伝ってよ」\n妹のひと言に、僕はむきになった。\n\n父と母にまで食ってかかって、最後に言った。\n「もう、誰も僕に話しかけないでくれよ」\n\n父は仕事へ、妹は学校へ。\n母が買い物に出ると、家は本当に静かになった。"
+  L("朝の食卓で家族と言い争う僕","An argument at breakfast"),
+  L("二十歳の僕は大学生で、その日は授業がなかった。\n「休みなら、たまには家のこと手伝ってよ」\n妹のひと言に、僕はむきになった。\n\n父と母にまで食ってかかって、最後に言った。\n「もう、誰も僕に話しかけないでくれよ」\n\n父は仕事へ、妹は学校へ。\n母が買い物に出ると、家は本当に静かになった。","I was twenty, in college, with no classes that day.\n“If you’ve got the day off, you could help out for once.”\nI snapped at my sister. Then I laid into Mom and Dad too.\n\n“Just leave me alone. All of you.”\n\nDad went to work. My sister left for school. When Mom went out shopping, the house finally went quiet.")
  ],
  [
-  "電車の窓に映る僕",
-  "一人で、どこか遠くへ行きたかった。\n行き先も見ずに電車に乗った。\n\n夕方、窓に映った自分の顔を見て、\n朝の僕はずっとこんな顔をしてたのか、と思った。\n\n帰ろう。今日、三人が帰ってきたら、\nちゃんと顔を見て謝ろう。"
+  L("電車の窓に映る僕","My reflection in the train window"),
+  L("一人で、どこか遠くへ行きたかった。\n行き先も見ずに電車に乗った。\n\n夕方、窓に映った自分の顔を見て、\n朝の僕はずっとこんな顔をしてたのか、と思った。\n\n帰ろう。今日、三人が帰ってきたら、\nちゃんと顔を見て謝ろう。","I wanted to go somewhere far away, alone. I got on a train without looking where it was headed.\n\nBy evening I could see my face in the window. Was that how I’d looked at them all morning?\n\nTime to go home. When they got back, I’d look each of them in the eye and say I was sorry.")
  ],
  [
-  "四人で笑った夕食",
-  "帰りのホームで、前に一度、父と大喧嘩した日のことを思い出した。\n\n仲直りのきっかけは、僕の口の端についたハヤシライスだった。\n妹が自分の頬を指して、僕が反対側を拭いて。\nあのときは、父がいちばん笑っていた。\n\n今日は、何から話せばいいんだろう。\n迷っているうちに、目の前で電車のドアが閉まった。"
+  L("四人で笑った夕食","All four of us laughing over dinner"),
+  L("帰りのホームで、前に一度、父と大喧嘩した日のことを思い出した。\n\n仲直りのきっかけは、僕の口の端についたハヤシライスだった。\n妹が自分の頬を指して、僕が反対側を拭いて。\nあのときは、父がいちばん笑っていた。\n\n今日は、何から話せばいいんだろう。\n迷っているうちに、目の前で電車のドアが閉まった。","On the platform, I remembered a terrible fight I’d had with Dad.\n\nWe’d made up over a dab of hayashi sauce on my cheek. My sister pointed to her cheek. I wiped the wrong side. Dad laughed hardest of all.\n\nWhat could I say to them this time?\nWhile I stood there trying to find the words, the train doors slid shut in front of me.")
  ],
  [
-  "駅のホームに立ち、スマホを耳に当てて母の留守電を聞く僕",
-  "次の電車を待つ間に、母の留守電に気づいた。\n\n「あら、まだ帰ってない？\n私たちの方が早く着きそうね。\n今日は18時には帰るからね、\nあなた好きなハヤシライス作ってあげるから機嫌直してね」\n\n母はもう、仲直りするつもりでいてくれた。"
+  L("駅のホームに立ち、スマホを耳に当てて母の留守電を聞く僕","Listening to Mom’s voicemail on the platform"),
+  L("次の電車を待つ間に、母の留守電に気づいた。\n\n「あら、まだ帰ってない？\n私たちの方が早く着きそうね。\n今日は18時には帰るからね、\nあなた好きなハヤシライス作ってあげるから機嫌直してね」\n\n母はもう、仲直りするつもりでいてくれた。","Waiting for the next train, I noticed a voicemail from Mom.\n\n“Oh, you’re still out? Looks like we might beat you home. I’ll be back by six. I’ll make your favorite hayashi rice, so don’t stay mad, okay?”\n\nMom was already meeting me halfway.")
  ],
  [
-  "インターホンに映る妹と背後の男たち",
-  "午後六時ごろ、母と父はもう家にいた。\n三人のうち、最後に帰ったのは妹だった。\n\n午後六時四分。妹が呼び鈴を押した。\n「ただいま」\n\n父と母が玄関に出て、ドアを開けた。\nそのほんの数秒の間に、廊下の奥から男たちが走ってきて、妹のすぐ後ろから家に押し入った。"
+  L("インターホンに映る妹と背後の男たち","My sister and the men behind her on the doorbell camera"),
+  L("午後六時ごろ、母と父はもう家にいた。\n三人のうち、最後に帰ったのは妹だった。\n\n午後六時四分。妹が呼び鈴を押した。\n「ただいま」\n\n父と母が玄関に出て、ドアを開けた。\nそのほんの数秒の間に、廊下の奥から男たちが走ってきて、妹のすぐ後ろから家に押し入った。","By six that evening, Mom and Dad were home. My sister was the last of the three to get back.\n\nAt 6:04 she rang the bell.\n“I’m home.”\n\nMom and Dad went to let her in. In the few seconds the door was open, men came running down the hall and forced their way in right behind her.")
  ],
  [
-  "受話器が外れたままの電話と誰もいない部屋",
-  "僕が着いたとき、廊下には警察官がいた。\n自分の家なのに、中に入れてもらえなかった。\n\n妹は玄関で、父はリビングで、\n母は電話機の前で殺された。\n\n後日、ニュースで「トクリュウ」という言葉を聞いた。\n三人を殺した男たちは、その犯罪グループに集められた、互いの本名も知らない連中だった。"
+  L("受話器が外れたままの電話と誰もいない部屋","An empty room and a phone off the hook"),
+  L("僕が着いたとき、廊下には警察官がいた。\n自分の家なのに、中に入れてもらえなかった。\n\n妹は玄関で、父はリビングで、\n母は電話機の前で殺された。\n\n後日、ニュースで「トクリュウ」という言葉を聞いた。\n三人を殺した男たちは、その犯罪グループに集められた、互いの本名も知らない連中だった。","When I got there, the hallway was full of police. They wouldn’t let me into my own home.\n\nMy sister was killed in the entryway. Dad in the living room. Mom by the phone.\n\nLater I heard a word on the news. Tokuryū. A criminal network had recruited the men who killed my family. They didn’t even know each other’s real names.")
  ],
  [
-  "妹の帰宅映像を繰り返し見る僕",
-  "あとでインターホンの録画を見た。\n妹の肩越しに、男たちが映っていた。\n\nあの電車に乗っていれば、僕が先に帰れた。\n僕なら、後ろの二人に気づけたかもしれない。\n\n何度巻き戻しても、妹は僕の目の前で振り返る。\n\nその夜からだ。眠ると呼び鈴が鳴る。\n母の声で、父の声で、妹の声で、\n知らない何かが「開けて」と言う。"
+  L("妹の帰宅映像を繰り返し見る僕","Watching my sister come home over and over"),
+  L("あとでインターホンの録画を見た。\n妹の肩越しに、男たちが映っていた。\n\nあの電車に乗っていれば、僕が先に帰れた。\n僕なら、後ろの二人に気づけたかもしれない。\n\n何度巻き戻しても、妹は僕の目の前で振り返る。\n\nその夜からだ。眠ると呼び鈴が鳴る。\n母の声で、父の声で、妹の声で、\n知らない何かが「開けて」と言う。","Later I watched the doorbell footage. I could see the men over my sister’s shoulder.\n\nIf I’d caught that train, I’d have been home first. Maybe I’d have spotted those two behind her.\n\nEvery time I rewind, she turns around right in front of me.\n\nIt started that night. Whenever I fall asleep, the doorbell rings. In Mom’s voice, Dad’s voice, my sister’s voice, something I don’t know says, “Let me in.”")
  ],
  [
-  "四脚の椅子と一人分の朝食",
-  "目を開けると、味噌汁はすっかり冷めていた。\n今朝、僕が作った、一人分の味噌汁だ。\n\n「冷めるよ」って、何度言われたんだろう。\nあの頃は、返事さえしない朝もあった。\n明日もまた、言ってもらえると思っていた。\n\n何度夢の中で鍵を開けても、三人は帰ってこない。\n\n空いた三つの席に、ようやく言えた。\n「……朝は、ごめんね」"
+  L("四脚の椅子と一人分の朝食","Four chairs and breakfast for one"),
+  L("目を開けると、味噌汁はすっかり冷めていた。\n今朝、僕が作った、一人分の味噌汁だ。\n\n「冷めるよ」って、何度言われたんだろう。\nあの頃は、返事さえしない朝もあった。\n明日もまた、言ってもらえると思っていた。\n\n何度夢の中で鍵を開けても、三人は帰ってこない。\n\n空いた三つの席に、ようやく言えた。\n「……朝は、ごめんね」","When I opened my eyes, the miso soup was cold. I’d made it myself that morning. Just one bowl.\n\n“It’s getting cold.”\nHow many times had I heard her say that? Some mornings I didn’t even answer. I thought I’d hear it again tomorrow.\n\nNo matter how often I unlock the door in my dreams, they never come home.\n\nFacing three empty chairs, I finally said it.\n“…I’m sorry about this morning.”")
  ]
 ]
  const [alt,story]=scenes[page]
@@ -250,8 +317,8 @@ function dawn(page=0){
  silence()
  if(page===0){unlockSound();tone(294,0,3,.032);tone(440,.6,3,.02)}
  if(page===4)say('message',.12)
- const nav=(page===4?button('もう一度聞く','dawn(4)')+' ':'')+(page<scenes.length-1?button(page===3?'留守電を再生する':'次へ','dawn('+(page+1)+')'):button('もう一度','guide(false)'))
- v.innerHTML='<section class="ep sunrise">'+photo+'<div class="copy"><div class="tag">END 04　/　'+(page+1)+' OF '+scenes.length+'</div><h2>おかえりなさい。</h2><p id="story"></p>'+(page===scenes.length-1?share407(3):'')+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+')">前へ</button>':'')+'<button class="aux" onclick="records()">結末の記録</button>'+back()+'</div></section>'
+ const nav=(page===4?button(L('もう一度聞く','Listen again'),'dawn(4)')+' ':'')+(page<scenes.length-1?button(page===3?L('留守電を再生する','Play voicemail'):L('次へ','Next'),'dawn('+(page+1)+')'):button(L('もう一度','Play again'),'guide(false)'))
+ v.innerHTML='<section class="ep sunrise">'+photo+L('<div class="copy"><div class="tag">END 04　/　','<div class="copy"><div class="tag">END 04 / ')+(page+1)+' OF '+scenes.length+L('</div><h2>おかえりなさい。</h2><p id="story"></p>','</div><h2>Welcome Home.</h2><p id="story"></p>')+(page===scenes.length-1?share407(3):'')+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+L(')">前へ</button>',')">Back</button>'):'')+L('<button class="aux" onclick="records()">結末の記録</button>','<button class="aux" onclick="records()">Endings</button>')+back()+'</div></section>'
  $('story').textContent=story
 }
 
@@ -283,13 +350,13 @@ function tone(h,t=0,d=1,g=.08,type='sine'){if(!on||!ac)return;let o=ac.createOsc
 function init(){unlockSound();tone(170,0,.2)}
 function feed(n=0){silence();scene.className='pic p'+n;scene.innerHTML='';app.className=n?'playing':''}
 let party=false
-function showGameTitle(){verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML='<div class="home"><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。</p><button class="start" onclick="guide(false)">'+key+'通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　'+seen.size+' / 10</button>'+(seen.has(3)?'<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>':'')+'<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>'}
+function showGameTitle(){verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML=L('<div class="home"><nav class="lang407" aria-label="Language / 言語"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button></nav><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。</p><button class="start" onclick="guide(false)">','<div class="home"><nav class="lang407" aria-label="Language / 言語"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button></nav><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let your real family in.</p><button class="start" onclick="guide(false)">')+key+L('通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　','Normal Mode</button><button class="start checkStart" onclick="verify=true;guide(false)">Family Check</button><button class="aux" onclick="records()">Endings ')+seen.size+' / 10</button>'+(seen.has(3)?L('<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>','<button class="aux red" onclick="end(9)">Wait for morning again</button>'):'')+L('<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>','<button class="statsLink" onclick="openStats()">Analytics settings</button></div>')}
 function panel(tag,heading,body,btn){v.innerHTML='<section class="panel"><div class="tag">'+tag+'</div><h2>'+heading+'</h2>'+body+btn+'</section>'}
-const button=(label,fn)=>'<button onclick="'+fn.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+label+'</button>',back=()=>'<button class="aux" onclick="showGameTitle()">タイトルへ</button>'
+const button=(label,fn)=>'<button onclick="'+fn.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+label+'</button>',back=()=>L('<button class="aux" onclick="showGameTitle()">タイトルへ</button>','<button class="aux" onclick="showGameTitle()">Title screen</button>')
 let verify=false,plans=[],answers=[],asked=[],duration=15000
-const places=['駅前の薬局','商店街のパン屋','北口の本屋','川沿いのスーパー','郵便局','花屋','コンビニ','駅ビルの雑貨屋']
-const details=['ベランダの窓','お風呂の栓','寝室の電気','玄関の電球','猫の水','明日のゴミ出し','冷蔵庫のプリン','洗濯物']
-const prompts=['寄り道した先は？','頼み事は何だっけ？','携帯に電話する']
+
+
+
 
 const wrong=(list,x)=>pick(list.filter(a=>a!==x))
 function prepare(){
@@ -297,11 +364,11 @@ function prepare(){
  plans=[null,...[1,2,3].map(n=>[a.pop(),b.pop()])]
 }
 function messages(){
- return '<div class="thread">'+[1,2,3].map(n=>'<div class="bubble"><i class="pic p'+n+'"></i><div><b>'+names[n]+'</b><small>'+(home.includes(n)?'帰宅済み':'外出中')+'</small><div>帰りに'+plans[n][0]+'に寄るね。<br>'+plans[n][1]+'、お願い！</div></div></div>').join('')+'</div>'
+ return '<div class="thread">'+[1,2,3].map(n=>'<div class="bubble"><i class="pic p'+n+'"></i><div><b>'+names[n]+'</b><small>'+(home.includes(n)?L('帰宅済み','Home'):L('外出中','Out'))+L('</small><div>帰りに','</small><div>I’ll stop by ')+plans[n][0]+L('に寄るね。<br>','.<br>Can you ')+plans[n][1]+L('、お願い！</div></div></div>','?</div></div></div>')).join('')+'</div>'
 }
 function briefing(pause){
  if(!pause){party=false;home=[];seconds=0;prepare()}
- panel('407 / CHECK','家族照合モード',messages()+'<p class="rules">合言葉は「月がきれい」。顔も言葉も真似される。<br>「照合する」で２つの質問と電話を確認。<br>本物なら携帯の音が玄関から聞こえる。<br>扉は左。顔・廊下・返事に異常がある人や、連れがいる人、帰宅済みの人は見送って。<br>制限は30秒。メモと照合中は時間が止まる。</p>',(pause&&home.length>=2?'<button class="aux red" onclick="end(4)">メモの裏を見る</button>':'')+button(pause?'モニターに戻る':'照合を始める',pause?'render()':'start()')+back())
+ panel('407 / CHECK',L('家族照合モード','Family Check'),messages()+L('<p class="rules">合言葉は「月がきれい」。顔も言葉も真似される。<br>「照合する」で２つの質問と電話を確認。<br>本物なら携帯の音が玄関から聞こえる。<br>扉は左。顔・廊下・返事に異常がある人や、連れがいる人、帰宅済みの人は見送って。<br>制限は30秒。メモと照合中は時間が止まる。</p>','<p class="rules">Passphrase “The moon is beautiful.” They can copy faces and words.<br>Tap Verify to ask two questions and call.<br>Listen for a phone ringing just outside the door.<br>The door is on the left. Turn away anyone already home or with company. Check the face, hallway and answers.<br>You have 30 seconds. Notes and checks pause the timer.</p>'),(pause&&home.length>=2?L('<button class="aux red" onclick="end(4)">メモの裏を見る</button>','<button class="aux red" onclick="end(4)">Turn the note over</button>'):'')+button(pause?L('モニターに戻る','Back to camera'):L('照合を始める','Start checking'),pause?'render()':'start()')+back())
 }
 function checkQueue(){
  const [a,b,c]=shuffle([1,2,3]), [x,y,z]=shuffle([12,13,14]),[u,w]=shuffle([1,2,3,5])
@@ -321,7 +388,7 @@ function setReply(n,k){
  asked=[false,false,false]
  if(!verify||party||n>3)return
  const [place,task]=plans[n]
- answers=[k===12?wrong(places,place):place,k===13?wrong(details,task):task,k===14?pick(['「まだ駅だよ。誰か来たの？」','「今、信号待ち。あと５分」']):home.includes(n)?'背後のリビングで携帯が鳴った。':'玄関の向こうで携帯が鳴った。']
+ answers=[k===12?wrong(places,place):place,k===13?wrong(details,task):task,k===14?pick([L('「まだ駅だよ。誰か来たの？」','“Still at the station. Is someone there?”'),L('「今、信号待ち。あと５分」','“At the lights. Five more minutes.”')]):home.includes(n)?L('背後のリビングで携帯が鳴った。','A phone rang behind me in the living room.'):L('玄関の向こうで携帯が鳴った。','A phone rang just outside the door.')]
 }
 function inspectVisitor(step=-1){silence();
  run=false
@@ -330,31 +397,53 @@ function inspectVisitor(step=-1){silence();
  if(step===2){tone(815,0,.32,.045);tone(970,.32,.4,.04)}else tone(340,0,.14,.04)
  }
  const n=now[0]
- const rows=prompts.map((p,i)=>'<button class="ask" onclick="inspectVisitor('+i+')"><span>'+p+'</span><strong>'+(asked[i]?answers[i]:'確認する 〉')+'</strong></button>').join('')
- panel('INTERCOM / 407',names[n]+'の本人確認','<div class="note">家族のメッセージ　・　'+(home.includes(n)?'帰宅済み':'外出中')+'<br>「帰りに'+plans[n][0]+'に寄るね。<br>'+plans[n][1]+'、お願い！」</div><div class="questions">'+rows+'</div><small>電話は玄関の着信音を確認。見た目も忘れずに。</small><br><br>',button('モニターに戻る','render()'))
-}
-function mismatch(n,k){
- if(k===12)return '寄り道は'+plans[n][0]+'。訪問者は「'+answers[0]+'」と答えた。'
- if(k===13)return '頼まれたのは'+plans[n][1]+'。返事は「'+answers[1]+'」だった。'
- if(k===14)return names[n]+'の携帯は玄関で鳴らなかった。\n'+answers[2]
- return reasons[k]
+ const rows=prompts.map((p,i)=>'<button class="ask" onclick="inspectVisitor('+i+')"><span>'+p+'</span><strong>'+(asked[i]?answers[i]:L('確認する 〉','Check ›'))+'</strong></button>').join('')
+ panel('INTERCOM / 407',names[n]+L('の本人確認',' · Verify'),L('<div class="note">家族のメッセージ　・　','<div class="note">Message · ')+(home.includes(n)?L('帰宅済み','Home'):L('外出中','Out'))+L('<br>「帰りに','<br>“I’ll stop by ')+plans[n][0]+L('に寄るね。<br>','.<br>Can you ')+plans[n][1]+L('、お願い！」</div><div class="questions">','?”</div><div class="questions">')+rows+L('</div><small>電話は玄関の着信音を確認。見た目も忘れずに。</small><br><br>','</div><small>Listen for the ringtone outside. Check the camera too.</small><br><br>'),button(L('モニターに戻る','Back to camera'),'render()'))
 }
 
-function guide(pause){silence();init();run=false;if(verify&&!party)return briefing(pause);if(pause&&party)return panel('407 / GUEST','招待状','<p>今夜のお客様は六人。<br>全員を迎え入れてください。</p>',button('モニターに戻る','render()')+back())
-if(!pause){party=false;home=[];seconds=0;}panel('407 / FAMILY','家族のメモ','<div class="photos">'+[1,2,3].map(n=>'<div><i class="pic p'+n+'"></i>'+names[n]+'　<small class="'+(home.includes(n)?'ok">帰宅済':'">外出中')+'</small></div>').join('')+'</div><p>今夜、家族は一人ずつ帰ってくる。<br>知らない人や化け物も、合言葉を知っている。<br>合言葉は「月がきれい」。</p><p>顔・廊下・合言葉が写真やメモと違ったら、<br>誰かが一緒にいたら、帰宅済みの人なら、<br>決して開けないで。</p><p>15秒で自動的に見送ります。<br>家族のメモを開くと時間が止まります。</p>',(pause&&home.length>=2?'<button class="aux red" onclick="end(4)">メモの裏を見る</button>':'')+button(pause?'モニターに戻る':'留守番を始める',pause?'render()':'start()')+back())}
+function mismatch(n,k){return describe(n,k,plans,answers)}
+// Match previous saves without changing the stored text.
+function noteVariants(en){
+ const L=(ja,english)=>en?english:ja
+ const {names,places,details,reasons,realNote,guestNote,describe}=packs[+en]
+ const notes=[...reasons,guestNote()]
+ const plans=[null,[]]
+ let answers=[]
+
+ const mismatch=(n,k)=>describe(n,k,plans,answers)
+ for(let n=1;n<=3;n++){
+  notes.push(realNote(n))
+  for(const reply of [L('「まだ駅だよ。誰か来たの？」','“Still at the station. Is someone there?”'),L('「今、信号待ち。あと５分」','“At the lights. Five more minutes.”')]){answers[2]=reply;notes.push(mismatch(n,14))}
+ }
+ for(const [i,list] of [places,details].entries()){
+  for(const expected of list)for(const reply of list){
+   plans[1][i]=expected;answers[i]=reply;notes.push(mismatch(1,12+i))
+  }
+ }
+ return notes
+}
+const notes407=[noteVariants(false),noteVariants(true)]
+function translatedNote(raw){
+ const i=notes407[+!en].indexOf(raw)
+ return i<0?raw:notes407[+en][i]
+}
+
+
+function guide(pause){silence();init();run=false;if(verify&&!party)return briefing(pause);if(pause&&party)return panel('407 / GUEST',L('招待状','Invitation'),L('<p>今夜のお客様は六人。<br>全員を迎え入れてください。</p>','<p>Six guests are coming tonight.<br>Let them all in.</p>'),button(L('モニターに戻る','Back to camera'),'render()')+back())
+if(!pause){party=false;home=[];seconds=0;}panel('407 / FAMILY',L('家族のメモ','Family notes'),'<div class="photos">'+[1,2,3].map(n=>'<div><i class="pic p'+n+'"></i>'+names[n]+L('　<small class="',' <small class="')+(home.includes(n)?L('ok">帰宅済','ok">Home'):L('">外出中','">Out'))+'</small></div>').join('')+L('</div><p>今夜、家族は一人ずつ帰ってくる。<br>知らない人や化け物も、合言葉を知っている。<br>合言葉は「月がきれい」。</p><p>顔・廊下・合言葉が写真やメモと違ったら、<br>誰かが一緒にいたら、帰宅済みの人なら、<br>決して開けないで。</p><p>15秒で自動的に見送ります。<br>家族のメモを開くと時間が止まります。</p>','</div><p>Your family will come home one at a time.<br>Even strangers and monsters know the passphrase.<br>“The moon is beautiful.”</p><p>Check the face, the hallway (door on the left) and the passphrase.<br>If anything is off, or they have company or are already home,<br>keep the door locked.</p><p>After 15 seconds the visitor is turned away.<br>Open Family notes to pause the timer.</p>'),(pause&&home.length>=2?L('<button class="aux red" onclick="end(4)">メモの裏を見る</button>','<button class="aux red" onclick="end(4)">Turn the note over</button>'):'')+button(pause?L('モニターに戻る','Back to camera'):L('留守番を始める','Begin'),pause?'render()':'start()')+back())}
 const pick=a=>a[Math.floor(Math.random()*a.length)]
 function shuffle(list){
  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
  return list
 }
-const monsters=[
- ['イカナイデ。','黒髪の隙間から、裂けた口がのぞいていた。'],
- ['早く開けろってば。','男がチェンソーを抱えていた。'],
- ['助けてくれ！','毛に覆われた男が、玄関で鼻を鳴らしていた。'],
- ['助けて！','母の三つの顔が、同時に口を開いた。'],
- ['見えてるよ。','妹は包丁を手に笑っていた。'],
- ['見えてるぞ。','父の眼鏡の奥で、瞳がレンズいっぱいに広がっていた。']
-]
+
+
+
+
+
+
+
+
 function effect(k){
  if(k===6){tone(466,0,2,.045);tone(473,.1,2,.04)}
  if(k===8){tone(48,0,1.8,.1,'triangle');tone(53,.12,1.7,.07,'triangle')}
@@ -362,13 +451,13 @@ function effect(k){
  if(k===10){tone(1340,0,1.5,.035);tone(1990,.06,1.1,.024)}
  if(k===11)[0,.15,.72,.87].forEach(t=>tone(74,t,.29,.14))
 }
-const thoughts=[
- '帰ってきて。','僕が先に着いてれば。','あの日を思い出した。','電話をかけてみようかな。',
- '何て言うか、決めてたのに。','もう怒ってないよ。','顔を見て言いたかった。','まだ、消せないでいる。',
- '振り返る前に、声をかけたかった。','まだ、ホームの匂いがする。','たった一本だったのに。','夕飯、何だっけ。',
- 'もう一度、鳴らしてよ。','あの朝に戻りたい。','時計、四分進んでる？','鍵の音だけ覚えてる。',
- '明日でいいと思ってた。','どこからやり直せばいい？','今日は僕が皿を洗うよ。','あの声、もう一度だけ。'
-]
+
+
+
+
+
+
+
 let unsaid=[]
 function start(){
  beginStats(verify?'verify':'normal')
@@ -388,14 +477,14 @@ function start(){
  next()
 }
 function line(n,k){
- return (isCreature(k)?'':(k===3?'星がきれい':'月がきれい')+'。')+takes[take]
+ return (isCreature(k)?'':(k===3?L('星がきれい','The stars are beautiful'):L('月がきれい','The moon is beautiful'))+L('。','. '))+takes[take]
 }
 const eyes=[[],[47,59.8,45.5],[47.6,61.2,42.7],[47.6,60.5,47]]
 function room(){
  if(!run||party)return
  silence()
  run=false
- panel('407 / LINE','管理室からの着信','<p>「お部屋の番号を、もう一度」</p>',button('407号室です','end(5)')+' '+button('切る','render()'))
+ panel('407 / LINE',L('管理室からの着信','Building manager calling'),L('<p>「お部屋の番号を、もう一度」</p>','<p>“Your room number again, please?”</p>'),button(L('407号室です','Room 407'),'end(5)')+' '+button(L('切る','Hang up'),'render()'))
 }
 function invite(){
  beginStats('invite')
@@ -404,23 +493,23 @@ function invite(){
  next()
 }
 function next(){if(party&&index===q.length)return end(7);if(index===q.length)return last();now=q[index++];duration=verify?30000:15000;remaining=duration;seconds=index*(q.length===16?45:60);let [n,k]=now;setReply(n,k);feed(n);if(isCreature(k)){scene.className='pic monster m'+k;effect(k)}if(k===1)scene.classList.add('flip');if(k===2)scene.innerHTML='<i class="intruder"></i>';if(k===5){let [a,b,y]=eyes[n];scene.innerHTML=[a,b].map(x=>'<i class="eye" style="left:'+(x-1.5)+'%;top:'+(y-1)+'%"></i>').join('')}tone(660);tone(524,.48,1.8);take=visitorVoice(n,k);say(take,.68,scares[k]);render()}
-function render(){let [n,k]=now;v.innerHTML='<button id="roster" onclick="guide(true)">家族のメモ　'+[1,2,3].map(x=>home.includes(x)?'<span>'+names[x]+' ✓</span>':names[x]).join(' ')+' 〉</button><div class="controls"><p>「'+line(n,k)+'」</p>'+button('見送る','decide(false)')+'<button class="open" onclick="decide(true)">'+key+' 解錠</button><div id="bar"><div id="fill"></div></div></div>';if(party)$('roster').textContent='招待状　'+(index-1)+' / 6'
-else if(k===9)$('roster').insertAdjacentHTML('afterend','<button class="mother" onclick="end(6)">お母さん、助けて</button>')
-if(verify&&n<=3&&!(k>=6&&k<=11))$('roster').insertAdjacentHTML('afterend','<button class="checkNow" onclick="inspectVisitor()">照合する　'+asked.filter(Boolean).length+' / 3</button>')
+function render(){let [n,k]=now;v.innerHTML=L('<button id="roster" onclick="guide(true)">家族のメモ　','<button id="roster" onclick="guide(true)">Family notes · ')+[1,2,3].map(x=>home.includes(x)?'<span>'+names[x]+' ✓</span>':names[x]).join(' ')+L(' 〉</button><div class="controls"><p>「',' 〉</button><div class="controls"><p>“')+line(n,k)+L('」</p>','”</p>')+button(L('見送る','Turn away'),'decide(false)')+'<button class="open" onclick="decide(true)">'+key+L(' 解錠</button><div id="bar"><div id="fill"></div></div></div>',' Unlock</button><div id="bar"><div id="fill"></div></div></div>');if(party)$('roster').textContent=L('招待状　','Invitation · ')+(index-1)+' / 6'
+else if(k===9)$('roster').insertAdjacentHTML('afterend',L('<button class="mother" onclick="end(6)">お母さん、助けて</button>','<button class="mother" onclick="end(6)">Mom, help me</button>'))
+if(verify&&n<=3&&!(k>=6&&k<=11))$('roster').insertAdjacentHTML('afterend',L('<button class="checkNow" onclick="inspectVisitor()">照合する　','<button class="checkNow" onclick="inspectVisitor()">Verify · ')+asked.filter(Boolean).length+' / 3</button>')
 run=true;tick(0)}
 function tick(dt){if(!run)return;remaining-=dt;$('fill').style.transform='scaleX('+Math.max(0,remaining/duration)+')';if(remaining<=0)decide(false)}
 setInterval(()=>{if(!document.hidden){tick(100);if(run)seconds+=.1;$('clock').textContent=new Date((85620+seconds)*1000).toISOString().slice(11,19)}},100)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)silence();if(document.hidden&&run)guide(true);syncMusic()})
-const reasons=['','廊下が左右逆だった。扉は左側にある。','背後にもう一人、立っていた。','合言葉は「月がきれい」だった。','その人はもう家にいる。','両目が白く光っていた。',...monsters.map(m=>m[1]),null,null,null,...newGuests.map(([,k])=>extraLines[k][1])]
+
 function decide(open){
  if(!run)return
  silence();run=false
  const [n,k]=now
  if(party){
-  if(!open){end(0,'断った客が、勝手口から入ってきた。');return}
+  if(!open){end(0,guestNote());return}
   feed()
   const clip=reaction(true)
-  v.innerHTML='<h2>お客様　'+index+' / 6</h2><p>「'+takes[clip]+'」</p>'
+  v.innerHTML=L('<h2>お客様　','<h2>Guest ')+index+L(' / 6</h2><p>「',' / 6</h2><p>“')+takes[clip]+L('」</p>','”</p>')
   setTimeout(next,clip==='ghost3'?3500:2100);return
  }
  if(open&&k){
@@ -428,13 +517,13 @@ function decide(open){
   setTimeout(()=>{end(0,mismatch(n,k));reaction(true)},500);return
  }
  if(!open&&!k){
-  end(1,names[n]+'は本物だった。\n'+names[n]+'の携帯から着信があった。\n「どうして開けてくれなかったの？」')
-  if(n===1)say('mom3',.35)
+  end(1,realNote(n))
+  if(n===1){say('mom3',.35);if(en)$('story').textContent='“'+takes.mom3+'”\n\n'+$('story').textContent}
   return
  }
  if(open)home.push(n)
  tone(open?222:92,0,.28);tone(113,.2,.3);feed()
- if(open)v.innerHTML='<h2>'+names[n]+'が帰宅した。</h2>'
+ if(open)v.innerHTML='<h2>'+names[n]+L('が帰宅した。</h2>',' came home.</h2>')
  else{
   const thought=unsaid.pop()
   v.innerHTML='<h2 class="thought">'+thought+'</h2>'+(verify?'<div class="finding">'+mismatch(n,k)+'</div>':'')
@@ -444,17 +533,17 @@ function decide(open){
 function finalChoice(open){
  if(open){end(2);reaction(true);return}
  feed();reaction(false)
- v.innerHTML='<h2>「見えてるよ。」</h2>'
+ v.innerHTML=L('<h2>「見えてるよ。」</h2>','<h2>“I can see you.”</h2>')
  setTimeout(()=>end(3),1900)
 }
-function last(){seconds=780;feed();take=visitorVoice(0,1);say(take,.68,'phone');tone(660);tone(524,.48);panel('407 / 00:00','もう一度、呼び鈴が鳴った。','<div class="photos">'+[1,2,3].map(n=>'<div><i class="pic p'+n+'"></i></div>').join('')+'</div><p>玄関の外に、三人が並んでいる。<br>「月がきれい。'+takes[take]+'……中に誰がいるの？」</p><p>背後から、母がささやく。<br>「一人ずつ、だったよね」</p>',button('見送る','finalChoice(false)')+' '+button('解錠','finalChoice(true)')+'<button class="aux red" onclick="outside()">自分で外を確かめる</button>')}
-const endings=['侵入','置き去り','六人家族','おかえりなさい。','留守番','407号室','母の愛','満員御礼','外側','二周目']
-const hints=['本物ではない誰かに、鍵を開ける。','帰ってきた家族を見送る。','最後に三人を迎える。','最後まで「一人ずつ」を守る。','二人が帰ったら、次の訪問中にメモを開く。','訪問中、左下の部屋番号に触れる。','三つの顔が見えたら、母を呼ぶ。','一つ結末を見てから、記録の招待状を開く。','最後の呼び鈴で、外へ出る。','朝を迎えた後、タイトル画面をよく見る。']
+function last(){seconds=780;feed();take=visitorVoice(0,1);say(take,.68,'phone');tone(660);tone(524,.48);panel('407 / 00:00',L('もう一度、呼び鈴が鳴った。','The doorbell rang again.'),'<div class="photos">'+[1,2,3].map(n=>'<div><i class="pic p'+n+'"></i></div>').join('')+L('</div><p>玄関の外に、三人が並んでいる。<br>「月がきれい。','</div><p>All three stood outside, side by side.<br>“The moon is beautiful. ')+takes[take]+L('……中に誰がいるの？」</p><p>背後から、母がささやく。<br>「一人ずつ、だったよね」</p>',' …Who’s in there with you?”</p><p>Behind me, Mom whispered,<br>“One at a time, remember?”</p>'),button(L('見送る','Turn away'),'finalChoice(false)')+' '+button(L('解錠','Unlock'),'finalChoice(true)')+L('<button class="aux red" onclick="outside()">自分で外を確かめる</button>','<button class="aux red" onclick="outside()">Step outside to check</button>'))}
+
+
 const num=i=>String(i+1).padStart(2,'0')
 function share407(i,compact=false){
  if(!seen.has(i))return ''
- const link='<button class="share407" aria-label="END '+num(i)+' をシェア" onclick="openShare407('+i+')">'+(compact?'シェア':'結果をシェア')+'</button>'
- return compact?link:'<div class="shareRow"><span>発見した結末 '+seen.size+' / '+endings.length+'</span>'+link+'</div>'
+ const link='<button class="share407" aria-label="END '+num(i)+L(' をシェア" onclick="openShare407(',' share" onclick="openShare407(')+i+')">'+(compact?L('シェア','Share'):L('結果をシェア','Share result'))+'</button>'
+ return compact?link:L('<div class="shareRow"><span>発見した結末 ','<div class="shareRow"><span>Endings found ')+seen.size+' / '+endings.length+'</span>'+link+'</div>'
 }
 const box407=$('shareBox'),notice407=$('message407')
 let chosen407,serial407=0,body407='',blobURL407='',file407=null
@@ -477,17 +566,17 @@ function openShare407(i){
 function refresh407(){
  resetCard407()
  const i=chosen407,hidden=$('hide407').checked
- const title='END '+num(i)+(hidden?'':'：'+endings[i])
+ const title='END '+num(i)+(hidden?'':L('：',' · ')+endings[i])
  const progress=seen.size+' / '+endings.length
- body407=['『おかえりなさい。』で私が辿り着いた結末は','【'+title+'】','発見した結末 '+progress,'','あなたは本物の家族を見抜けますか？','https://possibility-games.github.io/okaeri-0407-gen/','','#ここ何処やねん可能性事案 #Possibilitygames'].join('\n')
- $('result407').textContent=title+'　発見 '+progress
+ body407=[L('『おかえりなさい。』で私が辿り着いた結末は','My ending in Welcome Home.'),'【'+title+'】',L('発見した結末 ','Endings found ')+progress,'',L('あなたは本物の家族を見抜けますか？','Can you tell who really belongs in your home?'),'https://possibility-games.github.io/okaeri-0407-gen/'+L('','?lang=en'),'','#ここ何処やねん可能性事案 #Possibilitygames'].join('\n')
+ $('result407').textContent=title+L('　発見 ',' · Found ')+progress
  const query=encodeURIComponent(body407)
  $('postX').href='https://twitter.com/intent/tweet?text='+query
  $('postThreads').href='https://www.threads.com/intent/post?text='+query
  $('postLine').href='https://line.me/R/share?text='+query
  $('native407').hidden=typeof navigator.share!=='function'
  $('manual407').value=body407
- notice407.textContent='画像を準備中…'
+ notice407.textContent=L('画像を準備中…','Preparing image…')
  const job=serial407
  build407(i,hidden).then(blob=>{
   if(job!==serial407)return
@@ -501,20 +590,20 @@ function refresh407(){
   if(navigator.share&&navigator.canShare&&typeof File!=='undefined'){
    try{file407=new File([blob],name,{type:'image/png'});$('file407').hidden=!navigator.canShare({files:[file407]})}catch{}
   }
- }).catch(()=>{if(job===serial407)notice407.textContent='画像を作成できませんでした。投稿文は共有できます。'})
+ }).catch(()=>{if(job===serial407)notice407.textContent=L('画像を作成できませんでした。投稿文は共有できます。','Couldn’t create the image. You can still share the text.')})
 }
 $('closeShare').onclick=()=>box407.close()
 box407.onclose=()=>{if(!box407.open)resetCard407()}
 $('hide407').onchange=refresh407
 $('copy407').onclick=async()=>{
  const job=serial407
- try{await navigator.clipboard.writeText(body407);if(job===serial407)notice407.textContent='結果とURLをコピーしました。'}
+ try{await navigator.clipboard.writeText(body407);if(job===serial407)notice407.textContent=L('結果とURLをコピーしました。','Result and link copied.')}
  catch{if(job!==serial407)return
   const field=$('manual407');field.hidden=false;field.focus();field.select()
-  notice407.textContent='下の文章を選択してコピーしてください。'}
+  notice407.textContent=L('下の文章を選択してコピーしてください。','Select and copy the text below.')}
 }
 async function native407(data){
- try{await navigator.share(data)}catch(e){if(e.name!=='AbortError')notice407.textContent='共有できませんでした。コピーか画像の保存をお試しください。'}
+ try{await navigator.share(data)}catch(e){if(e.name!=='AbortError')notice407.textContent=L('共有できませんでした。コピーか画像の保存をお試しください。','Couldn’t share. Try copying the text or saving the image.')}
 }
 $('native407').onclick=()=>native407({text:body407})
 $('file407').onclick=()=>{if(file407)native407({files:[file407]})}
@@ -535,7 +624,7 @@ function paint407(c,img,i,hide){
  const [,cols,tile]=art407[i],w=img.width/cols,h=img.height/2
  const paper='#edf3ed',red='#f15344',gray='#abc4c4'
  const type=(str,x,y,px,color=paper,font='monospace',align='left')=>{
-  c.fillStyle=color;c.textAlign=align;c.font=px+'px '+font;c.fillText(str,x,y)
+  c.fillStyle=color;c.textAlign=align;c.font=px+'px '+font;c.fillText(str,x,y,900)
  }
  const serif='"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif'
  c.fillStyle='#04090c';c.fillRect(0,0,1080,1920)
@@ -550,12 +639,12 @@ function paint407(c,img,i,hide){
  type('END',88,1042,62,gray)
  type(num(i),248,1042,160)
  c.fillStyle=red;c.fillRect(90,1090,80,5)
- type(hide?'結末の記録':endings[i],84,1236,i===3?91:112,paper,serif)
- type('発見した結末',90,1352,36,gray,serif)
+ type(hide?L('結末の記録','Endings'):endings[i],84,1236,en?79:i===3?91:112,paper,serif)
+ type(L('発見した結末','Endings found'),90,1352,36,gray,serif)
  type(String(seen.size).padStart(2,'0')+' / 10',984,1354,44,paper,'monospace','right')
  for(let j=0;j<10;j++){c.fillStyle=j===i?red:seen.has(j)?paper:'#314045';c.fillRect(90+91*j,1400,78,8)}
- type('おかえりなさい',88,1560,77,paper,serif)
- type('。',630,1560,77,red,serif)
+ type(L('おかえりなさい','Welcome Home'),88,1560,en?66:77,paper,serif)
+ type(L('。','.'),en?88+c.measureText("Welcome Home").width:630,1560,en?66:77,red,serif)
  type('P O S S I B I L I T Y   G A M E S',92,1640,25,gray)
 }
 function still(i){
@@ -564,7 +653,7 @@ function still(i){
 }
 function outside(){
  feed();tone(94,0,2)
- v.innerHTML='<section class="ep">'+still(8)+'<div class="copy"><div class="tag">CAM 01 / OUT</div><h2>鍵が、ない。</h2><p>ドアが背中で閉まった。<br>中から僕の声がする。<br>「誰か来たよ」</p>'+button('呼び鈴を押す','end(8)')+'</div></section>'
+ v.innerHTML='<section class="ep">'+still(8)+L('<div class="copy"><div class="tag">CAM 01 / OUT</div><h2>鍵が、ない。</h2><p>ドアが背中で閉まった。<br>中から僕の声がする。<br>「誰か来たよ」</p>','<div class="copy"><div class="tag">CAM 01 / OUT</div><h2>My key is gone.</h2><p>The door shut behind me.<br>I heard my own voice inside.<br>“Someone’s here.”</p>')+button(L('呼び鈴を押す','Ring the bell'),'end(8)')+'</div></section>'
 }
 function finishLoop(){end(9,'',true)}
 function end(i,reason='',replay=false){
@@ -574,31 +663,32 @@ function end(i,reason='',replay=false){
  seen.add(i)
  try{localStorage.okaeri407=JSON.stringify([...seen]);if(reason)localStorage['407note'+i]=reason}catch{}
  }else{try{reason=localStorage['407note'+i]||''}catch{}}
+ if(replay&&reason)reason=translatedNote(reason)
  if(i===9&&!replay){
  app.className='playing';scene.className='pic loop'
- v.innerHTML='<div class="home"><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の僕だけ、家に入れて。</p>'+button('結末を見る','finishLoop()')+button('通常ゲームへ戻る','showGameTitle()')+'</div>'
+ v.innerHTML=L('<div class="home"><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の僕だけ、家に入れて。</p>','<div class="home"><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let the real me in.</p>')+button(L('結末を見る','See ending'),'finishLoop()')+button(L('通常ゲームへ戻る','Return to main game'),'showGameTitle()')+'</div>'
  tone(660);tone(524,.48);return
  }
  if(i===3)return dawn()
  const words=[
- (reason||'本物ではない誰かが入ってきた。')+'\n鍵が開く音がした。\n「次は、わたしが留守番するね」',
- reason||'廊下で携帯が鳴っている。\n「どうして開けてくれなかったの？」',
- '食卓には母が二人、父が二人、妹が二人。\nみんなが僕の隣の空席を見ている。\n\n「あと一人、帰ってくるよ」',
+ (reason||L('本物ではない誰かが入ってきた。','I let something in. It wasn’t family.'))+L('\n鍵が開く音がした。\n「次は、わたしが留守番するね」','\nI heard the lock click open.\n“I’ll stay home next time.”'),
+ reason||L('廊下で携帯が鳴っている。\n「どうして開けてくれなかったの？」','A phone is ringing in the hall.\n“Why didn’t you let me in?”'),
+ L('食卓には母が二人、父が二人、妹が二人。\nみんなが僕の隣の空席を見ている。\n\n「あと一人、帰ってくるよ」','Two mothers. Two fathers. Two little sisters.\nEveryone at the table is staring at the empty chair beside me.\n\n“One more person is coming home.”'),
  '',
- 'メモの裏は、僕の一周忌の案内だった。\n\n母が仏壇に向かって手を合わせる。\n「今年も留守番、ありがとうね」',
- '「うちは406の隣が408ですよ」\n\n壁の向こうで管理人が首をかしげる。\n僕の返事は、水の染みになって滲んだ。',
- '三つの口が、順番に僕の名を呼んだ。\n母は僕を背中に隠して、影を追い払った。\n\n「顔が変わったくらいで、忘れないでよ」',
- '六人目にお茶を出したら、全員が笑った。\n「今年は誰も追い返されなかったね」\n\n朝まで、誰も帰らなかった。',
- '「月がきれい。僕だよ、開けて」\n\n向こうで十五秒の電子音が鳴り止んだ。\n僕は、見送られた。',
- 'タイトルに戻ったはずだった。\n画面の中の僕が、僕より先に笑った。\n\n「次はそっちが、帰ってくる番だよ」']
+ L('メモの裏は、僕の一周忌の案内だった。\n\n母が仏壇に向かって手を合わせる。\n「今年も留守番、ありがとうね」','On the back of the note was an invitation to the first anniversary of my death.\n\nMom put her hands together at the family altar.\n“Thanks for watching the house again this year.”'),
+ L('「うちは406の隣が408ですよ」\n\n壁の向こうで管理人が首をかしげる。\n僕の返事は、水の染みになって滲んだ。','“Room 408 is right next to 406.”\n\nOn the other side of the wall, the manager tilted his head.\nMy answer seeped through the plaster as a damp stain.'),
+ L('三つの口が、順番に僕の名を呼んだ。\n母は僕を背中に隠して、影を追い払った。\n\n「顔が変わったくらいで、忘れないでよ」','Three mouths took turns calling my name.\nMom pulled me behind her and chased the shadow away.\n\n“Don’t forget me just because my face has changed.”'),
+ L('六人目にお茶を出したら、全員が笑った。\n「今年は誰も追い返されなかったね」\n\n朝まで、誰も帰らなかった。','When I served the sixth guest tea, everyone smiled.\n“Nobody got turned away this year.”\n\nNo one left until morning.'),
+ L('「月がきれい。僕だよ、開けて」\n\n向こうで十五秒の電子音が鳴り止んだ。\n僕は、見送られた。','“The moon is beautiful. It’s me. Let me in.”\n\nOn the other side, the beeping stopped after fifteen seconds.\nThey’d turned me away.'),
+ L('タイトルに戻ったはずだった。\n画面の中の僕が、僕より先に笑った。\n\n「次はそっちが、帰ってくる番だよ」','I thought I was back at the title screen.\nThe me on the screen smiled before I did.\n\n“Next time, it’s your turn to come home.”')]
  const pitch=[66,440,110,392,294,86,330,262,660,98][i]
  tone(pitch,0,2);tone(i===8?524:pitch*(i===3||i===7?1.5:1.024),.38,2)
- v.innerHTML='<section class="ep">'+still(i)+'<div class="copy"><div class="tag">END '+num(i)+' / 10</div><h2>'+endings[i]+'</h2><p id="story"></p>'+share407(i)+button('もう一度','guide(false)')+'<br><button class="aux" onclick="records()">結末の記録</button>'+back()+'</div></section>'
+ v.innerHTML='<section class="ep">'+still(i)+'<div class="copy"><div class="tag">END '+num(i)+' / 10</div><h2>'+endings[i]+'</h2><p id="story"></p>'+share407(i)+button(L('もう一度','Play again'),'guide(false)')+L('<br><button class="aux" onclick="records()">結末の記録</button>','<br><button class="aux" onclick="records()">Endings</button>')+back()+'</div></section>'
  $('story').textContent=words[i]
 }
-function hint(i){panel('HINT / '+num(i),'未発見の結末','<p>'+hints[i]+'</p>',button('記録に戻る','records()')+back())}
-function invitation(){panel('407 / GUEST','差出人のない招待状','<p>今夜だけ、留守番の決まりを忘れて。<br>六人のお客様を、全員招き入れてください。<br>一人でも断れば、宴は終わり。</p>',button('招待状を受け取る','invite()')+back())}
-function records(){feed();run=false;v.innerHTML='<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>'+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?'<button class="aux red" onclick="invitation()">封のされた招待状</button>':'')+endings.map((x,i)=>'<div class="record407"><button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:'？？？')+'<small>'+(seen.has(i)?'再生':'ヒント')+' 〉</small></button>'+share407(i,true)+'</div>').join('')+(seen.size?'<button type="button" class="reset407" onclick="askReset407()">結末の記録をリセット</button>':'')+'</div></section>'}
+function hint(i){panel('HINT / '+num(i),L('未発見の結末','Undiscovered ending'),'<p>'+hints[i]+'</p>',button(L('記録に戻る','Back to endings'),'records()')+back())}
+function invitation(){panel('407 / GUEST',L('差出人のない招待状','An unsigned invitation'),L('<p>今夜だけ、留守番の決まりを忘れて。<br>六人のお客様を、全員招き入れてください。<br>一人でも断れば、宴は終わり。</p>','<p>Just for tonight, forget the rules.<br>Welcome all six guests.<br>Turn even one away and the party ends.</p>'),button(L('招待状を受け取る','Accept invitation'),'invite()')+back())}
+function records(){feed();run=false;v.innerHTML=L('<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>','<section class="panel library"><div class="libraryHead"><h2>Endings <small>')+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?L('<button class="aux red" onclick="invitation()">封のされた招待状</button>','<button class="aux red" onclick="invitation()">Sealed invitation</button>'):'')+endings.map((x,i)=>'<div class="record407"><button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:L('？？？','???'))+'<small>'+(seen.has(i)?L('再生','Replay'):L('ヒント','Hint'))+' 〉</small></button>'+share407(i,true)+'</div>').join('')+(seen.size?L('<button type="button" class="reset407" onclick="askReset407()">結末の記録をリセット</button>','<button type="button" class="reset407" onclick="askReset407()">Reset endings</button>'):'')+'</div></section>'}
 function askReset407(){
  if(!seen.size)return
  $('resetError').hidden=true
@@ -662,7 +752,7 @@ function finishStats(i){
  const mode=i===9?'loop':statsMode
  if(!mode)return
  statsMode=null
- const data={game_mode:mode,ending_id:num(i),ending_name:endings[i]}
+ const data={game_mode:mode,ending_id:num(i),ending_name:packs[0].endings[i]}
  emitStats('okaeri_end_'+num(i),data)
  if(i===3)emitStats('okaeri_clear',data)
  if(i<=2){
@@ -670,7 +760,24 @@ function finishStats(i){
   emitStats('okaeri_fail_'+(cause||'other'),{...data,failure_cause:cause||'other'})
  }
 }
-showGameTitle()
+function setLang(english,save=true){
+ en=english
+ ;({names,extraLines,takes,places,details,prompts,monsters,thoughts,reasons,endings,hints,realNote,guestNote,describe}=packs[+en])
+ document.documentElement.lang=L('ja','en')
+ document.title=L('おかえりなさい。｜407号室','Welcome Home. | Room 407')
+ $('card407').alt=L('ストーリーズ用画像のプレビュー','Story image preview')
+ $('manual407').setAttribute('aria-label',L('コピー用の投稿文','Post text to copy'))
+ $('googleInfo').href='https://policies.google.com/technologies/partner-sites?hl='+document.documentElement.lang
+ if(save){
+  try{localStorage.okaeri407Lang=document.documentElement.lang}catch{}
+  try{const url=new URL(location.href);url.searchParams.set('lang',document.documentElement.lang);history.replaceState(null,'',url)}catch{}
+ }
+ showGameTitle()
+}
+let initialLang
+try{initialLang=new URL(location.href).searchParams.get('lang')}catch{}
+if(!initialLang)try{initialLang=localStorage.okaeri407Lang}catch{}
+setLang(initialLang==='en',false)
 $('statsNo').onclick=()=>chooseStats(false)
 $('statsYes').onclick=()=>chooseStats(true)
 let savedStats
