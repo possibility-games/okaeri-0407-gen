@@ -56,9 +56,23 @@ header,footer{position:absolute;left:4vw;right:4vw;display:flex;justify-content:
 #view .thought{font-size:clamp(16px,4.4vw,24px);font-weight:400;letter-spacing:.06em;line-height:1.65;max-width:90%;text-wrap:balance}
 .sunrise .recording::after{content:'●  録画履歴   18:04';position:absolute;bottom:6%;left:6%;color:white;font:12px monospace;letter-spacing:.1em;text-shadow:0 1px 4px black}
 .sunrise #story{white-space:pre-line;line-break:strict;text-wrap:pretty}
+#stats407{box-sizing:border-box;width:min(92vw,420px);max-height:90dvh;overflow:auto;margin:auto;padding:22px;color:#ebf1ef;background:#0a1316;border:1px solid #607275;box-shadow:0 14px 60px #000a;font:14px/1.75 sans-serif;text-align:left}
+#stats407::backdrop{background:#02060895}
+#stats407 h2{font:600 17px/1.5 sans-serif;letter-spacing:.1em;margin:0 0 10px}
+#stats407 a{color:#c0d7d8;text-decoration:underline}
+#stats407 div{display:flex;gap:10px;margin-top:16px}
+#stats407 button{flex:1;padding:10px 2px;letter-spacing:.06em}
+#view .home .statsLink{display:block;margin:8px auto 0;font:12px sans-serif;color:#c5d5d5;padding:7px;background:transparent;border:0;text-decoration:underline;letter-spacing:.07em}
 </style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
 <header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
 <div id="view"></div><footer><button id="room" onclick="room()">407号室　玄関</button><span id="clock">23:47:00</span></footer></main>
+<dialog id="stats407" aria-labelledby="statsHeading">
+<h2 id="statsHeading">アクセス解析の設定</h2>
+ゲームの改善のため、許可した場合のみ Google アナリティクスの Cookie を使い、閲覧、プレイ開始、モード、到達した結末、ゲームオーバーの原因を集計します。<br>
+許可しなくても遊べます。タイトル画面でいつでも変更できます。<br>
+<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Google によるデータの利用</a>
+<div><button id="statsNo">許可しない</button><button id="statsYes">許可する</button></div>
+</dialog>
 <script>
 const $=s=>document.getElementById(s),app=$('app'),scene=$('scene'),v=$('view'),names=['','母','父','妹'],ctx=$('grain').getContext('2d'),noise=ctx.createImageData(340,220)
 setInterval(()=>{let d=new Uint32Array(noise.data.buffer);for(let i=0;i<d.length;i++)d[i]=0xff000000|Math.random()*255*65793;ctx.putImageData(noise,0,0)},95)
@@ -207,7 +221,7 @@ function tone(h,t=0,d=1,g=.08,type='sine'){if(!on||!ac)return;let o=ac.createOsc
 function init(){unlockSound();tone(170,0,.2)}
 function feed(n=0){silence();scene.className='pic p'+n;scene.innerHTML='';app.className=n?'playing':''}
 let party=false
-function showGameTitle(){verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML='<div class="home"><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。</p><button class="start" onclick="guide(false)">'+key+'通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　'+seen.size+' / 10</button>'+(seen.has(3)?'<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>':'')+'</div>'}
+function showGameTitle(){verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML='<div class="home"><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。</p><button class="start" onclick="guide(false)">'+key+'通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　'+seen.size+' / 10</button>'+(seen.has(3)?'<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>':'')+'<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>'}
 function panel(tag,heading,body,btn){v.innerHTML='<section class="panel"><div class="tag">'+tag+'</div><h2>'+heading+'</h2>'+body+btn+'</section>'}
 const button=(label,fn)=>'<button onclick="'+fn.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+label+'</button>',back=()=>'<button class="aux" onclick="showGameTitle()">タイトルへ</button>'
 let verify=false,plans=[],answers=[],asked=[],duration=15000
@@ -295,6 +309,7 @@ const thoughts=[
 ]
 let unsaid=[]
 function start(){
+ beginStats(verify?'verify':'normal')
  unsaid=shuffle([...thoughts])
  init();index=0;if(verify){q=checkQueue();next();return}
  const [a,b,c]=shuffle([1,2,3]), [x,y]=shuffle([1,2,3,5])
@@ -321,6 +336,7 @@ function room(){
  panel('407 / LINE','管理室からの着信','<p>「お部屋の番号を、もう一度」</p>',button('407号室です','end(5)')+' '+button('切る','render()'))
 }
 function invite(){
+ beginStats('invite')
  verify=false;party=true;home=[];index=0;init()
  q=shuffle([[4,6],[4,7],[4,8],[1,9],[3,10],[2,11]])
  next()
@@ -383,6 +399,7 @@ function outside(){
 }
 function finishLoop(){end(9,'',true)}
 function end(i,reason='',replay=false){
+ if(!replay)finishStats(i)
  run=false;party=false;feed()
  if(!replay){
  seen.add(i)
@@ -413,5 +430,62 @@ function end(i,reason='',replay=false){
 function hint(i){panel('HINT / '+num(i),'未発見の結末','<p>'+hints[i]+'</p>',button('記録に戻る','records()')+back())}
 function invitation(){panel('407 / GUEST','差出人のない招待状','<p>今夜だけ、留守番の決まりを忘れて。<br>六人のお客様を、全員招き入れてください。<br>一人でも断れば、宴は終わり。</p>',button('招待状を受け取る','invite()')+back())}
 function records(){feed();run=false;v.innerHTML='<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>'+seen.size+' / 10</small></h2>'+back()+'</div><div class="entries">'+(seen.size?'<button class="aux red" onclick="invitation()">封のされた招待状</button>':'')+endings.map((x,i)=>'<button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:'？？？')+'<small>'+(seen.has(i)?'再生':'ヒント')+' 〉</small></button>').join('')+'</div></section>'}
+const statsId='G-PVP91FB76E',statsKey='okaeri407Analytics',statsPanel=$('stats407')
+let statsOn=false,statsLoaded=false,statsMode=null
+function openStats(){if(!statsPanel.open)statsPanel.showModal()}
+function configureStats(yes){
+ if(statsOn===yes)return
+ statsOn=yes
+ window['ga-disable-'+statsId]=!yes
+ if(!yes){
+  window.gtag?.('consent','update',{analytics_storage:'denied'})
+  for(const name of ['okaeri_ga','okaeri_ga_'+statsId.slice(2),'_okaeri_ga','_okaeri_ga_'+statsId.slice(2)])document.cookie=name+'=; Max-Age=0; Path=/okaeri-0407-gen/; Secure; SameSite=Lax'
+  return
+ }
+ window.dataLayer=window.dataLayer||[]
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments)}
+ window.gtag('consent',statsLoaded?'update':'default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+ if(statsLoaded)return
+ statsLoaded=true
+ window.gtag('js',new Date())
+ window.gtag('config',statsId,{cookie_prefix:'okaeri',cookie_domain:'none',cookie_path:'/okaeri-0407-gen/',allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname})
+ const script=document.createElement('script')
+ script.async=true
+ script.src='https://www.googletagmanager.com/gtag/js?id='+statsId
+ document.head.appendChild(script)
+}
+function chooseStats(yes){
+ statsPanel.close()
+ try{localStorage.setItem(statsKey,yes?'yes':'no')}catch{}
+ try{configureStats(yes)}catch{}
+}
+function emitStats(event,params){
+ if(!statsOn)return
+ try{window.gtag('event',event,{send_to:statsId,game_title:'おかえりなさい。',...params})}catch{}
+}
+function beginStats(mode){
+ statsMode=mode
+ emitStats('okaeri_start',{game_mode:mode})
+ emitStats('okaeri_start_'+mode,{game_mode:mode})
+}
+const failures=['','mirror','shadow','password','duplicate','eyes','long_hair','chainsaw','hairy','three_faces','knife','eye','place','task','call','spiral','phone','keys','suit']
+function finishStats(i){
+ const mode=i===9?'loop':statsMode
+ if(!mode)return
+ statsMode=null
+ const data={game_mode:mode,ending_id:num(i),ending_name:endings[i]}
+ emitStats('okaeri_end_'+num(i),data)
+ if(i===3)emitStats('okaeri_clear',data)
+ if(i<=2){
+  const cause=i===2?'last_family':i===1?['','mother','father','sister'][now?.[0]]:failures[now?.[1]]
+  emitStats('okaeri_fail_'+(cause||'other'),{...data,failure_cause:cause||'other'})
+ }
+}
 showGameTitle()
+$('statsNo').onclick=()=>chooseStats(false)
+$('statsYes').onclick=()=>chooseStats(true)
+let savedStats
+try{savedStats=localStorage.getItem(statsKey)}catch{}
+if(savedStats==='yes'){try{configureStats(true)}catch{}}
+else if(savedStats!=='no'&&typeof statsPanel.showModal==='function')openStats()
 </script></html>
