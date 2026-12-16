@@ -92,11 +92,13 @@ html:lang(en) #board #caption{font-size:clamp(12px,3.6vw,16px)}
 }
 @media(max-width:360px){header .langSwitch,header #newGame,header .controls button{padding:5px 4px;font-size:11px}}
 
-#board.casting #card{visibility:hidden}
+#board.casting :is(#card,#deckBack){visibility:hidden}
 #waveLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.prop.p1,.prop.p2{background-image:url(waves31.webp);background-size:200% 200%;mix-blend-mode:screen}
-.prop.p1{background-position:0 0}
-.prop.p2{background-position:100% 0}
+.prop.p1,.prop.p2{background:var(--wave-art,radial-gradient(closest-side,#fff 6%,var(--energy) 32%,transparent 96%)) no-repeat;background-size:var(--wave-size,100% 100%)}
+.prop.p1{--energy:#ffad25;background-position:0 0}
+.prop.p2{--energy:#db51ff;background-position:100% 0}
+#card:is(.c1,.c2){background:none;filter:none}
+#face .prop.p2{filter:drop-shadow(0 0 6px #be41ff85)}
 .c1{color:#ffcf67}.c2{color:#f7aaff}
 #board[data-stage="1"] #a1:before{color:#55ef9d}
 #board[data-stage="2"] #a1:before{color:#85bcff}
@@ -281,7 +283,42 @@ const N=[L('美味しい食事',"Meal"),L('波動弾',"Pulse Orb"),L('滅却波�
 const art=i=>i===BAKU?'<span class="prop p4" aria-hidden="true"></span>':i>=4?'<span class="prop rare" style="background-position:'+((i-4)%4*100/3)+'% '+(Math.floor((i-4)/4)*50)+'%" aria-hidden="true"></span>':'<span class="prop p'+i+'" aria-hidden="true"></span>';
 const tokens=N.map((name,i)=>{const token=document.createElement('span');token.title=name;token.innerHTML=art(i)+'<b></b>';document.getElementById('remaining').append(token);return token});
 /* Display a cast between reveal and resolution. Damage is resolved only by specialMove. */
+// Decode the additive artwork once. Screen blending alone leaves opaque
+// black on a transparent canvas or inside a filtered card.
+let waveSprite=null;
+function keyWaveLight(data){
+ for(let i=0;i<data.length;i+=4){
+  const peak=Math.max(data[i],data[i+1],data[i+2]);
+  if(peak<=14){data[i+3]=0;continue}
+  const alpha=Math.min(255,(peak-14)*1.32);
+  const gain=255/Math.max(peak,alpha);
+  for(let ch=i;ch<i+3;ch++)data[ch]*=gain;
+  data[i+3]=alpha;
+ }
+}
 const waveArt=new Image();
+waveArt.onload=()=>{
+ const atlas=document.createElement('canvas');
+ const w=atlas.width=waveArt.naturalWidth,h=atlas.height=waveArt.naturalHeight;
+ const ctx=atlas.getContext('2d');
+ if(!ctx)return;
+ ctx.drawImage(waveArt,0,0);
+ const pixels=ctx.getImageData(0,0,w,h);
+ keyWaveLight(pixels.data);
+ ctx.putImageData(pixels,0,0);
+ waveSprite=atlas;
+ const icons=document.createElement('canvas');
+ icons.width=768;icons.height=384;
+ const ic=icons.getContext('2d');
+ if(!ic)return;
+ ic.drawImage(atlas,0,0,w,h/2,0,0,768,384);
+ icons.toBlob(blob=>{
+  if(!blob)return;
+  const css=document.documentElement.style;
+  css.setProperty('--wave-size','200% 100%');
+  css.setProperty('--wave-art','url("'+URL.createObjectURL(blob)+'")');
+ });
+};
 waveArt.src='waves31.webp';
 let waveFrame=0;
 function stopCast(){
@@ -340,7 +377,7 @@ function castWave(r,finish){
   c.save();c.translate(x,y);c.scale(s,s);
   const flap=Math.sin(t)*.74;
   c.beginPath();c.moveTo(-1,0);c.lineTo(-.3,-.15);c.quadraticCurveTo(.05,-.8,.85,-.86-flap);c.lineTo(.22,-.1);c.lineTo(1,.18);c.lineTo(.23,.1);c.lineTo(.72,.85-flap);c.quadraticCurveTo(.05,.62,-.3,.14);c.closePath();
-  c.fillStyle='#06091a';c.strokeStyle='#87c8ff';c.lineWidth=.055;c.fill();c.stroke();c.restore();
+  c.fillStyle='#23499c';c.strokeStyle='#bceaff';c.lineWidth=.055;c.fill();c.stroke();c.restore();
  }
  const born=performance.now();
  function frame(now){
@@ -350,18 +387,13 @@ function castWave(r,finish){
   if(reduce){
    glow(ms<hit?start:end,y,R*1.7,hue,.7*(1-burst));
   }else if(ms<hit){
-   if(heavy){
-    c.globalCompositeOperation='source-over';c.fillStyle='#04030c';c.globalAlpha=.3*q;c.fillRect(0,0,w,h);c.globalCompositeOperation='lighter';
-   }
    if(p===0){
     if(heavy){
-     c.globalCompositeOperation='source-over';
      for(let i=0;i<16;i++){
-      const a=i*7.35,X=start+Math.sin(a)*R*2.1,Y=y+R*(1.85-q*(1.2+i%4*.62));
-      c.save();c.translate(X,Y);c.rotate(a+t*4);c.globalAlpha=q*.8;c.fillStyle='#201914';c.strokeStyle=hue;c.lineWidth=.9;
-      c.beginPath();c.moveTo(-3,-2);c.lineTo(3,-5);c.lineTo(2,4);c.closePath();c.fill();c.stroke();c.restore();
+      const a=i*2.4+t*4,d=R*(.42+(1-q)*(1.2+i%4*.54));
+      const X=start+Math.cos(a)*d,Y=y+Math.sin(a)*d;
+      glow(X,Y,R*.17,hue,q*.9);
      }
-     c.globalCompositeOperation='lighter';
     }
     for(let i=0;i<34;i++){
      const a=i*2.4+t*1.9,z=(i*.618+t*1.6)%1,l=R*(3.6-3.35*z);
@@ -382,14 +414,14 @@ function castWave(r,finish){
     if(beam)for(let i=0;i<6;i++)ring(lerp(start,x,i/6),y,R*(1.15+.24*Math.sin(t*17+i)),.84,0,.29);
     if(kind===4){
      for(let i=0;i<3;i++)ring(x,y,R*(1.1+i*.37),.85,t*13+i,.28);
-     c.globalCompositeOperation='source-over';c.fillStyle='#100010';c.globalAlpha=.95;
-     c.beginPath();c.ellipse(x,y,R*.58,R*.55,t*9,0,pi*2);c.fill();ring(x,y,R*.85,.95,t*8,.42);
+     glow(x,y,R*(.8+.12*Math.sin(t*38)),'#ff49bd',.95);
+     ring(x,y,R*.85,.95,t*8,.42);
     }
     if(kind===2)for(let i=0;i<12;i++)glow(lerp(tail,x,i/12),y+Math.sin(i*2+t*9)*R*.6,R*.58,hue,.3);
-    if((kind===1||kind===2)&&heavy&&waveArt.naturalWidth){
-     const a=waveArt.naturalWidth/2,b=waveArt.naturalHeight/2,sz=R*(2.2+1.7*p);
-     c.globalCompositeOperation='screen';c.globalAlpha=1;
-     c.drawImage(waveArt,(kind-1)*a,b,a,b,x-sz*.25,y-sz*.5,sz,sz);
+    if((kind===1||kind===2)&&heavy&&waveSprite){
+     const a=waveSprite.width/2,b=waveSprite.height/2,sz=R*(2.2+1.7*p);
+     c.globalCompositeOperation='source-over';c.globalAlpha=1;
+     c.drawImage(waveSprite,(kind-1)*a,b,a,b,x-sz*.25,y-sz*.5,sz,sz);
     }
     if(kind===1&&!heavy){
      c.save();c.translate(x,y);c.rotate(-.18);c.globalCompositeOperation='source-over';
