@@ -46,14 +46,13 @@ dialog{background:#15120ff7;color:inherit;border:1px solid #92714e;width:min(94%
 [data-hit=me]:after,[data-hit=him] #room,.loss{animation-delay:.36s}
 @media(max-aspect-ratio:1/1){
 #duel{--size:33vw;--level:40%}#a0{left:18%}#a1{left:82%}
-#supply{left:50%;translate:-50%;top:64%;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:3px 6px}
+#supply{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:3px 6px}
 #remaining{display:flex;gap:6px}#remaining>span{gap:1px;font-size:13px}#remaining .prop{width:min(6.2vw,34px)}
 #face .prop{width:26vw}.card{top:38%}.card strong{font-size:15px}
-#board:not([data-phase=idle]) #supply{top:auto;bottom:0}#board:not([data-phase=idle]) .hud{bottom:6vh}
-#board[data-phase=idle] .hud{bottom:1vh}
+
 }
 @media(max-height:560px){#supply{top:31%;padding:3px}#remaining .prop{width:5vh}.scores{margin-top:-5px}.card{top:35%}#duel{--level:45%;--size:35vh}}
-@media(max-aspect-ratio:1/1) and (max-height:760px){#board #supply{top:auto;bottom:0}#board .hud{bottom:6vh}#board .hud p{margin:2px 0}}
+@media(max-aspect-ratio:1/1) and (max-height:760px){#board .hud p{margin:2px 0}}
 #movie{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 #mixBox label{display:flex;align-items:center;gap:10px;margin:24px 0}
 #mixBox input{accent-color:#dba650}#mixBox input[type=range]{margin-left:auto;width:55%}
@@ -185,4 +184,44 @@ h1{display:flex;align-items:center;gap:8px;margin:4px 0 0}
  #mainMenu{bottom:2%;gap:4px}
  #fighters small{display:none}
  #mainMenu #seat,#freeMode{padding:6px}
+}
+
+/* Portrait: keep the inventory and the action panel in separate flow rows. */
+@media (max-aspect-ratio:1/1){
+ #board:not(.lobby){
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto minmax(0,1fr) auto auto;
+  padding-bottom:max(6px,env(safe-area-inset-bottom,0px));
+ }
+ #board:not(.lobby) header{grid-row:1}
+ #board:not(.lobby) .scores{grid-row:2}
+ #board:not(.lobby) #supply,#board:not(.lobby) .hud{
+  position:static;translate:none;justify-self:center;z-index:2;
+  min-width:0;width:min(94%,560px)
+ }
+ #board:not(.lobby) #supply{
+  grid-row:4;display:flex;justify-content:space-between;align-items:center;
+  min-height:42px;padding:4px clamp(5px,2vw,12px);gap:5px;
+  background:#100c09ed;border-color:#9974459c;margin-bottom:7px;
+  font:12px/1.35 system-ui;white-space:normal;flex-wrap:wrap
+ }
+ #supply>span:first-child{white-space:nowrap}
+ #total{font-size:15px;font-variant-numeric:tabular-nums}
+ #remaining{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;flex:1 0 60%}
+ #remaining>span{font:600 13px/1.1 system-ui;gap:2px}
+ #board #remaining .prop{width:clamp(16px,6.6vw,32px)}
+ #board:not(.lobby) .hud{grid-row:5}
+ #board .hud p{font-size:clamp(12px,3.45vw,15px);line-height:1.4;margin:2px 0;overflow-wrap:anywhere}
+ #board #choices,#board nav,#board #continueRow{margin-top:5px;gap:6px}
+ #board #choices button,#board #continue,#board #leave{padding:8px 2px;font-size:clamp(13px,3.6vw,17px);min-height:44px}
+ #board nav button{padding:5px 0;min-height:40px;font-size:clamp(12px,3.3vw,14px);background:#110d09dc;border:1px solid #91745766}
+ #board:not(.lobby) #deckBack{grid-row:3/4;top:74%;pointer-events:none;font-size:min(1.6vw,1.1vh)}
+ #board:not(.lobby) #card{grid-row:3/4;top:48%}
+ #board:not(.lobby) #face .prop{width:min(24vw,15vh)}
+ #board:not(.lobby) #duel{grid-row:3/4;--size:min(32vw,23vh);--level:46%}
+ #board:not(.lobby)[data-phase=deal] #deckBack,
+ #board:not(.lobby)[data-phase=reveal] #deckBack,
+ #board:not(.lobby)[data-phase=settled] #deckBack{top:82%;transform:scale(.92)}
+ #board:not(.lobby)[data-side="1"] #deckBack{transform:translateY(-3vh) scale(.8)}
 }
