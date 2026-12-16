@@ -8,7 +8,7 @@
 <div id="card"><i id="pip1"></i><span id="face"></span><strong id="cardname"></strong><i id="pip2"></i></div>
 <div id="caption" hidden><b id="speaker"></b><span id="quote"></span></div><section class="hud">
 <div aria-live="polite"><p id="intro"></p><p id="cue"></p><p id="carddetail"></p><p id="tip"></p></div>
-<div id="choices" hidden><button id="self">天照で開ける</button><button id="other">支配人の分身に渡す</button></div>
+<div id="choices" hidden><button id="self">自ら運命を受け入れる</button><button id="other">相手に運命を委ねる</button></div>
 <div id="continueRow" hidden><button id="continue"></button><button id="leave" hidden>メインメニューへ</button></div>
 <nav><button onclick="stockroom.showModal()">残り <b id="left"></b>  ▴</button><button onclick="toolbox.showModal()">道具 <span id="stockCount"></span> ▴</button><button onclick="historyBox.showModal()">履歴 <span id="playedCount"></span>  ▴</button></nav>
 </section>
@@ -60,7 +60,15 @@
  </section>
 </dialog>
 <dialog id="lineup"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>B2F　勝ち抜き戦</h2><div id="roster"></div><p>勝つとHPと道具が全回復。同じ相手に再挑戦できます。勝つと連敗数はリセット。5連敗で第1戦から。</p></dialog>
-<dialog id="guide"><form method="dialog"><button aria-label="閉じる">×</button></form><h2><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h2><ul><li>勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。</li><li>勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。再読み込みでメインメニューに戻ります。画面左上から対戦表を確認できます。</li><li>あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。</li><li>美味しい食事：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。</li><li>波動弾／滅却波動砲：開けた分身が相手の分身から攻撃を受け、HPがそれぞれ1／3減少。あなたの分身は「天照」。</li><li>霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。</li><li>特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは食事、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。</li></ul><div id="catalog"></div><ul><li>無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。</li><li>アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。</li></ul><footer><button onclick="mixBox.showModal()">音量設定</button><button id="restart">最初から</button></footer></dialog>
+<dialog id="oath" aria-labelledby="oathTitle">
+<h2 id="oathTitle">支配人</h2>
+<p>この黒箱には、祝福と災厄が封じられております。</p>
+<p>祝福を受けるのも、災厄を受けるのも、箱を開けた者。</p>
+<p>ただし、災厄を執行するのは、対峙する相手の分身です。</p>
+<p>たとえあなたの分身でも、黒箱の命令には逆らえません。</p>
+<p>さあ、どちらに開けさせますか？</p>
+<button id="acceptFate" autofocus>席に着く</button></dialog>
+<dialog id="guide"><form method="dialog"><button aria-label="閉じる">×</button></form><h2><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h2><ul><li>黒箱の掟　自ら運命を受け入れると天照が、相手に運命を委ねると相手の分身が開封します。祝福は開封者に宿り、災厄は対峙する分身が執行します。</li><li>勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。</li><li>勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。再読み込みでメインメニューに戻ります。画面左上から対戦表を確認できます。</li><li>あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。</li><li>祝福の食餌：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。</li><li>災厄（波動弾／滅却波動砲）：開けた分身が相手の分身から攻撃を受け、HPがそれぞれ1／3減少。あなたの分身は「天照」。</li><li>霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。</li><li>特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは祝福の食餌、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。</li></ul><div id="catalog"></div><ul><li>無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。</li><li>アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。</li></ul><footer><button onclick="mixBox.showModal()">音量設定</button><button id="restart">最初から</button></footer></dialog>
 <dialog id="stockroom"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>未開封の箱　<small>ROUND <span id="round"></span></small></h2><div id="counts"></div></dialog>
 <dialog id="toolbox"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>アイテム</h2><p>各種１戦に１回、手番ごとに１つまで。勝利で補充。</p><div id="items"></div></dialog>
 <dialog id="historyBox"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>開封の記録</h2><p id="playedEmpty">まだ開封していません。</p><ol id="playedList" hidden></ol><ul id="log"></ul></dialog>
@@ -103,6 +111,20 @@ html:lang(en) #board #caption{font-size:clamp(12px,3.6vw,16px)}
 #board[data-stage="1"] #a1:before{color:#55ef9d}
 #board[data-stage="2"] #a1:before{color:#85bcff}
 @media(prefers-reduced-motion:reduce){#board[data-hit] #room,#board[data-hit]:after,.spirit>div{animation:none!important}}
+#oath{background:radial-gradient(ellipse at 50% 0,#392017,#100c09 75%);text-align:center;font:clamp(14px,2vh,18px)/1.7 serif;text-wrap:pretty}
+#oath h2{color:#ebbc79;letter-spacing:.15em}
+#oath p:last-of-type{color:#ffce91}
+#acceptFate{width:100%;border-color:#b98150;padding:12px}
+#board #choices button{font-size:clamp(12px,3.65vw,17px);line-height:1.25;letter-spacing:0}
+#choices small{display:block;font:normal 11px/1.3 system-ui;color:#efcf9e;margin-top:3px}
+@media(max-height:560px){#choices small{display:none}}
+.spirit .seal{position:absolute;inset:12%;width:76%;height:76%;opacity:0;pointer-events:none;filter:drop-shadow(0 0 4px currentColor);color:#ff2424}
+.spirit.marked .seal,.spirit.blessed .seal,.spirit.guarded .seal{opacity:.95;animation:sealIn .42s ease-out both}
+.spirit.blessed .seal{color:#ffdd7b}
+.spirit.guarded .seal{color:#76edff}
+.spirit.resonance>div{filter:brightness(1.4) drop-shadow(0 0 10px #ffe1a2)}
+@keyframes sealIn{from{opacity:0;transform:scale(1.45) rotate(-38deg)}to{opacity:.95;transform:none}}
+@media(prefers-reduced-motion:reduce){#duel .spirit .seal{animation:none}}
 </style>
 <script>
 const requestedLang=new URLSearchParams(location.search).get('lang');
@@ -121,6 +143,13 @@ for(const b of document.querySelectorAll('.langSwitch')){
 }
 if(english){
  const labels={
+ "この黒箱には、祝福と災厄が封じられております。":"Within this black box lie a blessing and a calamity.",
+ "祝福を受けるのも、災厄を受けるのも、箱を開けた者。":"Whichever fate awaits, it falls upon the one who opens the box.",
+ "ただし、災厄を執行するのは、対峙する相手の分身です。":"But it is the opposing avatar that delivers the calamity.",
+ "たとえあなたの分身でも、黒箱の命令には逆らえません。":"Even your own avatar cannot defy the box.",
+ "さあ、どちらに開けさせますか？":"Now then, who shall open it?",
+ "席に着く":"Take my seat",
+ "黒箱の掟　自ら運命を受け入れると天照が、相手に運命を委ねると相手の分身が開封します。祝福は開封者に宿り、災厄は対峙する分身が執行します。":"Accept your fate and Amaterasu opens the box. Pass it on and your rival’s avatar opens it. The opener receives the blessing or suffers the calamity at the hands of the opposing avatar.",
  "異なる分身を操る四人との勝ち抜き戦。最後の相手は地下二階の支配人。": "Face four rivals and their avatars in a high-stakes game on the second basement level.",
  "B2F-地下二階の招待状-": "B2F – Invitation to the Second Basement",
  "新しく遊ぶ": "New Game",
@@ -133,8 +162,8 @@ if(english){
  "具現化": "Active",
  "未開封の箱の内訳": "Unopened boxes",
  "未開封": "Sealed",
- "天照で開ける": "Open it",
- "支配人の分身に渡す": "Pass it",
+ "自ら運命を受け入れる": "Accept my fate",
+ "相手に運命を委ねる": "Pass fate to my rival",
  "メインメニューへ": "Main menu",
  "残り": "Left",
  "道具": "Items",
@@ -188,10 +217,10 @@ if(english){
  "勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。": "Beat the Host in Story to unlock Free Duel and Endless. Free Duel lets you choose a rival for one match with the same HP and items as in Story.",
  "勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。再読み込みでメインメニューに戻ります。画面左上から対戦表を確認できます。": "Win four matches. Each win unlocks one more item for the next fight. After a loss, retry with full HP and items. A win resets your losses. Five straight losses send you back to Match 1. Tap the match number for the lineup. Reload to return to the menu.",
  "あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。": "You start with 6 HP. Your rivals start with 4, 5, 6 and 6. The first avatar to reach zero loses. When no boxes remain, ten new boxes arrive with a new random special.",
- "美味しい食事：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。": "Meal — The opener recovers 1 HP up to their limit. Open it on your own turn to go again.",
- "波動弾／滅却波動砲：開けた分身が相手の分身から攻撃を受け、HPがそれぞれ1／3減少。あなたの分身は「天照」。": "Pulse Orb / Oblivion Beam — The opposing avatar hits the opener for 1 or 3 damage respectively. Your avatar is Amaterasu.",
+ "祝福の食餌：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。": "Blessing — The opener recovers 1 HP up to their limit. Open it on your own turn to go again.",
+ "災厄（波動弾／滅却波動砲）：開けた分身が相手の分身から攻撃を受け、HPがそれぞれ1／3減少。あなたの分身は「天照」。": "Calamity (Pulse Orb / Oblivion Beam) — The opposing avatar hits the opener for 1 or 3 damage respectively. Your avatar is Amaterasu.",
  "霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。": "Spirit Blade — If the opener has less HP, the other side loses 2 HP. Otherwise the opener loses 1 HP.",
- "特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは食事、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。": "One of every ten boxes holds a random special from the eleven below. Red Coin doubles meals, regular damage, Angel and Twin Beast. Poison and Reaper bypass wards and masks.",
+ "特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは祝福の食餌、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。": "One of every ten boxes holds a random special from the eleven below. Red Coin doubles blessings, regular damage, Angel and Twin Beast. Poison and Reaper bypass wards and masks.",
  "無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。": "Endless cycles through all four rivals. HP and items reset each match. One loss ends the run.",
  "アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。": "Use up to one item before opening a box. Each item can be used once per match.",
  "最初から": "Restart",
@@ -279,7 +308,7 @@ function specialMove(g,p,card){
  const summary=g.hp.map((h,i)=>h===old[i]?'':player[i]+' HP'+(h>old[i]?'＋':'−')+Math.abs(h-old[i])).filter(Boolean).join(' / ');
  return {card,p,turn,target,delta,ghost,blocked,note:note+(summary||L('HP変化なし',"No HP change"))};
 }
-const N=[L('美味しい食事',"Meal"),L('波動弾',"Pulse Orb"),L('滅却波動砲',"Oblivion Beam"),L('霊剣',"Spirit Blade"),...specials.map(x=>x[0])], S=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'], D=[4,3,1,1,...specials.map(()=>0)];
+const N=[L('祝福の食餌',"Blessing"),L('波動弾',"Pulse Orb"),L('滅却波動砲',"Oblivion Beam"),L('霊剣',"Spirit Blade"),...specials.map(x=>x[0])], S=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'], D=[4,3,1,1,...specials.map(()=>0)];
 const art=i=>i===BAKU?'<span class="prop p4" aria-hidden="true"></span>':i>=4?'<span class="prop rare" style="background-position:'+((i-4)%4*100/3)+'% '+(Math.floor((i-4)/4)*50)+'%" aria-hidden="true"></span>':'<span class="prop p'+i+'" aria-hidden="true"></span>';
 const tokens=N.map((name,i)=>{const token=document.createElement('span');token.title=name;token.innerHTML=art(i)+'<b></b>';document.getElementById('remaining').append(token);return token});
 /* Display a cast between reveal and resolution. Damage is resolved only by specialMove. */
@@ -321,7 +350,26 @@ waveArt.onload=()=>{
 };
 waveArt.src='waves31.webp';
 let waveFrame=0;
+for(const id of ['a0','a1'])document.getElementById(id).insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="seal" viewBox="0 0 100 100" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width="2"/><circle cx="50" cy="50" r="42" stroke-dasharray="1 3"/><path stroke-width="2" d="M50 5 80 50 50 95 20 50Z M5 50 50 25 95 50 50 75Z M50 13V87"/><circle cx="50" cy="50" r="15"/><path stroke="#fff2d0" d="M50 38 56 50 50 62 44 50Z"/></svg>');
+const avatarName=i=>i?foes[stage][2]:L('天照','Amaterasu');
+function clearSeals(){
+ for(const id of ['a0','a1'])$(id).classList.remove('marked','blessed','guarded','resonance');
+}
+function showFate(r){
+ clearSeals();
+ const name=avatarName(r.target);
+ if(r.card===0){
+  $('a'+r.p).classList.add('blessed');
+  $('cue').textContent=english?'Blessing upon '+name:name+'に祝福が宿る';
+ }else if(r.card<=3){
+  $('a'+r.target).classList.add(r.blocked?'guarded':'marked');
+  const origin=impact(r.card,before,r.p,false).target;
+  const why=origin!==r.target?L('仮面で転送','Reflected'):origin!==r.p?L('霊剣の反撃','Counter'):L('災厄','Calamity');
+  $('cue').textContent=why+' · '+name+(r.blocked?L('を護符が守る',' protected'):L('に呪印が刻まれる',' marked'));
+ }
+}
 function stopCast(){
+ clearSeals();
  if(waveFrame)cancelAnimationFrame(waveFrame);
  waveFrame=0;
  $('waveLayer').hidden=true;
@@ -334,9 +382,10 @@ function castWave(r,finish){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const layer=$('waveLayer'),box=$('duel'),caster=$('a'+user),victim=$('a'+r.target);
  const charge=heavy?800:360,hit=heavy?1270:680;
- const caption=(user?foes[stage][2]:L('天照','Amaterasu'))+' · '+N[r.card];
+ caster.classList.add('resonance');
+ const caption=L('災厄','Calamity')+' · '+avatarName(user)+' → '+avatarName(r.target);
  $('cue').textContent=caption;
- $('carddetail').textContent='';
+ $('carddetail').textContent=N[r.card]+(r.blocked?L(' · 護符で無効',' · Blocked'):'');
  $('board').classList.add('casting');
  layer.hidden=false;
  if(heavy)Cinema.charge(true);
@@ -551,7 +600,7 @@ function render(){
  $('board').classList.toggle('ominous', (phase==='reveal'||phase==='settled')&&reveal?.card===2);
  $('deckBack').classList.toggle('empty-deck',!g.deck.length);
  $('choices').hidden=phase!=='idle';$('continueRow').hidden=phase==='idle';$('continue').disabled=phase!=='settled';
- $('continue').textContent=(phase==='reveal'||phase==='deal')?L('ケースを開けています…',"Opening…"):g.winner!==null?(g.winner===1&&losses<LOSS_LIMIT?player[1]+L('に再挑戦'," · Retry"):g.winner===0&&stage===0?L('虎鉄の話を聞く',"Listen to Kotetsu"):g.winner===0&&stage<3?L('次戦へ　対 ',"Next up — ")+foes[stage+1][1]:g.winner===0?L('地上へ戻る',"Return to the surface"):L('第1戦からやり直す',"Restart Story")):g.turn===0?L('自分の手番へ',"Your turn"):player[1]+L('の手番へ',"’s turn");$('round').textContent=String(round).padStart(2,'0');$('left').textContent=g.deck.length+L('個',"");
+ $('continue').textContent=(phase==='reveal'||phase==='deal')?L('黒箱を開けています…',"Opening…"):g.winner!==null?(g.winner===1&&losses<LOSS_LIMIT?player[1]+L('に再挑戦'," · Retry"):g.winner===0&&stage===0?L('虎鉄の話を聞く',"Listen to Kotetsu"):g.winner===0&&stage<3?L('次戦へ　対 ',"Next up — ")+foes[stage+1][1]:g.winner===0?L('地上へ戻る',"Return to the surface"):L('第1戦からやり直す',"Restart Story")):g.turn===0?L('自分の手番へ',"Your turn"):player[1]+L('の手番へ',"’s turn");$('round').textContent=String(round).padStart(2,'0');$('left').textContent=g.deck.length+L('個',"");
  $('total').textContent=g.deck.length;
  const n=counts(g.deck);
  tokens.forEach((t,i)=>{t.hidden=i>=4&&i!==slot;t.lastElementChild.textContent=n[i];t.classList.toggle('empty',!n[i])});
@@ -562,14 +611,14 @@ function render(){
  $('path').textContent=(stage===3?L('最終戦',"Final"):L('第',"Match ")+(stage+1)+L('戦',""))+' / 4　'+(g.winner===0&&phase==='settled'?stage+1:stage)+L('勝',"W")+(losses?' / '+losses+(losses===1?L('敗',"L"):L('連敗',"L")):'')+' ▾';
  const off=!$('seat').hidden||g.turn!==0||busy||g.winner!==null;
  $('self').disabled=$('other').disabled=off;
- $('cue').textContent=phase==='deal'?''+reveal.person+L('が箱に手を伸ばす'," reaches for the box"):phase==='reveal'?L('箱の中身が具現化する',"The contents take shape"):g.winner===0?(stage===3?L('完全制覇　全4戦突破！',"All four defeated!"):player[1]+L('に勝利！　次戦から「'," defeated! ")+itemNames[stage+3]+L('」解放'," unlocked")):g.winner===1?defeatMessage():phase==='settled'?''+reveal.person+L('が開封'," opened the box"):g.turn===0?L('どちらの分身に箱を開けさせる？',"Who opens this box?"):player[1]+L('の手番　開封を待つ'," is deciding…");
+ $('cue').textContent=phase==='deal'?''+reveal.person+L('が箱に手を伸ばす'," reaches for the box"):phase==='reveal'?L('箱の中身が具現化する',"The contents take shape"):g.winner===0?(stage===3?L('完全制覇　全4戦突破！',"All four defeated!"):player[1]+L('に勝利！　次戦から「'," defeated! ")+itemNames[stage+3]+L('」解放'," unlocked")):g.winner===1?defeatMessage():phase==='settled'?''+reveal.person+L('が開封'," opened the box"):g.turn===0?L('どちらに黒箱を開けさせる？',"Who opens this box?"):player[1]+L('の手番　開封を待つ'," is deciding…");
  $('tip').textContent=[g.eye&&g.deck.length&&phase==='idle'?L('神の眼：次は',"Divine Eye — ")+N[g.deck[0]]:'',mirrorNotice,g.boost?L('赤のコイン：次の回復・ダメージは2倍（HPの上限・下限まで）。',"Red Coin doubles the next heal or hit."):''].filter(Boolean).join(' ');
  const faceUp=reveal&&cardView==='face';
  $('card').className=faceUp?'card c'+reveal.card+(phase==='reveal'?' revealing':'')+(reveal.card===2?' big':''):'card back'+(cardView==='slide'?' dealing':'');
  $('pip1').textContent=$('pip2').textContent=faceUp?(S[reveal.card]||'Ⅴ'):'';
  $('face').innerHTML=faceUp?art(reveal.card):'<span class="case-stamp">B2 / SEALED</span>';
  $('cardname').textContent=faceUp?N[reveal.card]:L('未開封',"Sealed");
- $('carddetail').textContent=phase==='deal'?'':phase==='reveal'?reveal.person+L('がケースを開けた。'," opened the box."):reveal?N[reveal.card] +L('：',' — ')+reveal.detail:'';
+ $('carddetail').textContent=phase==='deal'?'':phase==='reveal'?reveal.person+L('が黒箱を開けた。'," opened the box."):reveal?N[reveal.card] +L('：',' — ')+reveal.detail:'';
  $('restart').textContent=free?L('メインメニューへ',"Main menu"):L('第1戦からやり直す',"Restart Story");
  const result=free&&phase==='settled'&&g.winner!==null;
  $('leave').hidden=!result;
@@ -618,7 +667,8 @@ function start(level=0, streak=0,lobby=false){
  $('board').dataset.stage=stage;
  $('movie').hidden=stage!==3;$('opponent').hidden=stage===3;
  if(stage===3)$('movie').play().catch(()=>{});else{$('movie').pause();$('opponent').src=artPath('guest'+stage)}
- $('other').textContent=english?'Pass to '+name:name+'の分身に渡す';
+ $('self').innerHTML=L('自ら運命を受け入れる','Accept my fate')+'<small>'+L('天照が開封','Amaterasu opens')+'</small>';
+ $('other').innerHTML=L('相手に運命を委ねる','Pass fate to my rival')+'<small>'+spirit+L('が開封',' opens')+'</small>';
  $('roster').innerHTML=foes.map(([r,n,a,h,d],i)=>'<section class="rival '+(i===stage?'current':'')+'"><img src="'+artPath(i===3?'room':'guest'+i)+'" alt=""><div><b>'+(i<stage?'✓ ':i===stage?'▶ ':'')+(i+1)+'　'+r+'・'+n+L('</b><small>分身「',"</b><small>Avatar — ")+a +L('」　HP ',' · HP ')+h+'</small><div>'+d+'</div></div></section>').join('');
  $('intro').textContent=role+'　'+name+'　／　'+spirit;
  $('intro').hidden=false;
@@ -634,7 +684,7 @@ function use(i,t){if(g.turn!==t||busy||g.winner!==null||itemUsed||!stock[t][i]||
  if(t===1)Lines.item();log(player[t]+L('が「'," used ")+itemNames[i]+L('」を使った。',"."));play(['mirror','slide','coin','heal','mirror','coin'][i],.87,0,t ? .25 : -.25);render();return true;
 }
 function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intro').hidden=true;busy=true;phase='deal';cardView='slide';before=[...g.hp];Lines.open(g.turn,p,itemUsed);const r=move(g,p);change=g.hp.map((v,i)=>v-before[i]);known=[null,null];mirrorNotice='';itemUsed=false;
- const opener=!p?L('天照','Amaterasu'):player[p]+L('の分身',"’s avatar"), target=player[r.target]+L('の分身',"’s avatar");
+ const opener=avatarName(p);
  let detail=r.note;
  if(g.winner===null&&g.turn===r.turn)detail+=' '+player[r.turn]+L('がもう一手！'," again!");
  reveal={card:r.card,p,person:opener,detail};log(opener +L('：「',' — ')+N[r.card] +L('」 ',' · ')+detail);play('case',r.card>=4&&r.card<BAKU ? .72:1);render();
@@ -642,7 +692,8 @@ function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intr
  const wave=r.card===1||r.card===2;
  if(!wave)play(revealSounds[r.card],1,.06,pan);
  render();
- const settle=()=>{phase='settled';
+ showFate(r);
+ const settle=()=>{clearSeals();phase='settled';
  if(g.winner!==null)track('b2f_battle',{opponent:stage,result:['win','loss','draw'][g.winner]});
  if(endless&&g.winner===0)advanceRun();
  if(!free&&stage===3&&g.winner===0)saveClear();
@@ -764,7 +815,8 @@ foes.forEach(([,name,,hp],i)=>{
  btn.onclick=()=>{if(!cleared)return;unlock();free=true;track("b2f_start");start(i)};
  $('fighters').append(btn);
 });
-$('seat').onclick=()=>{unlock();free=false;track("b2f_start");start()};
+$('seat').onclick=()=>{$('oathTitle').textContent=L('支配人','Host');$('oath').showModal()};
+$('acceptFate').onclick=()=>{$('oath').close();unlock();free=false;track("b2f_start");start()};
 $('newGame').onclick=()=>{
  readClear();
  $('resetError').hidden=true;
@@ -783,7 +835,7 @@ $('confirmReset').onclick=()=>{
  cleared=false;temporary=false;
  $('fighters').hidden=true;
  $('resetGame').close();
- $('seat').onclick();
+ menu();$('seat').onclick();
 };
 const endpoint='https://b2f-endless-ranking.dryradish3.chatgpt.site/api';
 const publicGame='https://possibility-games.github.io/okaeri-0407-gen/b2f/'+(english?'?lang=en':'');
