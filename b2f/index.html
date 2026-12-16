@@ -41,7 +41,7 @@
 <p id="shareText"></p><div class="corrRow"><a id="xLink" target="_blank" rel="noopener noreferrer">X に投稿</a><a id="thLink" target="_blank" rel="noopener noreferrer">Threads に投稿</a></div>
 <button id="nativeShare">スマホで共有</button><button id="copyPost">文章をコピー</button>
 <button id="getCard">縦型シェア画像を作成</button><div id="cardPreview" hidden><p>画像を長押しするか、下のボタンで保存できます。</p><img id="cardImage" alt="B2F 投稿用画像" style="display:block;width:min(100%,30dvh);height:auto;margin:auto;user-select:auto;-webkit-touch-callout:default"><a id="saveCard" download="B2F.png">画像を保存</a></div><p>Instagram は保存した画像をストーリーズなどに投稿できます。</p><p id="shareNote" role="status"></p></dialog>
-<dialog id="privacy" class="panel"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>アクセス解析の設定</h2>
+<dialog id="privacy" class="panel" aria-labelledby="privacyTitle"><form method="dialog"><button aria-label="閉じる">×</button></form><h2 id="privacyTitle">アクセス解析の設定</h2><p>アクセス解析を許可しますか？ 許可しなくても遊べます。あとからメニューの「アクセス解析設定」で変更できます。</p>
 <p>許可した場合のみ Google アナリティクスの Cookie を使用し、閲覧・開始・モード・勝敗・連勝数・クリア・シェア操作を集計します。表示名やSNS名は解析に送りません。</p>
 <p id="privacyState"></p><button id="yesStats">許可する</button><button id="noStats">許可しない</button></dialog>
 <dialog id="resetGame" aria-labelledby="resetTitle" aria-describedby="resetNote">
@@ -454,7 +454,8 @@ const publicGame='https://possibility-games.github.io/okaeri-0407-gen/b2f/';
 const storage={get(k){try{return localStorage.getItem('b2f.'+k)}catch{return null}},put(k,v){try{localStorage.setItem('b2f.'+k,v);return true}catch{return false}}};
 let endless=false,wins=0,best=Number(storage.get('best'))||0,session=null,playerName='',service='',post='',cardScore=null;
 const ga='G-PVP91FB76E';
-let opted=storage.get('analytics')==='yes',loadedGA=false;
+const savedAnalytics=storage.get('analytics');
+let opted=savedAnalytics==='yes',loadedGA=false;
 function analytics(){
  window['ga-disable-'+ga]=!opted;
  $('privacyState').textContent=opted?'解析を許可しています。':'解析はオフです。';
@@ -590,4 +591,11 @@ $('getCard').onclick=async()=>{
 };
 
 menu();
+if(!['yes','no'].includes(savedAnalytics)){
+ const privacy=$('privacy');
+ privacy.addEventListener('close',()=>{
+  if(!opted&&storage.get('analytics')!=='no')storage.put('analytics','no');
+ },{once:true});
+ privacy.showModal();
+}
 </script></html>
