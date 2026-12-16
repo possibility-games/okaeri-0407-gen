@@ -60,7 +60,7 @@
  </section>
 </dialog>
 <dialog id="lineup"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>B2F　勝ち抜き戦</h2><div id="roster"></div><p>勝つとHPと道具が全回復。同じ相手に再挑戦できます。勝つと連敗数はリセット。5連敗で第1戦から。</p></dialog>
-<dialog id="guide"><form method="dialog"><button aria-label="閉じる">×</button></form><h2><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h2><ul><li>勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。</li><li>勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。再読み込みでメインメニューに戻ります。画面左上から対戦表を確認できます。</li><li>あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。</li><li>美味しい食事：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。</li><li>デリンジャー／ショットガン：箱の力が跳ね返り、開けた分身だけが1／3ダメージを受ける。</li><li>霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。</li><li>バクの枠は特殊箱に変更。10箱ごとに下記から1種を抽選。赤のコインは食事、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。</li></ul><div id="catalog"></div><ul><li>無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。</li><li>アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。</li></ul><footer><button onclick="mixBox.showModal()">音量設定</button><button id="restart">最初から</button></footer></dialog>
+<dialog id="guide"><form method="dialog"><button aria-label="閉じる">×</button></form><h2><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h2><ul><li>勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。</li><li>勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。再読み込みでメインメニューに戻ります。画面左上から対戦表を確認できます。</li><li>あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。</li><li>美味しい食事：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。</li><li>デリンジャー／ショットガン：箱の力が跳ね返り、開けた分身だけが1／3ダメージを受ける。</li><li>霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。</li><li>特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは食事、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。</li></ul><div id="catalog"></div><ul><li>無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。</li><li>アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。</li></ul><footer><button onclick="mixBox.showModal()">音量設定</button><button id="restart">最初から</button></footer></dialog>
 <dialog id="stockroom"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>未開封の箱　<small>ROUND <span id="round"></span></small></h2><div id="counts"></div></dialog>
 <dialog id="toolbox"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>アイテム</h2><p>各種１戦に１回、手番ごとに１つまで。勝利で補充。</p><div id="items"></div></dialog>
 <dialog id="historyBox"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>開封の記録</h2><p id="playedEmpty">まだ開封していません。</p><ol id="playedList" hidden></ol><ul id="log"></ul></dialog>
@@ -79,8 +79,10 @@
  ['脈打つ心臓','この対戦中、最大HPと現在HPが1増加'],
  ['双頭の獣','両者に2ダメージ。相打ちは同じ相手と再戦'],
  ['神の眼','次の箱の中身を両者に公開'],
- ['白い仮面','次に受ける直接ダメージを相手に転送']
+ ['白い仮面','次に受ける直接ダメージを相手に転送'],
+ ['夢を喰らうバク','次の箱を喰らい、効果を無効化。最後の箱なら何も起きない']
 ];
+const BAKU=14;
 let slot=4;
 function specialMove(g,p,card){
  const turn=g.turn,old=[...g.hp],other=1-p,scale=g.boost?2:1;
@@ -110,6 +112,10 @@ function specialMove(g,p,card){
    case 11:hit(0,2*scale);hit(1,2*scale);break;
    case 12:g.eye=true;break;
    case 13:g.mask[p]=true;break;
+   case BAKU:
+    ghost=g.deck.shift()??null;
+    note=ghost===null?'喰らう箱が残っていなかった。':'次の「'+N[ghost]+'」を喰らった。効果なし。';
+    break;
   }
  }
  g.boost=false;g.turn=g.repeat?turn:next(card,turn,p);g.repeat=false;
@@ -121,7 +127,7 @@ function specialMove(g,p,card){
  return {card,p,turn,target,delta,ghost,note:note+(summary||'HP変化なし')};
 }
 const N=['美味しい食事','デリンジャー','ショットガン','霊剣',...specials.map(x=>x[0])], S=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'], D=[4,3,1,1,...specials.map(()=>0)];
-const art=i=>i>=4?'<span class="prop rare" style="background-position:'+((i-4)%4*100/3)+'% '+(Math.floor((i-4)/4)*50)+'%" aria-hidden="true"></span>':'<span class="prop p'+i+'" aria-hidden="true"></span>';
+const art=i=>i===BAKU?'<span class="prop p4" aria-hidden="true"></span>':i>=4?'<span class="prop rare" style="background-position:'+((i-4)%4*100/3)+'% '+(Math.floor((i-4)/4)*50)+'%" aria-hidden="true"></span>':'<span class="prop p'+i+'" aria-hidden="true"></span>';
 const tokens=N.map((name,i)=>{const token=document.createElement('span');token.title=name;token.innerHTML=art(i)+'<b></b>';document.getElementById('remaining').append(token);return token});
 function combat(){
  const target=change.findIndex(x=>x<0), home=$('a'+reveal.p);
@@ -307,7 +313,7 @@ function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intr
  if(g.winner===null&&g.turn===r.turn)detail+=' '+player[r.turn]+'がもう一手！';
  reveal={card:r.card,p,person:opener,detail};log(opener+'：「'+N[r.card]+'」 '+detail);play('case');render();
  timer=setTimeout(()=>{phase='reveal';cardView='face';const pan=p ? .23 : -.23;
- play(['meal','report','blast','blade','baku'][r.card]||([5,10].includes(r.card)?'heal':r.card===11?'baku':'mirror'),1,r.card===1||r.card===2 ? .82 : .06,pan);render();
+ play(['meal','report','blast','blade','baku'][r.card]||([5,10].includes(r.card)?'heal':[11,BAKU].includes(r.card)?'baku':'mirror'),1,r.card===1||r.card===2 ? .82 : .06,pan);render();
  timer=setTimeout(()=>{phase='settled';
  if(g.winner!==null)track('b2f_battle',{opponent:stage,result:['win','loss','draw'][g.winner]});
  if(endless&&g.winner===0)advanceRun();
@@ -320,7 +326,7 @@ function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intr
  const outcome=g.winner;timer=setTimeout(()=>{if(outcome!==2)Lines.result(r,outcome,g.hp[1],before[1]);timer=setTimeout(()=>{$('continue').disabled=false},free?520:outcome===0&&stage===0?4800:outcome===0&&stage===3?4050:520)},520);
  $('continue').disabled=true;
 
- },[1300,850,850,890,1640][r.card]||1200);
+ },r.card===BAKU?1640:[1300,850,850,890,1640][r.card]||1200);
  },1000);
 }
 function dealer(){
@@ -331,7 +337,7 @@ function dealer(){
  else if(stage>=2&&g.hp[1]<cap(1)&&stock[1][3])use(3,1);
  else if(stage===3&&stock[1][4]&&g.hp[1]<=4)use(4,1);
  else if(stage>=1&&stock[1][0]&&!certain)use(0,1);
- else if(stage>=2&&stock[1][2]&&certain&&w[4]===0)use(2,1);
+ else if(stage>=2&&stock[1][2]&&certain&&w[BAKU]===0&&w[4]===0)use(2,1);
  if(g.eye)known[1]=g.deck[0];
  if(known[1]!==null)w=D.map((_,i)=>i===known[1]?1:0);
  const p=stage===0?(Math.random()<.56?0:1):stage===1&&!itemUsed&&Math.random()<.36?Math.floor(Math.random()*2):choice(g.hp,1,w,g.boost);
