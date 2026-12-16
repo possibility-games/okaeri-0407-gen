@@ -40,7 +40,7 @@
 <dialog id="shareBox" class="panel"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>SNSシェア</h2>
 <p id="shareText"></p><div class="corrRow"><a id="xLink" target="_blank" rel="noopener noreferrer">X に投稿</a><a id="thLink" target="_blank" rel="noopener noreferrer">Threads に投稿</a></div>
 <button id="nativeShare">スマホで共有</button><button id="copyPost">文章をコピー</button>
-<button id="getCard">縦型シェア画像を保存</button><p>Instagram は保存した画像をストーリーズなどに投稿できます。</p><p id="shareNote" role="status"></p></dialog>
+<button id="getCard">縦型シェア画像を作成</button><div id="cardPreview" hidden><p>画像を長押しするか、下のボタンで保存できます。</p><img id="cardImage" alt="B2F 投稿用画像" style="display:block;width:min(100%,30dvh);height:auto;margin:auto;user-select:auto;-webkit-touch-callout:default"><a id="saveCard" download="B2F.png">画像を保存</a></div><p>Instagram は保存した画像をストーリーズなどに投稿できます。</p><p id="shareNote" role="status"></p></dialog>
 <dialog id="privacy" class="panel"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>アクセス解析の設定</h2>
 <p>許可した場合のみ Google アナリティクスの Cookie を使用し、閲覧・開始・モード・勝敗・連勝数・クリア・シェア操作を集計します。表示名やSNS名は解析に送りません。</p>
 <p id="privacyState"></p><button id="yesStats">許可する</button><button id="noStats">許可しない</button></dialog>
@@ -563,7 +563,7 @@ $('withdraw').onclick=async()=>{
  catch{$('rankRows').textContent='取り下げに失敗しました。'}
 };
 function share(score){
- cardScore=score;post='B2F -地下二階の招待状-\n'+(score===null?'黒箱を開けるのは、自分か、相手か。':playerName+'　無限回廊で'+score+'連勝！\nこの記録、超えられる？')+'\n'+publicGame+'\n#B2F #Possibilitygames';
+ $('cardPreview').hidden=true;cardScore=score;post='B2F -地下二階の招待状-\n'+(score===null?'黒箱を開けるのは、自分か、相手か。':playerName+'　無限回廊で'+score+'連勝！\nこの記録、超えられる？')+'\n'+publicGame+'\n#B2F #Possibilitygames';
  $('shareText').textContent=post;$('shareNote').textContent='';
  $('xLink').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(post);
  $('thLink').href='https://www.threads.com/intent/post?text='+encodeURIComponent(post);
@@ -585,7 +585,7 @@ $('getCard').onclick=async()=>{
  if(cardScore!==null){line('無 限 回 廊',1280,'54px serif');line(cardScore+' 連勝',1500,'bold 180px serif');line(playerName,1630,'bold 66px sans-serif')}
  else line('その箱、誰に開けさせる？',1430,'bold 60px serif');
  line('#B2F   #Possibilitygames',1770,'42px sans-serif','#c5ab85');
- const link=document.createElement('a');link.download='B2F.png';link.href=c.toDataURL();link.click();track('b2f_share',{method:'card'})
+ const link=$('saveCard');link.href=$('cardImage').src=c.toDataURL();$('cardPreview').hidden=false;$('cardPreview').scrollIntoView({block:'nearest'});track('b2f_share',{method:'card'})
  }catch{$('shareNote').textContent='画像を保存できませんでした。'}
 };
 
