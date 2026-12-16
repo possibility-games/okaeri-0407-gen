@@ -563,7 +563,7 @@ $('withdraw').onclick=async()=>{
  catch{$('rankRows').textContent='取り下げに失敗しました。'}
 };
 function share(score){
- $('cardPreview').hidden=true;cardScore=score;post='B2F -地下二階の招待状-\n'+(score===null?'黒箱を開けるのは、自分か、相手か。':playerName+'　無限回廊で'+score+'連勝！\nこの記録、超えられる？')+'\n'+publicGame+'\n#B2F #Possibilitygames';
+ $('cardPreview').hidden=true;cardScore=score;post='B2F -地下二階の招待状-\n'+(score===null?'黒箱を開けるのは、自分か、相手か。':playerName+'　無限回廊で'+score+'連勝！\nこの記録、超えられる？')+'\n'+publicGame+'\n#B2F #Possibilitygames\n#ここ何処やねん可能性事案';
  $('shareText').textContent=post;$('shareNote').textContent='';
  $('xLink').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(post);
  $('thLink').href='https://www.threads.com/intent/post?text='+encodeURIComponent(post);
