@@ -1,14 +1,14 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="異なる分身を操る四人との勝ち抜き戦。最後の相手は地下二階の支配人。"><title>B2F-地下二階の招待状-</title><link rel="stylesheet" href="room.css?v=28"><body>
 <main id="board" class="lobby"><div id="room"><img id="opponent" src="guest0.png" alt=""><video id="movie" hidden muted loop playsinline disablepictureinpicture preload="none" poster="room.png" src="dealer.mp4?v=14"></video></div>
 <header><div><button class="langSwitch" type="button" lang="en">English</button><button id="newGame" aria-haspopup="dialog">新しく遊ぶ</button><button id="path" onclick="lineup.showModal()">第1戦 / 全4戦</button><h1><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h1></div><div class="controls"><button onclick="mixBox.showModal()" aria-label="音量設定">音量</button><button onclick="guide.showModal()">遊び方  ☰</button></div></header>
-<section class="scores" id="scores"><div class="score fighter guest" id="s0"><div class="fighter-label">あなたの分身<small id="life0">具現化</small></div><div class="fighter-hp"><span>HP <strong id="you">6</strong></span><span class="delta" id="d0"></span></div><div class="life-track" aria-hidden="true"><i id="bar0"></i></div></div><div class="score fighter house" id="s1"><div class="fighter-label"><span id="enemy"></span><small id="life1">具現化</small></div><div class="fighter-hp"><span>HP <strong id="dealer">6</strong></span><span class="delta" id="d1"></span></div><div class="life-track" aria-hidden="true"><i id="bar1"></i></div></div></section>
-<div id="duel" aria-hidden="true"><div id="a0" class="spirit"><div></div></div><div id="a1" class="spirit"><div></div></div></div>
+<section class="scores" id="scores"><div class="score fighter guest" id="s0"><div class="fighter-label">天照<small id="life0">具現化</small></div><div class="fighter-hp"><span>HP <strong id="you">6</strong></span><span class="delta" id="d0"></span></div><div class="life-track" aria-hidden="true"><i id="bar0"></i></div></div><div class="score fighter house" id="s1"><div class="fighter-label"><span id="enemy"></span><small id="life1">具現化</small></div><div class="fighter-hp"><span>HP <strong id="dealer">6</strong></span><span class="delta" id="d1"></span></div><div class="life-track" aria-hidden="true"><i id="bar1"></i></div></div></section>
+<div id="duel" aria-hidden="true"><div id="a0" class="spirit"><div></div></div><div id="a1" class="spirit"><div></div></div><canvas id="waveLayer" hidden></canvas></div>
 <button id="supply" onclick="stockroom.showModal()" aria-label="未開封の箱の内訳"><span>未開封 <b id="total"></b></span><span id="remaining"></span></button>
 <div id="deckBack"><span class="prop p5"></span><div class="lid"><b>Ⅱ</b></div><div class="front"></div></div>
 <div id="card"><i id="pip1"></i><span id="face"></span><strong id="cardname"></strong><i id="pip2"></i></div>
 <div id="caption" hidden><b id="speaker"></b><span id="quote"></span></div><section class="hud">
 <div aria-live="polite"><p id="intro"></p><p id="cue"></p><p id="carddetail"></p><p id="tip"></p></div>
-<div id="choices" hidden><button id="self">自分の分身で開ける</button><button id="other">支配人の分身に渡す</button></div>
+<div id="choices" hidden><button id="self">天照で開ける</button><button id="other">支配人の分身に渡す</button></div>
 <div id="continueRow" hidden><button id="continue"></button><button id="leave" hidden>メインメニューへ</button></div>
 <nav><button onclick="stockroom.showModal()">残り <b id="left"></b>  ▴</button><button onclick="toolbox.showModal()">道具 <span id="stockCount"></span> ▴</button><button onclick="historyBox.showModal()">履歴 <span id="playedCount"></span>  ▴</button></nav>
 </section>
@@ -60,7 +60,7 @@
  </section>
 </dialog>
 <dialog id="lineup"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>B2F　勝ち抜き戦</h2><div id="roster"></div><p>勝つとHPと道具が全回復。同じ相手に再挑戦できます。勝つと連敗数はリセット。5連敗で第1戦から。</p></dialog>
-<dialog id="guide"><form method="dialog"><button aria-label="閉じる">×</button></form><h2><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h2><ul><li>勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。</li><li>勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。再読み込みでメインメニューに戻ります。画面左上から対戦表を確認できます。</li><li>あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。</li><li>美味しい食事：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。</li><li>デリンジャー／ショットガン：箱の力が跳ね返り、開けた分身だけが1／3ダメージを受ける。</li><li>霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。</li><li>特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは食事、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。</li></ul><div id="catalog"></div><ul><li>無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。</li><li>アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。</li></ul><footer><button onclick="mixBox.showModal()">音量設定</button><button id="restart">最初から</button></footer></dialog>
+<dialog id="guide"><form method="dialog"><button aria-label="閉じる">×</button></form><h2><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h2><ul><li>勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。</li><li>勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。再読み込みでメインメニューに戻ります。画面左上から対戦表を確認できます。</li><li>あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。</li><li>美味しい食事：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。</li><li>波動弾／滅却波動砲：開けた分身が相手の分身から攻撃を受け、HPがそれぞれ1／3減少。あなたの分身は「天照」。</li><li>霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。</li><li>特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは食事、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。</li></ul><div id="catalog"></div><ul><li>無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。</li><li>アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。</li></ul><footer><button onclick="mixBox.showModal()">音量設定</button><button id="restart">最初から</button></footer></dialog>
 <dialog id="stockroom"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>未開封の箱　<small>ROUND <span id="round"></span></small></h2><div id="counts"></div></dialog>
 <dialog id="toolbox"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>アイテム</h2><p>各種１戦に１回、手番ごとに１つまで。勝利で補充。</p><div id="items"></div></dialog>
 <dialog id="historyBox"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>開封の記録</h2><p id="playedEmpty">まだ開封していません。</p><ol id="playedList" hidden></ol><ul id="log"></ul></dialog>
@@ -91,6 +91,16 @@ html:lang(en) #board .hud p{font-size:clamp(12px,3.25vw,15px)}
 html:lang(en) #board #caption{font-size:clamp(12px,3.6vw,16px)}
 }
 @media(max-width:360px){header .langSwitch,header #newGame,header .controls button{padding:5px 4px;font-size:11px}}
+
+#board.casting #card{visibility:hidden}
+#waveLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.prop.p1,.prop.p2{background-image:url(waves31.webp);background-size:200% 200%;mix-blend-mode:screen}
+.prop.p1{background-position:0 0}
+.prop.p2{background-position:100% 0}
+.c1{color:#ffcf67}.c2{color:#f7aaff}
+#board[data-stage="1"] #a1:before{color:#55ef9d}
+#board[data-stage="2"] #a1:before{color:#85bcff}
+@media(prefers-reduced-motion:reduce){#board[data-hit] #room,#board[data-hit]:after,.spirit>div{animation:none!important}}
 </style>
 <script>
 const requestedLang=new URLSearchParams(location.search).get('lang');
@@ -117,11 +127,11 @@ if(english){
  "音量設定": "Audio & Subtitles",
  "音量": "Audio",
  "遊び方  ☰": "Rules ☰",
- "あなたの分身": "Your avatar",
+ "天照": "Amaterasu",
  "具現化": "Active",
  "未開封の箱の内訳": "Unopened boxes",
  "未開封": "Sealed",
- "自分の分身で開ける": "Open it",
+ "天照で開ける": "Open it",
  "支配人の分身に渡す": "Pass it",
  "メインメニューへ": "Main menu",
  "残り": "Left",
@@ -177,7 +187,7 @@ if(english){
  "勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。再読み込みでメインメニューに戻ります。画面左上から対戦表を確認できます。": "Win four matches. Each win unlocks one more item for the next fight. After a loss, retry with full HP and items. A win resets your losses. Five straight losses send you back to Match 1. Tap the match number for the lineup. Reload to return to the menu.",
  "あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。": "You start with 6 HP. Your rivals start with 4, 5, 6 and 6. The first avatar to reach zero loses. When no boxes remain, ten new boxes arrive with a new random special.",
  "美味しい食事：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。": "Meal — The opener recovers 1 HP up to their limit. Open it on your own turn to go again.",
- "デリンジャー／ショットガン：箱の力が跳ね返り、開けた分身だけが1／3ダメージを受ける。": "Derringer / Shotgun — The opener loses 1 or 3 HP respectively.",
+ "波動弾／滅却波動砲：開けた分身が相手の分身から攻撃を受け、HPがそれぞれ1／3減少。あなたの分身は「天照」。": "Pulse Orb / Oblivion Beam — The opposing avatar hits the opener for 1 or 3 damage respectively. Your avatar is Amaterasu.",
  "霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。": "Spirit Blade — If the opener has less HP, the other side loses 2 HP. Otherwise the opener loses 1 HP.",
  "特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは食事、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。": "One of every ten boxes holds a random special from the eleven below. Red Coin doubles meals, regular damage, Angel and Twin Beast. Poison and Reaper bypass wards and masks.",
  "無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。": "Endless cycles through all four rivals. HP and items reset each match. One loss ends the run.",
@@ -209,7 +219,7 @@ if(english){
  }
  document.title=labels[document.title];
 }
-</script><script src="mixer.js?v=29"></script><script src="voices.js?v=30"></script><script>const specials=[
+</script><script src="mixer.js?v=31"></script><script src="voices.js?v=30"></script><script>const specials=[
  [L('死神',"Reaper"),L('HPを半分にする（切り捨て、最低1）',"Halves HP, rounded down to at least 1")],
  [L('天使',"Angel"),L('両者のHPを2回復',"Both recover 2 HP")],
  [L('毒蛇',"Viper"),L('次の自分の手番開始時に1ダメージ。2回分',"Lose 1 HP at the start of your next two turns")],
@@ -223,15 +233,15 @@ if(english){
  [L('夢を喰らうバク',"Dream Eater"),L('次の箱を喰らい、効果を無効化。最後の箱なら何も起きない',"Baku eats the next box, canceling its effect. No effect if last")]
 ];
 const BAKU=14;
-const revealSounds=['meal','report','blast','blade',"reaper","seraph","viper","abyss","swarm","shackle","pulse","cerberus","oracle","porcelain",'baku'];
+const revealSounds=['meal',null,null,'blade',"reaper","seraph","viper","abyss","swarm","shackle","pulse","cerberus","oracle","porcelain",'baku'];
 let slot=4;
 function specialMove(g,p,card){
  const turn=g.turn,old=[...g.hp],other=1-p,scale=g.boost?2:1;
- let note='',target=p,ghost=null;
+ let note='',target=p,ghost=null,blocked=false;
  function hit(t,d){
   if(g.mask[t]){g.mask[t]=false;t=1-t;note+=L('仮面で転送。',"Mask reflected the hit. ")}
   if(g.ward[t]){g.ward[t]=false;d=Math.max(0,d-2);note+=L('護符で軽減。',"Ward absorbed damage. ")}
-  target=t;g.hp[t]=Math.max(0,g.hp[t]-d);
+  blocked=d===0;target=t;g.hp[t]=Math.max(0,g.hp[t]-d);
  }
  if(card<4){
   const e=impact(card,g.hp,p,g.boost);target=e.target;
@@ -265,11 +275,153 @@ function specialMove(g,p,card){
  g.winner=!g.hp[0]&&!g.hp[1]?2:!g.hp[0]?1:!g.hp[1]?0:null;
  const delta=g.hp[target]-old[target];
  const summary=g.hp.map((h,i)=>h===old[i]?'':player[i]+' HP'+(h>old[i]?'＋':'−')+Math.abs(h-old[i])).filter(Boolean).join(' / ');
- return {card,p,turn,target,delta,ghost,note:note+(summary||L('HP変化なし',"No HP change"))};
+ return {card,p,turn,target,delta,ghost,blocked,note:note+(summary||L('HP変化なし',"No HP change"))};
 }
-const N=[L('美味しい食事',"Meal"),L('デリンジャー',"Derringer"),L('ショットガン',"Shotgun"),L('霊剣',"Spirit Blade"),...specials.map(x=>x[0])], S=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'], D=[4,3,1,1,...specials.map(()=>0)];
+const N=[L('美味しい食事',"Meal"),L('波動弾',"Pulse Orb"),L('滅却波動砲',"Oblivion Beam"),L('霊剣',"Spirit Blade"),...specials.map(x=>x[0])], S=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'], D=[4,3,1,1,...specials.map(()=>0)];
 const art=i=>i===BAKU?'<span class="prop p4" aria-hidden="true"></span>':i>=4?'<span class="prop rare" style="background-position:'+((i-4)%4*100/3)+'% '+(Math.floor((i-4)/4)*50)+'%" aria-hidden="true"></span>':'<span class="prop p'+i+'" aria-hidden="true"></span>';
 const tokens=N.map((name,i)=>{const token=document.createElement('span');token.title=name;token.innerHTML=art(i)+'<b></b>';document.getElementById('remaining').append(token);return token});
+/* Display a cast between reveal and resolution. Damage is resolved only by specialMove. */
+const waveArt=new Image();
+waveArt.src='waves31.webp';
+let waveFrame=0;
+function stopCast(){
+ if(waveFrame)cancelAnimationFrame(waveFrame);
+ waveFrame=0;
+ $('waveLayer').hidden=true;
+ $('board').classList.remove('casting');
+ Cinema.charge(false);
+}
+function castWave(r,finish){
+ const heavy=r.card===2, user=1-r.target,kind=user?stage+1:0;
+ const hue=['#ffc743','#ff6219','#63fa79','#5babff','#ff174d'][kind];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const layer=$('waveLayer'),box=$('duel'),caster=$('a'+user),victim=$('a'+r.target);
+ const charge=heavy?800:360,hit=heavy?1270:680;
+ const caption=(user?foes[stage][2]:L('天照','Amaterasu'))+' · '+N[r.card];
+ $('cue').textContent=caption;
+ $('carddetail').textContent='';
+ $('board').classList.add('casting');
+ layer.hidden=false;
+ if(heavy)Cinema.charge(true);
+ play('wave'+kind+Number(heavy),heavy ? .92 : .78,0,user ? .12 : -.12);
+ timer=setTimeout(()=>{
+  Cinema.charge(false);
+  if(!reduce){
+   const sign=user?-1:1;
+   victim.animate([{transform:'none'},{transform:'translateX('+sign*(heavy?5:2)+'vw) rotate('+sign*9+'deg)',filter:'brightness(2)'},{transform:'none'}],{duration:540,easing:'ease-out'});
+   if(heavy&&!r.blocked)$('room').animate([0,7,-6,5,-3,2,0].map((x,i)=>({translate:x+'px '+(i%2?-x:x/2)+'px'})),310);
+  }
+  finish();
+ },hit);
+ const c=layer.getContext('2d');
+ if(!c){$('board').classList.remove('casting');return}
+ const w=box.clientWidth,h=box.clientHeight,scale=Math.min(devicePixelRatio||1,1.6,1800/Math.max(w,h));
+ layer.width=Math.round(w*scale);layer.height=Math.round(h*scale);c.scale(scale,scale);
+ const radius=Math.max(10,caster.offsetWidth*.15);
+ const from=caster.offsetLeft,dir=user?-1:1,start=from+dir*radius,end=victim.offsetLeft-dir*radius*.35;
+ const y=caster.offsetTop,dist=end-start,pi=Math.PI;
+ if(!reduce)caster.animate([{transform:'none'},{offset:.58,transform:'translateX('+(-dir*2)+'vw) scale(.98)'},{offset:.74,transform:'translateX('+(dir*3)+'vw) scale(1.06)'},{transform:'none'}],hit);
+ const lerp=(a,b,t)=>a+(b-a)*t,clip=x=>Math.min(1,Math.max(0,x));
+ function glow(x,y,r,col,alpha=1){
+  if(r<=0||alpha<=0)return;
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,'white');g.addColorStop(.17,col);g.addColorStop(1,col+'00');
+  c.globalAlpha=clip(alpha);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
+ }
+ function ring(x,y,r,alpha,angle=0,ratio=1){
+  c.globalAlpha=clip(alpha);c.beginPath();c.ellipse(x,y,r*ratio,r,angle,0,2*pi);
+  c.strokeStyle=hue;c.lineWidth=Math.max(1,radius*.044);c.stroke();
+ }
+ function path(points,width,col,opacity){
+  c.globalAlpha=clip(opacity);c.strokeStyle=col;c.lineWidth=width;c.beginPath();
+  for(const [x,y] of points)c.lineTo(x,y);c.stroke();
+ }
+ function flock(x,y,s,t){
+  c.save();c.translate(x,y);c.scale(s,s);
+  const flap=Math.sin(t)*.74;
+  c.beginPath();c.moveTo(-1,0);c.lineTo(-.3,-.15);c.quadraticCurveTo(.05,-.8,.85,-.86-flap);c.lineTo(.22,-.1);c.lineTo(1,.18);c.lineTo(.23,.1);c.lineTo(.72,.85-flap);c.quadraticCurveTo(.05,.62,-.3,.14);c.closePath();
+  c.fillStyle='#06091a';c.strokeStyle='#87c8ff';c.lineWidth=.055;c.fill();c.stroke();c.restore();
+ }
+ const born=performance.now();
+ function frame(now){
+  const ms=now-born,t=ms/1000,q=clip(ms/charge),p=clip((ms-charge)/(hit-charge)),burst=clip((ms-hit)/580);
+  const x=start+dist*p,R=radius*(heavy?1.45:.9);
+  c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';
+  if(reduce){
+   glow(ms<hit?start:end,y,R*1.7,hue,.7*(1-burst));
+  }else if(ms<hit){
+   if(heavy){
+    c.globalCompositeOperation='source-over';c.fillStyle='#04030c';c.globalAlpha=.3*q;c.fillRect(0,0,w,h);c.globalCompositeOperation='lighter';
+   }
+   if(p===0){
+    if(heavy){
+     c.globalCompositeOperation='source-over';
+     for(let i=0;i<16;i++){
+      const a=i*7.35,X=start+Math.sin(a)*R*2.1,Y=y+R*(1.85-q*(1.2+i%4*.62));
+      c.save();c.translate(X,Y);c.rotate(a+t*4);c.globalAlpha=q*.8;c.fillStyle='#201914';c.strokeStyle=hue;c.lineWidth=.9;
+      c.beginPath();c.moveTo(-3,-2);c.lineTo(3,-5);c.lineTo(2,4);c.closePath();c.fill();c.stroke();c.restore();
+     }
+     c.globalCompositeOperation='lighter';
+    }
+    for(let i=0;i<34;i++){
+     const a=i*2.4+t*1.9,z=(i*.618+t*1.6)%1,l=R*(3.6-3.35*z);
+     path([[start+Math.cos(a)*l,y+Math.sin(a)*l],[start+Math.cos(a)*(l+R*.28),y+Math.sin(a)*(l+R*.28)]],1.6,hue,z*q);
+    }
+    glow(start,y,R*(.35+q*1.8),hue,.86);ring(start,y,R*(1.8-q),q,t*5,.72);
+    ring(start,y,R*(.4+q),q,-t*4,.53);
+   }else{
+    const beam=heavy&&(kind===0||kind===4),tail=beam?start:x-dist*Math.min(p,.42);
+    const width=R*(beam?1.12:.43);
+    for(let j=0;j<3;j++)path([[tail,y],[x,y]],width*[1.65,.79,.33][j],j===2?'#fff6de':hue,[.17,.68,.96][j]);
+    for(let i=0;i<5;i++){
+     const curve=[];
+     for(let j=0;j<=20;j++)curve.push([lerp(tail,x,j/20),y+Math.sin(i*8+j*.51+t*28)*width*(.32+i*.08)*Math.sin(j*pi/20)]);
+     path(curve,1.7,hue,.78);
+    }
+    glow(x,y,R*1.5,hue,.86);
+    if(beam)for(let i=0;i<6;i++)ring(lerp(start,x,i/6),y,R*(1.15+.24*Math.sin(t*17+i)),.84,0,.29);
+    if(kind===4){
+     for(let i=0;i<3;i++)ring(x,y,R*(1.1+i*.37),.85,t*13+i,.28);
+     c.globalCompositeOperation='source-over';c.fillStyle='#100010';c.globalAlpha=.95;
+     c.beginPath();c.ellipse(x,y,R*.58,R*.55,t*9,0,pi*2);c.fill();ring(x,y,R*.85,.95,t*8,.42);
+    }
+    if(kind===2)for(let i=0;i<12;i++)glow(lerp(tail,x,i/12),y+Math.sin(i*2+t*9)*R*.6,R*.58,hue,.3);
+    if((kind===1||kind===2)&&heavy&&waveArt.naturalWidth){
+     const a=waveArt.naturalWidth/2,b=waveArt.naturalHeight/2,sz=R*(2.2+1.7*p);
+     c.globalCompositeOperation='screen';c.globalAlpha=1;
+     c.drawImage(waveArt,(kind-1)*a,b,a,b,x-sz*.25,y-sz*.5,sz,sz);
+    }
+    if(kind===1&&!heavy){
+     c.save();c.translate(x,y);c.rotate(-.18);c.globalCompositeOperation='source-over';
+     c.fillStyle='#922509';c.strokeStyle='#ffdf72';c.lineWidth=R*.055;c.globalAlpha=.97;
+     c.beginPath();c.ellipse(.28*R,0,R*.77,R*.62,0,0,2*pi);c.fill();c.stroke();
+     const fire=c.createLinearGradient(-.5*R,0,.55*R,0);fire.addColorStop(0,'#fff3a2');fire.addColorStop(.45,'#ff8c16');fire.addColorStop(1,'#b41c03');c.fillStyle=fire;
+     for(let i=0;i<4;i++){c.beginPath();c.ellipse(0,(i-1.5)*R*.31,R*.56,R*.145,0,0,pi*2);c.fill();c.stroke()}
+     c.beginPath();c.ellipse(R*.36,-R*.22,R*.23,R*.48,.42,0,2*pi);c.fill();c.stroke()
+     c.restore();
+    }
+    if(kind===3){
+     c.globalCompositeOperation='source-over';c.globalAlpha=1;
+     if(heavy)for(let i=0;i<19;i++)flock(x+R*(i%5)*.65,y+R*Math.sin(i*4+t*6)*1.22,R*(.22+.11*(i%3)),t*26+i);
+     else for(let i=-2;i<=2;i++){
+      c.save();c.translate(x+Math.abs(i)*R*.5,y+i*R*.39);c.rotate(.2-i*.14);c.beginPath();c.ellipse(0,0,R*.76,R*.12,0,0,2*pi);c.fillStyle='#101023';c.fill();path([[-R*.7,0],[R,0]],1,hue,1);c.restore()
+     }
+    }
+   }
+  }else{
+   const f=1-burst;
+   ring(end,y,R*(.5+burst*3),f);glow(end,y,R*(1.9+burst*2),r.blocked?'#8eedff':hue,f*f);
+   if(!r.blocked)for(let i=0;i<(heavy?42:18);i++){
+    const a=i*2.4,l=R*(.3+burst*(1+i%7*.55)),dx=Math.cos(a),dy=Math.sin(a);
+    const X=end+dx*l,Y=y+dy*l+R*burst*burst;
+    path([[X,Y],[X+dx*R*.32,Y+dy*R*.32]],1+i%4,i%3?hue:'#ffeac1',f);
+   }
+  }
+  if(ms<hit+580)waveFrame=requestAnimationFrame(frame);else stopCast();
+ }
+ frame(born);
+}
+
 function combat(){
  const target=change.findIndex(x=>x<0), home=$('a'+reveal.p);
  const animate=(el,frames,duration)=>el.animate(frames,{duration,easing:'ease-in-out'});
@@ -373,7 +525,7 @@ function render(){
  tokens.forEach((t,i)=>{t.hidden=i>=4&&i!==slot;t.lastElementChild.textContent=n[i];t.classList.toggle('empty',!n[i])});
  for(let i=0;i<2;i++)$('a'+i).classList.toggle('dead',!shown[i]);countsUI.forEach((el,i)=>{el.hidden=i>=4&&i!==slot;el.lastElementChild.textContent=n[i];el.classList.toggle('empty',!n[i])});
  $('enemy').textContent=player[1]+L('の分身',"’s avatar")+shield(1);
- $('life0').parentNode.firstChild.textContent=L('あなたの分身',"Your avatar")+shield(0);
+ $('life0').parentNode.firstChild.textContent=L('天照',"Amaterasu")+shield(0);
  $('stockCount').textContent=stock[0].filter(Boolean).length+'/'+(stage+3);
  $('path').textContent=(stage===3?L('最終戦',"Final"):L('第',"Match ")+(stage+1)+L('戦',""))+' / 4　'+(g.winner===0&&phase==='settled'?stage+1:stage)+L('勝',"W")+(losses?' / '+losses+(losses===1?L('敗',"L"):L('連敗',"L")):'')+' ▾';
  const off=!$('seat').hidden||g.turn!==0||busy||g.winner!==null;
@@ -421,6 +573,7 @@ function recordCard(card,label,burned=false){
 }
 function artPath(n){return n+(['guest1','letter','dawn'].includes(n)?'.webp':'.png')}
 function start(level=0, streak=0,lobby=false){
+ stopCast();
  $('board').classList.toggle('lobby',lobby);
  $('mainMenu').hidden=!lobby;
  $('newGame').hidden=!lobby;document.querySelector('header .langSwitch').hidden=!lobby;
@@ -449,25 +602,29 @@ function use(i,t){if(g.turn!==t||busy||g.winner!==null||itemUsed||!stock[t][i]||
  if(t===1)Lines.item();log(player[t]+L('が「'," used ")+itemNames[i]+L('」を使った。',"."));play(['mirror','slide','coin','heal','mirror','coin'][i],.87,0,t ? .25 : -.25);render();return true;
 }
 function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intro').hidden=true;busy=true;phase='deal';cardView='slide';before=[...g.hp];Lines.open(g.turn,p,itemUsed);const r=move(g,p);change=g.hp.map((v,i)=>v-before[i]);known=[null,null];mirrorNotice='';itemUsed=false;
- const opener=english&&!p?'Your avatar':player[p]+L('の分身',"’s avatar"), target=player[r.target]+L('の分身',"’s avatar");
+ const opener=!p?L('天照','Amaterasu'):player[p]+L('の分身',"’s avatar"), target=player[r.target]+L('の分身',"’s avatar");
  let detail=r.note;
  if(g.winner===null&&g.turn===r.turn)detail+=' '+player[r.turn]+L('がもう一手！'," again!");
  reveal={card:r.card,p,person:opener,detail};log(opener +L('：「',' — ')+N[r.card] +L('」 ',' · ')+detail);play('case',r.card>=4&&r.card<BAKU ? .72:1);render();
  timer=setTimeout(()=>{phase='reveal';cardView='face';const pan=p ? .23 : -.23;
- play(revealSounds[r.card],1,r.card===1||r.card===2 ? .82 : .06,pan);render();
- timer=setTimeout(()=>{phase='settled';
+ const wave=r.card===1||r.card===2;
+ if(!wave)play(revealSounds[r.card],1,.06,pan);
+ render();
+ const settle=()=>{phase='settled';
  if(g.winner!==null)track('b2f_battle',{opponent:stage,result:['win','loss','draw'][g.winner]});
  if(endless&&g.winner===0)advanceRun();
  if(!free&&stage===3&&g.winner===0)saveClear();
  if(!free&&g.winner===1)losses++;
  else if(g.winner===0)losses=0;
- recordCard(r.card,player[p]);if(r.ghost!==null)recordCard(r.ghost,L('喰われた',"Devoured"),true);render();combat();if(r.delta<0)play('strike',r.card===3 ? .88 : r.card>=4 ? .24 : .48,0,r.target ? .4 : -.4);
+ recordCard(r.card,player[p]);if(r.ghost!==null)recordCard(r.ghost,L('喰われた',"Devoured"),true);render();if(!wave)combat();if(!wave&&r.delta<0)play('strike',r.card===3 ? .88 : r.card>=4 ? .24 : .48,0,r.target ? .4 : -.4);
  if(r.delta>0&&r.card===0)play('heal',.64);
  if(g.winner!==null)play('end',.86,.64);
  const outcome=g.winner;timer=setTimeout(()=>{if(outcome!==2)Lines.result(r,outcome,g.hp[1],before[1]);timer=setTimeout(()=>{$('continue').disabled=false},free?520:outcome===0&&stage===0?4800:outcome===0&&stage===3?4050:520)},520);
  $('continue').disabled=true;
 
- },r.card===BAKU?1640:[1300,850,850,890,1640][r.card]||1200);
+ };
+ if(wave)timer=setTimeout(()=>castWave(r,settle),820);
+ else timer=setTimeout(settle,r.card===BAKU?1640:([1300,0,0,890,1640][r.card]||1200));
  },1000);
 }
 function dealer(){
