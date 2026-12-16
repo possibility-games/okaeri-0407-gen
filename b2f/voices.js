@@ -1,5 +1,10 @@
 const Lines=(()=>{
- const clips=[
+ const clips=document.documentElement.lang==='en'?[
+ ["Huh. You’re next?","Forget the bell. Let’s go.","Got the guts?","Here, catch!","Still standing?","Feel that?","Ugh… Nice punch.","Can’t fight on empty.","That takes skill, too.","I’m not done yet!",["Sorry.",1.02,"I’ve got too much riding on this."],["Ha! You got me.",1.98,"If you get out, say hi to my girl."]],
+ ["Oh, you beat Kotetsu.","You look like a terrible liar.","I can see it.","A little gift. Like it?","Oh, that face…","That’s the look I wanted.","Aren’t you rough?","A little early for my last meal.","Let me peek.","No… That can’t be right.",["Relax.",1.43,"You won’t feel a thing soon."],["Tell me something.",2.08,"Do you remember before you came here?"]],
+ ["I’ve been waiting.",["Your coffin…",1.81,"I have your measurements."],"Allow me.","Time to say goodbye.","It’ll only hurt for a moment.","My condolences.","Impressive.",["Clinging to life…",1.98,"How very ugly."],"A moment to prepare, please.",["My…",1.01,"I’ll need a coffin of my own."],"Rest in peace.",["One word of advice.",2.03,"That man…",3.79,"Never believe a word he says."]],
+ ["At last, we meet.","Let the final game begin.","Fate is fascinating.","I’ll give you a choice.","Oh, pardon me.","What a sound.","Oh…","Delicious.","Use the rules to your advantage.","Delightful.","A pity. Perhaps next time.",["Congratulations.",1.47,"Now I can finally go home."]]
+ ]:[
  ['へえ……次はお前か。','ゴングはいらねえ、始めようぜ。','男は度胸だろ？','ほらよ、受け取りな！','まだ立てるよな！','こいつは効くだろ！','ぐっ……いいの持ってんじゃねえか。','腹が減ってちゃ戦えねえ。','これも実力のうちだぜ。','まだだ……まだ終わっちゃいねえ！',['悪いな。',1.02,'俺にも負けられねえ理由があんだ。'],['ははっ、完敗だ。',1.98,'上に戻れたら、娘によろしくな。']],
  ['あら、虎鉄を倒したのね。','あなた、嘘をつくのが苦手そう。','私には見えているの。','プレゼントよ。喜んで？','ふふっ……可愛い顔。','その顔が見たかった。','ずいぶんと乱暴なのね。','最後の晩餐には、まだ早いわ。','秘密を覗かせて。','おかしいわ……こんなはずじゃ。',['安心して。',1.43,'すぐに何も感じなくなるから。'],['ねえ、あなた。',2.08,'ここに来る前のこと、覚えてる？']],
  ['お待ちしておりました。',['棺の寸法は、',1.81,'既に測ってございます。'],'では、私から。','どうぞ、お別れの時間です。','痛みは一瞬でございます。','ご愁傷様です。','なるほど、お見事です。',['生への執着とは、',1.98,'醜いものですね。'],'少々、準備をさせていただきます。',['まさか……',1.01,'私の棺が必要になるとは。'],'どうか、安らかに。',['一つだけ忠告を。',2.03,'あの男の言葉を、',3.79,'決して信じてはなりません。']],

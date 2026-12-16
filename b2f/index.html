@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="異なる分身を操る四人との勝ち抜き戦。最後の相手は地下二階の支配人。"><title>B2F-地下二階の招待状-</title><link rel="stylesheet" href="room.css?v=28"><body>
 <main id="board" class="lobby"><div id="room"><img id="opponent" src="guest0.png" alt=""><video id="movie" hidden muted loop playsinline disablepictureinpicture preload="none" poster="room.png" src="dealer.mp4?v=14"></video></div>
-<header><div><button id="newGame" aria-haspopup="dialog">新しく遊ぶ</button><button id="path" onclick="lineup.showModal()">第1戦 / 全4戦</button><h1><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h1></div><div class="controls"><button onclick="mixBox.showModal()" aria-label="音量設定">音量</button><button onclick="guide.showModal()">遊び方  ☰</button></div></header>
+<header><div><button class="langSwitch" type="button" lang="en">English</button><button id="newGame" aria-haspopup="dialog">新しく遊ぶ</button><button id="path" onclick="lineup.showModal()">第1戦 / 全4戦</button><h1><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h1></div><div class="controls"><button onclick="mixBox.showModal()" aria-label="音量設定">音量</button><button onclick="guide.showModal()">遊び方  ☰</button></div></header>
 <section class="scores" id="scores"><div class="score fighter guest" id="s0"><div class="fighter-label">あなたの分身<small id="life0">具現化</small></div><div class="fighter-hp"><span>HP <strong id="you">6</strong></span><span class="delta" id="d0"></span></div><div class="life-track" aria-hidden="true"><i id="bar0"></i></div></div><div class="score fighter house" id="s1"><div class="fighter-label"><span id="enemy"></span><small id="life1">具現化</small></div><div class="fighter-hp"><span>HP <strong id="dealer">6</strong></span><span class="delta" id="d1"></span></div><div class="life-track" aria-hidden="true"><i id="bar1"></i></div></div></section>
 <div id="duel" aria-hidden="true"><div id="a0" class="spirit"><div></div></div><div id="a1" class="spirit"><div></div></div></div>
 <button id="supply" onclick="stockroom.showModal()" aria-label="未開封の箱の内訳"><span>未開封 <b id="total"></b></span><span id="remaining"></span></button>
@@ -24,7 +24,7 @@
 <dialog id="runBox" class="panel"><form method="dialog"><button aria-label="閉じる">×</button></form>
 <h2>無限回廊</h2><p>虎鉄から支配人まで、何周でも。毎戦HPと道具が全回復。1敗で終了、相打ちは再戦。</p>
 <div id="best"></div>
-<label>名前の種類<select id="service"><option>任意名</option><option>X</option><option>Threads</option><option>Instagram</option></select></label>
+<label>名前の種類<select id="service"><option value="任意名">任意名</option><option>X</option><option>Threads</option><option>Instagram</option></select></label>
 <label id="handleLabel" for="handle">表示名</label><input id="handle" maxlength="16" autocomplete="off" placeholder="例　地下の旅人">
 <p id="identityHelp"></p>
 <p>参加時に匿名の挑戦番号と勝数を記録。表示名は結果画面で登録を選んだ時だけ公開されます。</p>
@@ -41,7 +41,7 @@
 <p id="shareText"></p><div class="corrRow"><a id="xLink" target="_blank" rel="noopener noreferrer">X に投稿</a><a id="thLink" target="_blank" rel="noopener noreferrer">Threads に投稿</a></div>
 <button id="nativeShare">スマホで共有</button><button id="copyPost">文章をコピー</button>
 <button id="getCard">縦型シェア画像を作成</button><div id="cardPreview" hidden><p>画像を長押しするか、下のボタンで保存できます。</p><img id="cardImage" alt="B2F 投稿用画像" style="display:block;width:min(100%,30dvh);height:auto;margin:auto;user-select:auto;-webkit-touch-callout:default"><a id="saveCard" download="B2F.png">画像を保存</a></div><p>Instagram は保存した画像をストーリーズなどに投稿できます。</p><p id="shareNote" role="status"></p></dialog>
-<dialog id="privacy" class="panel" aria-labelledby="privacyTitle"><form method="dialog"><button aria-label="閉じる">×</button></form><h2 id="privacyTitle">アクセス解析の設定</h2><p>アクセス解析を許可しますか？ 許可しなくても遊べます。あとからメニューの「アクセス解析設定」で変更できます。</p>
+<dialog id="privacy" class="panel" aria-labelledby="privacyTitle"><form method="dialog"><button aria-label="閉じる">×</button></form><button class="langSwitch" type="button" lang="en">English</button><h2 id="privacyTitle">アクセス解析の設定</h2><p>アクセス解析を許可しますか？ 許可しなくても遊べます。あとからメニューの「アクセス解析設定」で変更できます。</p>
 <p>許可した場合のみ Google アナリティクスの Cookie を使用し、閲覧・開始・モード・勝敗・連勝数・クリア・シェア操作を集計します。表示名やSNS名は解析に送りません。</p>
 <p id="privacyState"></p><button id="yesStats">許可する</button><button id="noStats">許可しない</button></dialog>
 <dialog id="resetGame" aria-labelledby="resetTitle" aria-describedby="resetNote">
@@ -69,18 +69,158 @@
 <label>キャラクターの声<input type="range" id="voiceVol" min="0" max="100" value="90"></label><label><input type="checkbox" id="captions" checked> セリフ字幕</label><label>効果音<input type="range" id="fxVol" min="0" max="100" value="74"></label>
 <label><span>BGM <output id="bgmLevel" for="bgmVol">0 dB</output></span><input type="range" aria-label="BGM" id="bgmVol" min="-45" max="0" value="0"></label>
 <label>雑踏・環境音<input type="range" id="ambVol" min="0" max="100" value="22"></label>
-</dialog><audio id="bgm" preload="metadata" src="B2F.mp3" loop></audio><script src="mixer.js?v=29"></script><script src="voices.js?v=25"></script><script>const specials=[
- ['死神','HPを半分にする（切り捨て、最低1）'],
- ['天使','両者のHPを2回復'],
- ['毒蛇','次の自分の手番開始時に1ダメージ。2回分'],
- ['虚無','未使用の道具がランダムで1個消える'],
- ['黒蝶','両者の残り道具を交換'],
- ['囚人の鎖','次の自分の手番を1回失う'],
- ['脈打つ心臓','この対戦中、最大HPと現在HPが1増加'],
- ['双頭の獣','両者に2ダメージ。相打ちは同じ相手と再戦'],
- ['神の眼','次の箱の中身を両者に公開'],
- ['白い仮面','次に受ける直接ダメージを相手に転送'],
- ['夢を喰らうバク','次の箱を喰らい、効果を無効化。最後の箱なら何も起きない']
+</dialog><audio id="bgm" preload="metadata" src="B2F.mp3" loop></audio><style>
+.langSwitch{font:600 14px system-ui;min-height:40px;padding:6px 10px;background:#130f0bea;color:#ffdda6;margin-right:5px}
+#privacy .langSwitch{width:auto;margin:0 0 10px;padding:6px 14px}
+html:lang(en) #story{line-height:1.45;letter-spacing:.01em;text-wrap:pretty}
+html:lang(en) :is(#locationLabel,#advance,#replay,.subtitle,#mainMenu button,#seat,#path,.freeLabel,#cardname){letter-spacing:normal}
+html:lang(en) #board.lobby .subtitle{font-size:clamp(14px,4vw,28px)}
+html:lang(en) #caption{line-height:1.3}
+html:lang(en) .count small{font:12px/1.4 system-ui}
+html:lang(en) #items button{flex-wrap:wrap;gap:4px}
+html:lang(en) #items small{width:100%;letter-spacing:0}
+html:lang(en) #counts .count>span:nth-child(2){min-width:0;flex:0 0 30%;overflow-wrap:anywhere}
+html:lang(en) #cardname{font-size:clamp(12px,2vh,20px)}
+html:lang(en) #rankRows>div{grid-template-columns:2em 1fr auto 4em}
+html:lang(en) .fighter-label{overflow-wrap:anywhere}
+@media(max-width:820px){html:lang(en) main:not(.lobby) header h1{display:none}
+header .langSwitch,header #newGame,header .controls button{font-size:12px;padding:6px;min-height:36px;letter-spacing:0}
+header .controls{gap:3px}
+html:lang(en) #path{font-size:12px;padding:5px}
+html:lang(en) #board .hud p{font-size:clamp(12px,3.25vw,15px)}
+html:lang(en) #board #caption{font-size:clamp(12px,3.6vw,16px)}
+}
+@media(max-width:360px){header .langSwitch,header #newGame,header .controls button{padding:5px 4px;font-size:11px}}
+</style>
+<script>
+const requestedLang=new URLSearchParams(location.search).get('lang');
+let language='ja';
+try{if(localStorage.getItem('b2f.lang')==='en')language='en'}catch{}
+if(['ja','en'].includes(requestedLang)){
+ language=requestedLang;
+ try{localStorage.setItem('b2f.lang',language)}catch{}
+}
+const english=language==='en', L=(ja,en)=>english?en:ja;
+document.documentElement.lang=language;
+for(const b of document.querySelectorAll('.langSwitch')){
+ b.textContent=english?'日本語':'English';
+ b.lang=english?'ja':'en';
+ b.onclick=()=>{const url=new URL(location.href);url.searchParams.set('lang',b.lang);location.replace(url.href)}
+}
+if(english){
+ const labels={
+ "異なる分身を操る四人との勝ち抜き戦。最後の相手は地下二階の支配人。": "Face four rivals and their avatars in a high-stakes game on the second basement level.",
+ "B2F-地下二階の招待状-": "B2F – Invitation to the Second Basement",
+ "新しく遊ぶ": "New Game",
+ "第1戦 / 全4戦": "Match 1 / 4",
+ "-地下二階の招待状-": "Invitation to the Second Basement",
+ "音量設定": "Audio & Subtitles",
+ "音量": "Audio",
+ "遊び方  ☰": "Rules ☰",
+ "あなたの分身": "Your avatar",
+ "具現化": "Active",
+ "未開封の箱の内訳": "Unopened boxes",
+ "未開封": "Sealed",
+ "自分の分身で開ける": "Open it",
+ "支配人の分身に渡す": "Pass it",
+ "メインメニューへ": "Main menu",
+ "残り": "Left",
+ "道具": "Items",
+ "履歴": "Log",
+ "メインメニュー": "Main menu",
+ "勝ち抜き戦": "Story",
+ "全４戦": "4 matches",
+ "自由対戦": "Free Duel",
+ "勝ち抜き戦をクリアすると解放": "Beat Story to unlock both modes",
+ "無限回廊": "Endless",
+ "ランキング": "Leaderboard",
+ "SNSシェア": "Share",
+ "アクセス解析設定": "Analytics",
+ "閉じる": "Close",
+ "虎鉄から支配人まで、何周でも。毎戦HPと道具が全回復。1敗で終了、相打ちは再戦。": "Face Kotetsu through the Host in a loop. HP and items reset each match. One loss ends your run. Draws are replayed.",
+ "名前の種類": "Name type",
+ "任意名": "Nickname",
+ "表示名": "Display name",
+ "例　地下の旅人": "Night Owl",
+ "参加時に匿名の挑戦番号と勝数を記録。表示名は結果画面で登録を選んだ時だけ公開されます。": "An anonymous run ID and win count are recorded when you start. Your name is public only if you post your score.",
+ "挑戦する": "Start run",
+ "無限回廊　連勝ランキング": "Endless · Leaderboard",
+ "上位50件・同点同順位 ／ SNS名は自己申告": "Top 50 · Ties share a rank · Handles are unverified",
+ "更新": "Refresh",
+ "自分の記録を取り下げる": "Remove my score",
+ "名前と記録を公開する": "Publish name and score",
+ "記録をシェア": "Share score",
+ "メニューに戻る": "Back to menu",
+ "X に投稿": "Post on X",
+ "Threads に投稿": "Threads",
+ "スマホで共有": "Share via device",
+ "文章をコピー": "Copy text",
+ "縦型シェア画像を作成": "Create a vertical share card",
+ "画像を長押しするか、下のボタンで保存できます。": "Press and hold the image or use the button below to save it.",
+ "B2F 投稿用画像": "B2F share card",
+ "画像を保存": "Save image",
+ "Instagram は保存した画像をストーリーズなどに投稿できます。": "Save the image to post it to Instagram Stories.",
+ "アクセス解析の設定": "Analytics settings",
+ "アクセス解析を許可しますか？ 許可しなくても遊べます。あとからメニューの「アクセス解析設定」で変更できます。": "Allow analytics? You can play either way and change your choice in the menu.",
+ "許可した場合のみ Google アナリティクスの Cookie を使用し、閲覧・開始・モード・勝敗・連勝数・クリア・シェア操作を集計します。表示名やSNS名は解析に送りません。": "With permission, Google Analytics uses cookies to count visits, starts, modes, wins, losses, streaks, story completions and shares. We do not send it your display name or handle.",
+ "許可する": "Allow",
+ "許可しない": "Decline",
+ "新しく遊びますか？": "Start a new game?",
+ "クリア記録を削除できませんでした。ブラウザの保存設定を確認してください。": "Could not reset progress. Check your browser storage settings.",
+ "キャンセル": "Cancel",
+ "第1戦から始める": "Start from Match 1",
+ "エンディング": "Ending",
+ "結末をもう一度見る": "Replay ending",
+ "B2F　勝ち抜き戦": "B2F · Story",
+ "勝つとHPと道具が全回復。同じ相手に再挑戦できます。勝つと連敗数はリセット。5連敗で第1戦から。": "Each win resets your losses. Retry the same rival after defeat. Five straight losses send you back to Match 1. HP and items reset between matches.",
+ "勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。": "Beat the Host in Story to unlock Free Duel and Endless. Free Duel lets you choose a rival for one match with the same HP and items as in Story.",
+ "勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。再読み込みでメインメニューに戻ります。画面左上から対戦表を確認できます。": "Win four matches. Each win unlocks one more item for the next fight. After a loss, retry with full HP and items. A win resets your losses. Five straight losses send you back to Match 1. Tap the match number for the lineup. Reload to return to the menu.",
+ "あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。": "You start with 6 HP. Your rivals start with 4, 5, 6 and 6. The first avatar to reach zero loses. When no boxes remain, ten new boxes arrive with a new random special.",
+ "美味しい食事：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。": "Meal — The opener recovers 1 HP up to their limit. Open it on your own turn to go again.",
+ "デリンジャー／ショットガン：箱の力が跳ね返り、開けた分身だけが1／3ダメージを受ける。": "Derringer / Shotgun — The opener loses 1 or 3 HP respectively.",
+ "霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。": "Spirit Blade — If the opener has less HP, the other side loses 2 HP. Otherwise the opener loses 1 HP.",
+ "特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは食事、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。": "One of every ten boxes holds a random special from the eleven below. Red Coin doubles meals, regular damage, Angel and Twin Beast. Poison and Reaper bypass wards and masks.",
+ "無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。": "Endless cycles through all four rivals. HP and items reset each match. One loss ends the run.",
+ "アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。": "Use up to one item before opening a box. Each item can be used once per match.",
+ "最初から": "Restart",
+ "未開封の箱": "Unopened boxes",
+ "アイテム": "Items",
+ "各種１戦に１回、手番ごとに１つまで。勝利で補充。": "One per turn, once each per match. Restocked after a win.",
+ "開封の記録": "Box history",
+ "まだ開封していません。": "No boxes opened yet.",
+ "サウンドを有効にする": "Enable sound",
+ "キャラクターの声": "Japanese voices",
+ "セリフ字幕": "Dialogue subtitles",
+ "効果音": "Effects",
+ "雑踏・環境音": "Ambience"
+};
+ const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(nodes.nextNode()){
+  const n=nodes.currentNode;
+  if(n.parentNode.matches('script,style'))continue;
+  const key=n.data.trim();
+  if(Object.hasOwn(labels,key))n.data=n.data.replace(key,labels[key]);
+ }
+ for(const attr of ['aria-label','alt','placeholder','content']){
+  for(const n of document.querySelectorAll('['+attr+']')){
+   const key=n.getAttribute(attr);
+   if(Object.hasOwn(labels,key))n.setAttribute(attr,labels[key])
+  }
+ }
+ document.title=labels[document.title];
+}
+</script><script src="mixer.js?v=29"></script><script src="voices.js?v=30"></script><script>const specials=[
+ [L('死神',"Reaper"),L('HPを半分にする（切り捨て、最低1）',"Halves HP, rounded down to at least 1")],
+ [L('天使',"Angel"),L('両者のHPを2回復',"Both recover 2 HP")],
+ [L('毒蛇',"Viper"),L('次の自分の手番開始時に1ダメージ。2回分',"Lose 1 HP at the start of your next two turns")],
+ [L('虚無',"Void"),L('未使用の道具がランダムで1個消える',"Lose a random unused item")],
+ [L('黒蝶',"Black Butterfly"),L('両者の残り道具を交換',"Swap remaining items")],
+ [L('囚人の鎖',"Chains"),L('次の自分の手番を1回失う',"Skip your next turn")],
+ [L('脈打つ心臓',"Beating Heart"),L('この対戦中、最大HPと現在HPが1増加',"Gain 1 HP and 1 max HP for this match")],
+ [L('双頭の獣',"Twin Beast"),L('両者に2ダメージ。相打ちは同じ相手と再戦',"Both lose 2 HP. Replay on a draw")],
+ [L('神の眼',"Divine Eye"),L('次の箱の中身を両者に公開',"Both see the next box")],
+ [L('白い仮面',"White Mask"),L('次に受ける直接ダメージを相手に転送',"Redirect the next direct hit")],
+ [L('夢を喰らうバク',"Dream Eater"),L('次の箱を喰らい、効果を無効化。最後の箱なら何も起きない',"Baku eats the next box, canceling its effect. No effect if last")]
 ];
 const BAKU=14;
 const revealSounds=['meal','report','blast','blade',"reaper","seraph","viper","abyss","swarm","shackle","pulse","cerberus","oracle","porcelain",'baku'];
@@ -89,24 +229,24 @@ function specialMove(g,p,card){
  const turn=g.turn,old=[...g.hp],other=1-p,scale=g.boost?2:1;
  let note='',target=p,ghost=null;
  function hit(t,d){
-  if(g.mask[t]){g.mask[t]=false;t=1-t;note+='仮面で転送。'}
-  if(g.ward[t]){g.ward[t]=false;d=Math.max(0,d-2);note+='護符で軽減。'}
+  if(g.mask[t]){g.mask[t]=false;t=1-t;note+=L('仮面で転送。',"Mask reflected the hit. ")}
+  if(g.ward[t]){g.ward[t]=false;d=Math.max(0,d-2);note+=L('護符で軽減。',"Ward absorbed damage. ")}
   target=t;g.hp[t]=Math.max(0,g.hp[t]-d);
  }
  if(card<4){
   const e=impact(card,g.hp,p,g.boost);target=e.target;
   if(e.power<0)hit(target,-e.power);else g.hp[target]+=e.delta;
-  note=(e.counter?'霊剣で反撃。':'')+note;
+  note=(e.counter?L('霊剣で反撃。',"Spirit Blade countered. "):'')+note;
  }else{
-  note=player[p]+'：'+specials[card-4][1]+'。';
+  note=player[p] +L('：',' — ')+specials[card-4][1]+L('。','. ');
   switch(card){
    case 4:g.hp[p]=Math.max(1,Math.floor(g.hp[p]/2));break;
    case 5:for(const i of [0,1])g.hp[i]=Math.min(cap(i),g.hp[i]+2*scale);break;
    case 6:g.poison[p]+=2;break;
    case 7:{
     const left=stock[p].flatMap((yes,i)=>yes?[i]:[]);
-    if(left.length){const k=left[Math.floor(Math.random()*left.length)];stock[p][k]=false;note=player[p]+'の「'+itemNames[k]+'」が消滅。'}
-    else note='消せる道具がない。';break}
+    if(left.length){const k=left[Math.floor(Math.random()*left.length)];stock[p][k]=false;note=player[p]+L('の「'," lost ")+itemNames[k]+L('」が消滅。',". ")}
+    else note=L('消せる道具がない。',"No items left. ");break}
    case 8:stock.reverse();break;
    case 9:g.skip[p]++;break;
    case 10:g.bonus[p]++;g.hp[p]++;break;
@@ -115,19 +255,19 @@ function specialMove(g,p,card){
    case 13:g.mask[p]=true;break;
    case BAKU:
     ghost=g.deck.shift()??null;
-    note=ghost===null?'喰らう箱が残っていなかった。':'次の「'+N[ghost]+'」を喰らった。効果なし。';
+    note=ghost===null?L('喰らう箱が残っていなかった。',"No box left to eat. "):L('次の「',"Baku ate ")+N[ghost]+L('」を喰らった。効果なし。',". Effect canceled. ");
     break;
   }
  }
  g.boost=false;g.turn=g.repeat?turn:next(card,turn,p);g.repeat=false;
- while(g.hp.every(h=>h>0)&&g.skip[g.turn]){g.skip[g.turn]--;note+=player[g.turn]+'は休み。';g.turn=1-g.turn}
- if(g.hp.every(h=>h>0)&&g.poison[g.turn]){g.poison[g.turn]--;g.hp[g.turn]--;note+=player[g.turn]+'に毒。'}
+ while(g.hp.every(h=>h>0)&&g.skip[g.turn]){g.skip[g.turn]--;note+=player[g.turn]+L('は休み。',g.turn===0?" skip a turn. ":" skips a turn. ");g.turn=1-g.turn}
+ if(g.hp.every(h=>h>0)&&g.poison[g.turn]){g.poison[g.turn]--;g.hp[g.turn]--;note+=player[g.turn]+L('に毒。'," took poison damage. ")}
  g.winner=!g.hp[0]&&!g.hp[1]?2:!g.hp[0]?1:!g.hp[1]?0:null;
  const delta=g.hp[target]-old[target];
  const summary=g.hp.map((h,i)=>h===old[i]?'':player[i]+' HP'+(h>old[i]?'＋':'−')+Math.abs(h-old[i])).filter(Boolean).join(' / ');
- return {card,p,turn,target,delta,ghost,note:note+(summary||'HP変化なし')};
+ return {card,p,turn,target,delta,ghost,note:note+(summary||L('HP変化なし',"No HP change"))};
 }
-const N=['美味しい食事','デリンジャー','ショットガン','霊剣',...specials.map(x=>x[0])], S=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'], D=[4,3,1,1,...specials.map(()=>0)];
+const N=[L('美味しい食事',"Meal"),L('デリンジャー',"Derringer"),L('ショットガン',"Shotgun"),L('霊剣',"Spirit Blade"),...specials.map(x=>x[0])], S=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'], D=[4,3,1,1,...specials.map(()=>0)];
 const art=i=>i===BAKU?'<span class="prop p4" aria-hidden="true"></span>':i>=4?'<span class="prop rare" style="background-position:'+((i-4)%4*100/3)+'% '+(Math.floor((i-4)/4)*50)+'%" aria-hidden="true"></span>':'<span class="prop p'+i+'" aria-hidden="true"></span>';
 const tokens=N.map((name,i)=>{const token=document.createElement('span');token.title=name;token.innerHTML=art(i)+'<b></b>';document.getElementById('remaining').append(token);return token});
 function combat(){
@@ -154,10 +294,10 @@ const fresh=()=>{slot=4+Math.floor(Math.random()*specials.length);const a=D.flat
 const counts=a=>D.map((_,i)=>a.filter(x=>x===i).length);
 const MAX_HP=6;
 const foes=[
- ['元拳闘士','虎鉄','炎虎',4,'勘を頼りに箱を渡す。','「一発で決めようぜ。」'],
- ['鏡師','翠','碧蛇',5,'銀の鏡で箱の中身を読む。','「あなたの手の内、映ってるわ。」'],
- ['葬儀屋','鴉堂','黒鴉',6,'残りの箱から確率を読み、傷を癒やす。','「棺の寸法は、もう測ってある。」'],
- ['最終戦','支配人','紅蓮',6,'回復、防御、連続手番まで使いこなす。','「最後の席へ、ようこそ。」']
+ [L('元拳闘士',"Ex-boxer"),L('虎鉄',"Kotetsu"),L('炎虎',"Blaze Tiger"),4,L('勘を頼りに箱を渡す。',"Plays by instinct."),L('「一発で決めようぜ。」',"“One punch is all I need.”")],
+ [L('鏡師',"Mirror Keeper"),L('翠',"Midori"),L('碧蛇',"Jade Serpent"),5,L('銀の鏡で箱の中身を読む。',"Peeks inside with her Silver Mirror."),L('「あなたの手の内、映ってるわ。」',"“I can see your hand.”")],
+ [L('葬儀屋',"Undertaker"),L('鴉堂',"Karasudo"),L('黒鴉',"Black Raven"),6,L('残りの箱から確率を読み、傷を癒やす。',"Plays the odds and heals."),L('「棺の寸法は、もう測ってある。」',"“Your coffin is measured.”")],
+ [L('最終戦',"Final"),L('支配人',"Host"),L('紅蓮',"Crimson Lotus"),6,L('回復、防御、連続手番まで使いこなす。',"Masters healing, defense and extra turns."),L('「最後の席へ、ようこそ。」',"“Welcome to the final table.”")]
 ];
 const clearKey='b2f.story.cleared.v1';
 let free=false,cleared=false,temporary=false;
@@ -170,19 +310,19 @@ function menu(){
  endless=false;free=false;readClear();$('corridor').disabled=!cleared;
  start(0,0,true);
  $('fighters').hidden=!cleared;
- $('unlockInfo').textContent=cleared?(temporary?'この画面を閉じるまで解放中':'対戦相手を選択'):'勝ち抜き戦をクリアすると解放';
- $('corridor').textContent=cleared?'無限回廊':'無限回廊　🔒';
+ $('unlockInfo').textContent=cleared?(temporary?L('この画面を閉じるまで解放中',"Unlocked for this session"):L('対戦相手を選択',"Choose a rival")):L('勝ち抜き戦をクリアすると解放',"Beat Story to unlock both modes");
+ $('corridor').textContent=cleared?L('無限回廊',"Endless"):L('無限回廊　🔒',"Endless 🔒");
  $('seat').focus({preventScroll:true});
 }
 const LOSS_LIMIT=5;
 let stage=0, losses=0;
 function defeatMessage(){
- if(losses>=LOSS_LIMIT)return '5連敗　勝ち抜き失敗';
- if(losses===LOSS_LIMIT-1)return '4連敗　次に負けると第1戦へ';
- return player[1]+'に敗北　再挑戦はあと'+(LOSS_LIMIT-losses)+'回';
+ if(losses>=LOSS_LIMIT)return L('5連敗　勝ち抜き失敗',"Five losses. Run over.");
+ if(losses===LOSS_LIMIT-1)return L('4連敗　次に負けると第1戦へ',"Four losses. One more resets Story.");
+ return player[1]+L('に敗北　再挑戦はあと'," won. Retries left — ")+(LOSS_LIMIT-losses)+L('回',"");
 }
 const cap=t=>(t?foes[stage][3]:MAX_HP)+(g?.bonus?.[t]||0);
-const shield=t=>[g.ward[t]?'護':'',g.mask[t]?'仮面':'',g.skip[t]?'休':'',g.poison[t]?'毒'+g.poison[t]:''].filter(Boolean).map(v=>'・'+v).join('');
+const shield=t=>[g.ward[t]?L('護',"Ward"):'',g.mask[t]?L('仮面',"Mask"):'',g.skip[t]?L('休',"Skip"):'',g.poison[t]?L('毒',"Poison ")+g.poison[t]:''].filter(Boolean).map(v=>'・'+v).join('');
 
 function impact(card,hp,p,boost=false){
  const counter=card===3&&hp[p]<hp[1-p];
@@ -204,9 +344,9 @@ function choice(hp,t,weights,boost=false){
  const a=score(t),b=score(1-t);return a===b?(Math.random()<.5?t:1-t):a>b?t:1-t;
 }
 
-const $=id=>document.getElementById(id), player=['あなた','支配人'], itemNames=['銀の鏡','カット','赤のコイン','琥珀の薬','黒い護符','逆さ砂時計'], itemHints=['次の中身をのぞく','先頭の黒箱を後ろへ','次の回復・ダメージが2倍','自分のHPを1回復','次の被ダメージを最大2軽減','開封後にもう一手。食事とは重複しない'];
+const $=id=>document.getElementById(id), player=[L('あなた',"You"),L('支配人',"Host")], itemNames=[L('銀の鏡',"Silver Mirror"),L('カット',"Cut"),L('赤のコイン',"Red Coin"),L('琥珀の薬',"Amber Tonic"),L('黒い護符',"Black Ward"),L('逆さ砂時計',"Inverted Hourglass")], itemHints=[L('次の中身をのぞく',"Peek at the next box"),L('先頭の黒箱を後ろへ',"Move the first box to the back"),L('次の回復・ダメージが2倍',"Double the next heal or hit"),L('自分のHPを1回復',"Recover 1 HP"),L('次の被ダメージを最大2軽減',"Block up to 2 damage on the next hit"),L('開封後にもう一手。食事とは重複しない',"Take an extra turn. Does not stack with a meal")];
 const itemButtons=itemNames.map((name,i)=>{let b=document.createElement('button');b.className='item';b.innerHTML='<b>'+name+'</b><small>'+itemHints[i]+'</small>';b.onclick=()=>{if(use(i,0))$('toolbox').close()};$('items').append(b);return b});
-const countsUI=N.map((name,i)=>{let el=document.createElement('div');el.className='count c'+i;el.innerHTML=art(i)+'<span>'+name+'</span><small>'+['HP ＋1','HP −1','HP −3','劣勢で逆転',...specials.map(x=>x[1])][i]+'</small><strong></strong>';$('counts').append(el);return el});
+const countsUI=N.map((name,i)=>{let el=document.createElement('div');el.className='count c'+i;el.innerHTML=art(i)+'<span>'+name+'</span><small>'+['HP ＋1','HP −1','HP −3',L('劣勢で逆転',"Counters when behind"),...specials.map(x=>x[1])][i]+'</small><strong></strong>';$('counts').append(el);return el});
 let g, round, busy, timer, reveal, logs, itemUsed, stock, known, mirrorNotice, audio, phase, before, change, cardView;
 const {play,unlock}=Cinema;
 function log(text){logs.unshift(text);$('log').replaceChildren(...logs.slice(0,7).map(t=>{let e=document.createElement('li');e.textContent=t;return e}))}
@@ -219,7 +359,7 @@ function render(){
  const fx=phase==='settled'&&change;
  for(let i=0;i<2;i++){const n=fx?change[i]:0, hp=shown[i], a=$('s'+i);
  a.className='score fighter '+(i?'house':'guest')+(n>0?' gain':n<0?' loss':'')+(hp===0?' fallen':hp<=2?' critical':'')+(phase==='reveal'&&reveal?.p===i?' opening':'');
- $('life'+i).textContent=hp===0?'消滅':hp<=2?'瀕死':'具現化';
+ $('life'+i).textContent=hp===0?L('消滅',"Gone"):hp<=2?L('瀕死',"Critical"):L('具現化',"Active");
  $('bar'+i).style.width=(hp/Math.max(MAX_HP,cap(i))*100)+'%';
  $('d'+i).textContent=n?(n>0?'+':'−')+Math.abs(n):''}
  $('board').dataset.fx=phase==='settled'&&reveal?String(reveal.card):'';
@@ -227,49 +367,49 @@ function render(){
  $('board').classList.toggle('ominous', (phase==='reveal'||phase==='settled')&&reveal?.card===2);
  $('deckBack').classList.toggle('empty-deck',!g.deck.length);
  $('choices').hidden=phase!=='idle';$('continueRow').hidden=phase==='idle';$('continue').disabled=phase!=='settled';
- $('continue').textContent=(phase==='reveal'||phase==='deal')?'ケースを開けています…':g.winner!==null?(g.winner===1&&losses<LOSS_LIMIT?player[1]+'に再挑戦':g.winner===0&&stage===0?'虎鉄の話を聞く':g.winner===0&&stage<3?'次戦へ　対 '+foes[stage+1][1]:g.winner===0?'地上へ戻る':'第1戦からやり直す'):g.turn===0?'自分の手番へ':player[1]+'の手番へ';$('round').textContent=String(round).padStart(2,'0');$('left').textContent=g.deck.length+'個';
+ $('continue').textContent=(phase==='reveal'||phase==='deal')?L('ケースを開けています…',"Opening…"):g.winner!==null?(g.winner===1&&losses<LOSS_LIMIT?player[1]+L('に再挑戦'," · Retry"):g.winner===0&&stage===0?L('虎鉄の話を聞く',"Listen to Kotetsu"):g.winner===0&&stage<3?L('次戦へ　対 ',"Next up — ")+foes[stage+1][1]:g.winner===0?L('地上へ戻る',"Return to the surface"):L('第1戦からやり直す',"Restart Story")):g.turn===0?L('自分の手番へ',"Your turn"):player[1]+L('の手番へ',"’s turn");$('round').textContent=String(round).padStart(2,'0');$('left').textContent=g.deck.length+L('個',"");
  $('total').textContent=g.deck.length;
  const n=counts(g.deck);
  tokens.forEach((t,i)=>{t.hidden=i>=4&&i!==slot;t.lastElementChild.textContent=n[i];t.classList.toggle('empty',!n[i])});
  for(let i=0;i<2;i++)$('a'+i).classList.toggle('dead',!shown[i]);countsUI.forEach((el,i)=>{el.hidden=i>=4&&i!==slot;el.lastElementChild.textContent=n[i];el.classList.toggle('empty',!n[i])});
- $('enemy').textContent=player[1]+'の分身'+shield(1);
- $('life0').parentNode.firstChild.textContent='あなたの分身'+shield(0);
+ $('enemy').textContent=player[1]+L('の分身',"’s avatar")+shield(1);
+ $('life0').parentNode.firstChild.textContent=L('あなたの分身',"Your avatar")+shield(0);
  $('stockCount').textContent=stock[0].filter(Boolean).length+'/'+(stage+3);
- $('path').textContent=(stage===3?'最終戦':'第'+(stage+1)+'戦')+' / 4　'+(g.winner===0&&phase==='settled'?stage+1:stage)+'勝'+(losses?' / '+losses+(losses===1?'敗':'連敗'):'')+' ▾';
+ $('path').textContent=(stage===3?L('最終戦',"Final"):L('第',"Match ")+(stage+1)+L('戦',""))+' / 4　'+(g.winner===0&&phase==='settled'?stage+1:stage)+L('勝',"W")+(losses?' / '+losses+(losses===1?L('敗',"L"):L('連敗',"L")):'')+' ▾';
  const off=!$('seat').hidden||g.turn!==0||busy||g.winner!==null;
  $('self').disabled=$('other').disabled=off;
- $('cue').textContent=phase==='deal'?''+reveal.person+'が箱に手を伸ばす':phase==='reveal'?'箱の中身が具現化する':g.winner===0?(stage===3?'完全制覇　全4戦突破！':player[1]+'に勝利！　次戦から「'+itemNames[stage+3]+'」解放'):g.winner===1?defeatMessage():phase==='settled'?''+reveal.person+'が開封':g.turn===0?'どちらの分身に箱を開けさせる？':player[1]+'の手番　開封を待つ';
- $('tip').textContent=[g.eye&&g.deck.length&&phase==='idle'?'神の眼：次は'+N[g.deck[0]]:'',mirrorNotice,g.boost?'赤のコイン：次の回復・ダメージは2倍（HPの上限・下限まで）。':''].filter(Boolean).join(' ');
+ $('cue').textContent=phase==='deal'?''+reveal.person+L('が箱に手を伸ばす'," reaches for the box"):phase==='reveal'?L('箱の中身が具現化する',"The contents take shape"):g.winner===0?(stage===3?L('完全制覇　全4戦突破！',"All four defeated!"):player[1]+L('に勝利！　次戦から「'," defeated! ")+itemNames[stage+3]+L('」解放'," unlocked")):g.winner===1?defeatMessage():phase==='settled'?''+reveal.person+L('が開封'," opened the box"):g.turn===0?L('どちらの分身に箱を開けさせる？',"Who opens this box?"):player[1]+L('の手番　開封を待つ'," is deciding…");
+ $('tip').textContent=[g.eye&&g.deck.length&&phase==='idle'?L('神の眼：次は',"Divine Eye — ")+N[g.deck[0]]:'',mirrorNotice,g.boost?L('赤のコイン：次の回復・ダメージは2倍（HPの上限・下限まで）。',"Red Coin doubles the next heal or hit."):''].filter(Boolean).join(' ');
  const faceUp=reveal&&cardView==='face';
  $('card').className=faceUp?'card c'+reveal.card+(phase==='reveal'?' revealing':'')+(reveal.card===2?' big':''):'card back'+(cardView==='slide'?' dealing':'');
  $('pip1').textContent=$('pip2').textContent=faceUp?(S[reveal.card]||'Ⅴ'):'';
  $('face').innerHTML=faceUp?art(reveal.card):'<span class="case-stamp">B2 / SEALED</span>';
- $('cardname').textContent=faceUp?N[reveal.card]:'未開封';
- $('carddetail').textContent=phase==='deal'?'':phase==='reveal'?reveal.person+'がケースを開けた。':reveal?N[reveal.card]+'：'+reveal.detail:'';
- $('restart').textContent=free?'メインメニューへ':'第1戦からやり直す';
+ $('cardname').textContent=faceUp?N[reveal.card]:L('未開封',"Sealed");
+ $('carddetail').textContent=phase==='deal'?'':phase==='reveal'?reveal.person+L('がケースを開けた。'," opened the box."):reveal?N[reveal.card] +L('：',' — ')+reveal.detail:'';
+ $('restart').textContent=free?L('メインメニューへ',"Main menu"):L('第1戦からやり直す',"Restart Story");
  const result=free&&phase==='settled'&&g.winner!==null;
  $('leave').hidden=!result;
  $('continueRow').classList.toggle('duelResult',result);
  if(free){
-  $('path').textContent='自由対戦　'+player[1];
+  $('path').textContent=L('自由対戦　',"Duel · ")+player[1];
   if(result){
-   $('continue').textContent='もう一度戦う';
-   $('cue').textContent=player[1]+(g.winner===0?'に勝利！':'に敗北');
+   $('continue').textContent=L('もう一度戦う',"Rematch");
+   $('cue').textContent=player[1]+(g.winner===0?L('に勝利！'," defeated!"):L('に敗北'," won"));
   }
  }
  if(endless){
-  $('path').textContent='無限回廊　'+wins+'勝';
+  $('path').textContent=L('無限回廊　',"Endless · ")+wins+L('勝',"W");
   if(result){
-   $('cue').textContent=g.winner===0?wins+'連勝！　次は'+foes[wins%4][1]:wins+'連勝で終了';
-   $('continue').textContent=g.winner===0?'次の対戦へ':'結果を見る';
-   $('leave').textContent='記録・シェア';
+   $('cue').textContent=g.winner===0?wins+L('連勝！　次は'," straight! Next — ")+foes[wins%4][1]:wins+L('連勝で終了',wins===1?" win · Run over":" wins · Run over");
+   $('continue').textContent=g.winner===0?L('次の対戦へ',"Next match"):L('結果を見る',"Results");
+   $('leave').textContent=L('記録・シェア',"Score & share");
   }
  }
- if(!endless)$('leave').textContent='メインメニューへ';
- if(phase==='settled'&&g.winner===2){$('cue').textContent='相打ち　勝敗なし';$('continue').textContent='再戦する';$('leave').hidden=true}
+ if(!endless)$('leave').textContent=L('メインメニューへ',"Main menu");
+ if(phase==='settled'&&g.winner===2){$('cue').textContent=L('相打ち　勝敗なし',"Draw · No winner");$('continue').textContent=L('再戦する',"Play again");$('leave').hidden=true}
  itemButtons.forEach((b,i)=>{const locked=i>=3+stage;
  b.disabled=off||itemUsed||!stock[0][i]||(i===1&&g.deck.length<2)||(i===3&&g.hp[0]>=cap(0));
- b.lastElementChild.textContent=locked?'第'+(i-1)+'戦で解放':!stock[0][i]?'使用済み':itemHints[i];
+ b.lastElementChild.textContent=locked?L('第',"Match ")+(i-1)+L('戦で解放'," required"):!stock[0][i]?L('使用済み',"Used"):itemHints[i];
  b.classList.toggle('used',!stock[0][i])});
 }
 function recordCard(card,label,burned=false){
@@ -277,13 +417,13 @@ function recordCard(card,label,burned=false){
  list.lastElementChild?.classList.remove('latest');const li=document.createElement('li');li.className='c'+card+(burned?' burned':' latest');
  const visual=document.createElement('span');visual.className='mark';visual.innerHTML=art(card);li.append(visual);
  [ ['strong',N[card],''],['small',label,''] ].forEach(([tag,str,kind])=>{const e=document.createElement(tag);e.textContent=str;if(kind)e.className=kind;li.append(e)});
- list.append(li);$('playedCount').textContent=list.children.length+'個';list.scrollLeft=list.scrollWidth;
+ list.append(li);$('playedCount').textContent=list.children.length+L('個',"");list.scrollLeft=list.scrollWidth;
 }
 function artPath(n){return n+(['guest1','letter','dawn'].includes(n)?'.webp':'.png')}
 function start(level=0, streak=0,lobby=false){
  $('board').classList.toggle('lobby',lobby);
  $('mainMenu').hidden=!lobby;
- $('newGame').hidden=!lobby;
+ $('newGame').hidden=!lobby;document.querySelector('header .langSwitch').hidden=!lobby;
  $('restart').hidden=lobby;
  $('path').hidden=lobby;
  $('path').disabled=free;
@@ -293,26 +433,26 @@ function start(level=0, streak=0,lobby=false){
  $('board').dataset.stage=stage;
  $('movie').hidden=stage!==3;$('opponent').hidden=stage===3;
  if(stage===3)$('movie').play().catch(()=>{});else{$('movie').pause();$('opponent').src=artPath('guest'+stage)}
- $('other').textContent=name+'の分身に渡す';
- $('roster').innerHTML=foes.map(([r,n,a,h,d],i)=>'<section class="rival '+(i===stage?'current':'')+'"><img src="'+artPath(i===3?'room':'guest'+i)+'" alt=""><div><b>'+(i<stage?'✓ ':i===stage?'▶ ':'')+(i+1)+'　'+r+'・'+n+'</b><small>分身「'+a+'」　HP '+h+'</small><div>'+d+'</div></div></section>').join('');
+ $('other').textContent=english?'Pass to '+name:name+'の分身に渡す';
+ $('roster').innerHTML=foes.map(([r,n,a,h,d],i)=>'<section class="rival '+(i===stage?'current':'')+'"><img src="'+artPath(i===3?'room':'guest'+i)+'" alt=""><div><b>'+(i<stage?'✓ ':i===stage?'▶ ':'')+(i+1)+'　'+r+'・'+n+L('</b><small>分身「',"</b><small>Avatar — ")+a +L('」　HP ',' · HP ')+h+'</small><div>'+d+'</div></div></section>').join('');
  $('intro').textContent=role+'　'+name+'　／　'+spirit;
  $('intro').hidden=false;
 
- clearTimeout(timer);$('playedList').replaceChildren();$('playedList').hidden=true;$('playedEmpty').hidden=false;$('playedCount').textContent='0個';phase='idle';cardView='back';change=null;g={deck:fresh(),bonus:[0,0],skip:[0,0],mask:[false,false],poison:[0,0],eye:false,hp:[MAX_HP,hp],ward:[false,false],repeat:false,turn:0,boost:false,winner:null};round=1;busy=false;reveal=null;logs=[];itemUsed=false;stock=[0,1].map(()=>itemNames.map((_,i)=>i<3+stage));known=[null,null];mirrorNotice='';log(name+'との対戦開始');render();Lines.reset(stage,name,lobby);$('board').classList.toggle("lobby",!$('seat').hidden);if(!$('seat').hidden){$('cue').textContent='席に着くと音声が流れます';itemButtons.forEach(b=>b.disabled=true)}
+ clearTimeout(timer);$('playedList').replaceChildren();$('playedList').hidden=true;$('playedEmpty').hidden=false;$('playedCount').textContent=L('0個',"0");phase='idle';cardView='back';change=null;g={deck:fresh(),bonus:[0,0],skip:[0,0],mask:[false,false],poison:[0,0],eye:false,hp:[MAX_HP,hp],ward:[false,false],repeat:false,turn:0,boost:false,winner:null};round=1;busy=false;reveal=null;logs=[];itemUsed=false;stock=[0,1].map(()=>itemNames.map((_,i)=>i<3+stage));known=[null,null];mirrorNotice='';log(name+L('との対戦開始'," · Match started"));render();Lines.reset(stage,name,lobby);$('board').classList.toggle("lobby",!$('seat').hidden);if(!$('seat').hidden){$('cue').textContent=L('席に着くと音声が流れます',"Sound starts when you play");itemButtons.forEach(b=>b.disabled=true)}
 }
 function use(i,t){if(g.turn!==t||busy||g.winner!==null||itemUsed||!stock[t][i]||(i===1&&g.deck.length<2)||(i===3&&g.hp[t]>=cap(t)))return false;
- stock[t][i]=false;itemUsed=true;if(i===0){known[t]=g.deck[0];mirrorNotice=t===0?'鏡に映った次の中身：'+N[known[t]]:player[1]+'が次の中身を見た。'}else if(i===1){g.deck.push(g.deck.shift());known=[null,null];mirrorNotice='カットで先頭のケースが入れ替わった。'}else if(i===2){g.boost=true;mirrorNotice=''}
- else if(i===3){g.hp[t]++;mirrorNotice=player[t]+'のHPが1回復。'}
- else if(i===4){g.ward[t]=true;mirrorNotice=player[t]+'に護符。次の被ダメージを最大2軽減。'}
- else if(i===5){g.repeat=true;mirrorNotice=player[t]+'は開封後にもう一手。'}
+ stock[t][i]=false;itemUsed=true;if(i===0){known[t]=g.deck[0];mirrorNotice=t===0?L('鏡に映った次の中身：',"Mirror — ")+N[known[t]]:player[1]+L('が次の中身を見た。'," peeked at the next box.")}else if(i===1){g.deck.push(g.deck.shift());known=[null,null];mirrorNotice=L('カットで先頭のケースが入れ替わった。',"First box moved to the back.")}else if(i===2){g.boost=true;mirrorNotice=''}
+ else if(i===3){g.hp[t]++;mirrorNotice=player[t]+L('のHPが1回復。'," recovered 1 HP.")}
+ else if(i===4){g.ward[t]=true;mirrorNotice=player[t]+L('に護符。次の被ダメージを最大2軽減。'," can block up to 2 damage.")}
+ else if(i===5){g.repeat=true;mirrorNotice=player[t]+L('は開封後にもう一手。',t===0?" get an extra turn.":" gets an extra turn.")}
  $('intro').hidden=true;
- if(t===1)Lines.item();log(player[t]+'が「'+itemNames[i]+'」を使った。');play(['mirror','slide','coin','heal','mirror','coin'][i],.87,0,t ? .25 : -.25);render();return true;
+ if(t===1)Lines.item();log(player[t]+L('が「'," used ")+itemNames[i]+L('」を使った。',"."));play(['mirror','slide','coin','heal','mirror','coin'][i],.87,0,t ? .25 : -.25);render();return true;
 }
 function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intro').hidden=true;busy=true;phase='deal';cardView='slide';before=[...g.hp];Lines.open(g.turn,p,itemUsed);const r=move(g,p);change=g.hp.map((v,i)=>v-before[i]);known=[null,null];mirrorNotice='';itemUsed=false;
- const opener=player[p]+'の分身', target=player[r.target]+'の分身';
+ const opener=english&&!p?'Your avatar':player[p]+L('の分身',"’s avatar"), target=player[r.target]+L('の分身',"’s avatar");
  let detail=r.note;
- if(g.winner===null&&g.turn===r.turn)detail+=' '+player[r.turn]+'がもう一手！';
- reveal={card:r.card,p,person:opener,detail};log(opener+'：「'+N[r.card]+'」 '+detail);play('case',r.card>=4&&r.card<BAKU ? .72:1);render();
+ if(g.winner===null&&g.turn===r.turn)detail+=' '+player[r.turn]+L('がもう一手！'," again!");
+ reveal={card:r.card,p,person:opener,detail};log(opener +L('：「',' — ')+N[r.card] +L('」 ',' · ')+detail);play('case',r.card>=4&&r.card<BAKU ? .72:1);render();
  timer=setTimeout(()=>{phase='reveal';cardView='face';const pan=p ? .23 : -.23;
  play(revealSounds[r.card],1,r.card===1||r.card===2 ? .82 : .06,pan);render();
  timer=setTimeout(()=>{phase='settled';
@@ -321,7 +461,7 @@ function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intr
  if(!free&&stage===3&&g.winner===0)saveClear();
  if(!free&&g.winner===1)losses++;
  else if(g.winner===0)losses=0;
- recordCard(r.card,player[p]);if(r.ghost!==null)recordCard(r.ghost,'喰われた',true);render();combat();if(r.delta<0)play('strike',r.card===3 ? .88 : r.card>=4 ? .24 : .48,0,r.target ? .4 : -.4);
+ recordCard(r.card,player[p]);if(r.ghost!==null)recordCard(r.ghost,L('喰われた',"Devoured"),true);render();combat();if(r.delta<0)play('strike',r.card===3 ? .88 : r.card>=4 ? .24 : .48,0,r.target ? .4 : -.4);
  if(r.delta>0&&r.card===0)play('heal',.64);
  if(g.winner!==null)play('end',.86,.64);
  const outcome=g.winner;timer=setTimeout(()=>{if(outcome!==2)Lines.result(r,outcome,g.hp[1],before[1]);timer=setTimeout(()=>{$('continue').disabled=false},free?520:outcome===0&&stage===0?4800:outcome===0&&stage===3?4050:520)},520);
@@ -355,46 +495,46 @@ $('continue').onclick=()=>{if(phase!=='settled')return;document.querySelectorAll
  else if(g.winner===0&&stage<3)start(stage+1);
  else if(g.winner===0)beginEnding();
  else start();
- return}phase='idle';change=null;cardView='back';reveal=null;if(!g.deck.length){g.deck=fresh();round++;log('新しい黒箱が運ばれた。分身のHPはそのまま。')}busy=false;render();if(g.turn===1)timer=setTimeout(dealer,g.eye?1700:520);};
+ return}phase='idle';change=null;cardView='back';reveal=null;if(!g.deck.length){g.deck=fresh();round++;log(L('新しい黒箱が運ばれた。分身のHPはそのまま。',"New boxes. HP carries over."))}busy=false;render();if(g.turn===1)timer=setTimeout(dealer,g.eye?1700:520);};
 $('leave').onclick=()=>{if(free&&phase==='settled'&&g.winner!==null){if(endless)results();else menu()}};
 $('restart').onclick=()=>{$('guide').close();if(endless&&wins&&phase==='settled'&&g.winner!==null)results();else if(free)menu();else start()};
 document.querySelectorAll('dialog:not(#ending)').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
 
 const keepsake=[
- ['tiger','第一戦のあと　／　虎鉄','立ち上がろうとした私の袖を、虎鉄がつかんだ。\n「もし娘に会えたら、これを渡してくれねえか」','差し出された写真を見る'],
- ['photo','虎鉄の写真','「娘の美咲だ。俺が初めてベルトを獲った日だよ。\nこいつ、俺より先にリングに上がりやがってさ」','虎鉄の話を聞く'],
- ['tiger','第一戦のあと　／　虎鉄','「もう大人だけどな。俺が贈った赤いグローブのキーホルダー、鞄につけてたよ」\n「ここに来て、もう五年だ」','写真を返そうとする'],
- ['tiger','第一戦のあと　／　虎鉄','「持っててくれ。俺がここを出るには、勝ち抜くしかねえ。\nこれ以上待たせるわけにはいかないんだ。」\n虎鉄の指が、ようやく写真から離れた。','写真を預かる　／　次戦へ']
+ ['tiger',L('第一戦のあと　／　虎鉄',"After Match 1  /  Kotetsu"),L('立ち上がろうとした私の袖を、虎鉄がつかんだ。\n「もし娘に会えたら、これを渡してくれねえか」',"As I got up, Kotetsu caught my sleeve.\n“If you meet my daughter, could you give her this?”"),L('差し出された写真を見る',"Look at the photo")],
+ ['photo',L('虎鉄の写真',"Kotetsu’s photograph"),L('「娘の美咲だ。俺が初めてベルトを獲った日だよ。\nこいつ、俺より先にリングに上がりやがってさ」',"“That’s my girl, Misaki. The day I won my first belt.\nShe beat me into the ring, you know.”"),L('虎鉄の話を聞く',"Listen to Kotetsu")],
+ ['tiger',L('第一戦のあと　／　虎鉄',"After Match 1  /  Kotetsu"),L('「もう大人だけどな。俺が贈った赤いグローブのキーホルダー、鞄につけてたよ」\n「ここに来て、もう五年だ」',"“She’s all grown up now. She used to keep those little red boxing gloves I gave her on her bag. A key ring.”\n“I’ve been down here five years.”"),L('写真を返そうとする',"Try to give it back")],
+ ['tiger',L('第一戦のあと　／　虎鉄',"After Match 1  /  Kotetsu"),L('「持っててくれ。俺がここを出るには、勝ち抜くしかねえ。\nこれ以上待たせるわけにはいかないんだ。」\n虎鉄の指が、ようやく写真から離れた。',"“Hang on to it. Only way out of here is to beat them all.\nI can’t keep her waiting any longer.”\nAt last, he let go of the photo."),L('写真を預かる　／　次戦へ',"Take it and move on")]
 ];
 const scenes=[
- ['stairs','地下二階　／　最終戦終了','「これで私も、ようやく帰れる」\n負けた支配人が、なぜそんなことを言うのか。\n聞き返す前に、背後の鉄扉が開いた。','階段を上る','slide'],
- ['street','地上　／　会場の入口','ほんの数歩先に朝の街が見える。\nだが、敷居をまたぐたびに、靴の裏で同じ一段が軋んだ。\n入口の外に、ひとりの女性が立っていた。','鞄の飾りに目を留める'],
- ['photo','虎鉄の写真','小さな赤いグローブが二つ。\n私はポケットから、虎鉄に預かった写真を取り出した。\n「……美咲さんですか？」','写真の表を見せる'],
- ['street','会場前　／　美咲','「どうして、それを……」\n「その裏、赤いグローブが描いてありませんか？　私、親指を両方とも同じ側に描いちゃって」','写真を裏返す'],
- ['back','写真の裏','「おとうさん、まけても かえってきてね。みさき」\n二つの親指は、どちらも右を向いていた。','顔を上げる'],
- ['street','会場前　／　美咲','「父がいなくなって、もう5年になります。父はここにいるんですか？」\n美咲は写真から目を離さなかった。','「どうやって、ここへ？」'],
- ['street','会場前　／　美咲','「父が上がったリングは全部回りました。先週やっと、あの晩の車を覚えてる人が見つかって」\n「ナンバーが分かった日の夜、これが届いたんです」','美咲の手元を見る'],
- ['letter','会場前　／　招待状','美咲の手には招待状が握られていた。\n黒い封筒に、赤い封蝋。金色の菱形。\n地下の黒箱と同じ印だ。','封筒の裏を読む','slide'],
- ['letter','美咲様　／　午前五時十五分','「お父様がお待ちです。お一人でお越しください」\nその下に、このビルの住所が記されていた。\n「お願いです。父を見たんですよね？」','父の居場所を教える'],
- ['letter','会場前　／　午前五時十二分','「お父さんはこの下にいますよ。」\n美咲の目が私の口元で止まった。','美咲の声に耳を澄ます'],
- ['letter','会場前　／　美咲','「待って、今の声…5年前に父を迎えに来た人と…同じ？」','「その人の顔を、見たんですか？」'],
- ['letter','会場前　／　美咲','「白い仮面の男…父が怒ってその仮面を持ち上げたんです。だから、顔も見ました。」\n美咲は私の顔をじっと見た。','目を合わせる'],
- ['letter','会場前　／　美咲','「あなたですよね？」\n私たちの間で、ガラス扉が音もなく閉まった。','ガラスに目を移す','mirror'],
- ['glass','扉の内側','朝日を背にした美咲の姿が、暗いガラスに溶けていく。\n代わりに浮かんだ私の顔には、白い仮面。\n私が口を開くより先に、ガラスの中の私が喋った。','声を聞く'],
- ['glass','最後の勝負','「この扉を出られるのは、私たちのうち一人だけ。先に自分を偽物だと認めた方が負けです」\n「さあ、自分の存在を賭けましょう！」','次へ'],
- ['tiger','第一戦　／　開幕','裸電球。黒い箱。向かいに座った虎鉄。\n「へえ……次はお前か」\nあの席に着く直前、私は何をしていた？','ここへ来た道を思い出す'],
- ['glass','扉の内側','階段を下りた覚えがない。招待状を受け取った覚えも。\nそれなのに、虎鉄が席に着く姿は覚えている。\n五年前。虎鉄は、今夜の私と同じ席に座っていた。','向かいの席を思い浮かべる'],
- ['glass','支配人の席','視界の縁に、白い陶器が見える。\n私は支配人の席にいた。\n「……どうして、私にあなたの記憶がある？」','支配人の答えを聞く'],
- ['glass','支配人','「今夜、私のクローンを作ったときに、記憶もそっくり写しました。最初にあなたが自分の目で見たのは、あの裸電球です」','ガラスの向こうを見る'],
- ['glass','地下二階　／　複製体','ガラスの中で白い仮面が透けた。私と同じ顔が、私の次の言葉を待っていた。\n四人を倒して、ようやくここまで来た。\nなのに、帰ろうとしていた家まで、あの男のものだった。','「……私が、偽物だ」'],
- ['glass','最後の勝負　／　決着','「その言葉を待っていました。私がこの仮面を脱ぐには、自分のクローンに勝ち、その心を壊すしかなかった」\n「ここに残るのは支配人だけ。あなたは存在しなくなる。」','次へ'],
- ['glass','交代','私のものだと思っていた記憶が、一つずつ剥がれ落ちる。\n最後に、帰りたいと思う気持ちまで消えた。','ガラスに触れる','mirror'],
- ['glass','地上　／　午前五時十四分','ガラスの向こうで、素顔の男が朝の街へ歩き出す。\nこちら側で私の指に触れたのは、冷たい陶器だった。\nもう、仮面と皮膚の境目がない。','地下へ戻る'],
- ['tiger','地下二階　／　次の招待客','卓上の名簿には、既に次の対戦が組まれていた。\n第一戦　虎鉄　対　美咲\n「おい……あんた、上で娘を見なかったか？」','虎鉄に伝える'],
- ['tiger','地下二階　／　支配人','「娘さんには会いましたよ、今からここに来ます。」\n私の口から、あの支配人と同じ穏やかな声が出た。\n虎鉄が椅子を蹴った。','虎鉄を見る','slide'],
- ['rage','地下二階　／　虎鉄','「なんてことを！」\n虎鉄が卓を乗り越え、私の顔めがけて拳を振り上げた。','目を閉じる','strike'],
- ['stairs','午前五時十五分','拳は仮面の寸前で止まった。\n鉄扉の向こうから、震える声がした。\n「……お父さん？」','黒箱を二人の間に置く','case'],
- ['end','B2F　／　第一戦','さて、ゲームスタートです。','対戦・無限回廊 解放　／　メニューへ','end']
+ ['stairs',L('地下二階　／　最終戦終了',"B2F  /  After the final match"),L('「これで私も、ようやく帰れる」\n負けた支配人が、なぜそんなことを言うのか。\n聞き返す前に、背後の鉄扉が開いた。',"“Now I can finally go home.”\nWhy would the Host say that when he’d just lost?\nBefore I could ask, the iron door behind me swung open."),L('階段を上る',"Climb the stairs"),'slide'],
+ ['street',L('地上　／　会場の入口',"Street level  /  The entrance"),L('ほんの数歩先に朝の街が見える。\nだが、敷居をまたぐたびに、靴の裏で同じ一段が軋んだ。\n入口の外に、ひとりの女性が立っていた。',"The city was waking up just a few steps away. But each time I crossed the threshold, the same stair creaked underfoot.\nA woman stood outside."),L('鞄の飾りに目を留める',"Look at her bag")],
+ ['photo',L('虎鉄の写真',"Kotetsu’s photograph"),L('小さな赤いグローブが二つ。\n私はポケットから、虎鉄に預かった写真を取り出した。\n「……美咲さんですか？」',"Two tiny red boxing gloves.\nI pulled Kotetsu’s photo from my pocket.\n“Are you… Misaki?”"),L('写真の表を見せる',"Show her the photo")],
+ ['street',L('会場前　／　美咲',"Outside  /  Misaki"),L('「どうして、それを……」\n「その裏、赤いグローブが描いてありませんか？　私、親指を両方とも同じ側に描いちゃって」',"“How did you…?”\n“Are there red gloves drawn on the back? I put both thumbs on the same side by mistake.”"),L('写真を裏返す',"Turn it over")],
+ ['back',L('写真の裏',"Back of the photograph"),L('「おとうさん、まけても かえってきてね。みさき」\n二つの親指は、どちらも右を向いていた。',"“Daddy, come home even if you lose. Love, Misaki.”\nBoth thumbs pointed right."),L('顔を上げる',"Look up")],
+ ['street',L('会場前　／　美咲',"Outside  /  Misaki"),L('「父がいなくなって、もう5年になります。父はここにいるんですか？」\n美咲は写真から目を離さなかった。',"“It’s been five years since my father disappeared. Is he here?”\nShe couldn’t take her eyes off the photo."),L('「どうやって、ここへ？」',"“How did you find this place?”")],
+ ['street',L('会場前　／　美咲',"Outside  /  Misaki"),L('「父が上がったリングは全部回りました。先週やっと、あの晩の車を覚えてる人が見つかって」\n「ナンバーが分かった日の夜、これが届いたんです」',"“I went to every gym Dad ever fought in. Last week I finally found someone who remembered the car from that night.”\n“The night I got the plate number, this came.”"),L('美咲の手元を見る',"Look at her hands")],
+ ['letter',L('会場前　／　招待状',"Outside  /  The invitation"),L('美咲の手には招待状が握られていた。\n黒い封筒に、赤い封蝋。金色の菱形。\n地下の黒箱と同じ印だ。',"Misaki clutched an invitation.\nBlack envelope. Red wax. A gold diamond.\nThe same mark as the boxes downstairs."),L('封筒の裏を読む',"Read the back"),'slide'],
+ ['letter',L('美咲様　／　午前五時十五分',"To Misaki  /  5:15 a.m."),L('「お父様がお待ちです。お一人でお越しください」\nその下に、このビルの住所が記されていた。\n「お願いです。父を見たんですよね？」',"“Your father is waiting. Come alone.”\nBelow that was the address of this building.\n“Please. You’ve seen him, haven’t you?”"),L('父の居場所を教える',"Tell her where he is")],
+ ['letter',L('会場前　／　午前五時十二分',"Outside  /  5:12 a.m."),L('「お父さんはこの下にいますよ。」\n美咲の目が私の口元で止まった。',"“Your father’s right downstairs.”\nHer eyes fixed on my mouth."),L('美咲の声に耳を澄ます',"Listen closely")],
+ ['letter',L('会場前　／　美咲',"Outside  /  Misaki"),L('「待って、今の声…5年前に父を迎えに来た人と…同じ？」',"“Wait. That voice… The man who came for Dad five years ago… Why do you sound just like him?”"),L('「その人の顔を、見たんですか？」',"“Did you see his face?”")],
+ ['letter',L('会場前　／　美咲',"Outside  /  Misaki"),L('「白い仮面の男…父が怒ってその仮面を持ち上げたんです。だから、顔も見ました。」\n美咲は私の顔をじっと見た。',"“The man in the white mask… Dad got angry and lifted it up. So I saw his face, too.”\nShe stared straight at me."),L('目を合わせる',"Meet her gaze")],
+ ['letter',L('会場前　／　美咲',"Outside  /  Misaki"),L('「あなたですよね？」\n私たちの間で、ガラス扉が音もなく閉まった。',"“It was you, wasn’t it?”\nThe glass door slid silently shut between us."),L('ガラスに目を移す',"Look at the glass"),'mirror'],
+ ['glass',L('扉の内側',"Inside the door"),L('朝日を背にした美咲の姿が、暗いガラスに溶けていく。\n代わりに浮かんだ私の顔には、白い仮面。\n私が口を開くより先に、ガラスの中の私が喋った。',"Backlit by the dawn, Misaki faded into the dark glass. In her place I saw my own face behind a white mask.\nBefore I could open my mouth, my reflection spoke."),L('声を聞く',"Listen")],
+ ['glass',L('最後の勝負',"One last game"),L('「この扉を出られるのは、私たちのうち一人だけ。先に自分を偽物だと認めた方が負けです」\n「さあ、自分の存在を賭けましょう！」',"“Only one of us can leave. The first to admit they’re the copy loses.”\n“Shall we stake our very existence on it?”"),L('次へ',"Continue")],
+ ['tiger',L('第一戦　／　開幕',"Match 1  /  Opening"),L('裸電球。黒い箱。向かいに座った虎鉄。\n「へえ……次はお前か」\nあの席に着く直前、私は何をしていた？',"A bare bulb. A black box. Kotetsu across the table.\n“Huh. You’re next?”\nWhat had I been doing just before I sat down?"),L('ここへ来た道を思い出す',"Try to remember the journey")],
+ ['glass',L('扉の内側',"Inside the door"),L('階段を下りた覚えがない。招待状を受け取った覚えも。\nそれなのに、虎鉄が席に着く姿は覚えている。\n五年前。虎鉄は、今夜の私と同じ席に座っていた。',"I couldn’t remember coming down the stairs. Or getting an invitation. But I could see Kotetsu sitting down, five years ago.\nHe was in the seat I’d taken tonight."),L('向かいの席を思い浮かべる',"Picture the opposite seat")],
+ ['glass',L('支配人の席',"The Host’s chair"),L('視界の縁に、白い陶器が見える。\n私は支配人の席にいた。\n「……どうして、私にあなたの記憶がある？」',"White porcelain at the edges of my vision.\nI was sitting in the Host’s chair.\n“Why do I have your memories?”"),L('支配人の答えを聞く',"Wait for the answer")],
+ ['glass',L('支配人',"The Host"),L('「今夜、私のクローンを作ったときに、記憶もそっくり写しました。最初にあなたが自分の目で見たのは、あの裸電球です」',"“When I cloned myself tonight, I copied every memory, too. The first thing you ever saw with your own eyes was that bare bulb.”"),L('ガラスの向こうを見る',"Look through the glass")],
+ ['glass',L('地下二階　／　複製体',"B2F  /  The copy"),L('ガラスの中で白い仮面が透けた。私と同じ顔が、私の次の言葉を待っていた。\n四人を倒して、ようやくここまで来た。\nなのに、帰ろうとしていた家まで、あの男のものだった。',"The white mask in the glass turned transparent. A face identical to mine waited for me to speak.\nI’d beaten all four of them to get this far. Even the home I longed for was his."),L('「……私が、偽物だ」',"“I’m… the copy.”")],
+ ['glass',L('最後の勝負　／　決着',"One last game  /  The verdict"),L('「その言葉を待っていました。私がこの仮面を脱ぐには、自分のクローンに勝ち、その心を壊すしかなかった」\n「ここに残るのは支配人だけ。あなたは存在しなくなる。」',"“Just what I wanted to hear. The only way to shed this mask was to defeat my own clone and break its spirit.”\n“Only the Host will remain. You will cease to exist.”"),L('次へ',"Continue")],
+ ['glass',L('交代',"The exchange"),L('私のものだと思っていた記憶が、一つずつ剥がれ落ちる。\n最後に、帰りたいと思う気持ちまで消えた。',"One by one, the memories I’d thought were mine peeled away.\nThe last thing to go was the longing for home."),L('ガラスに触れる',"Touch the glass"),'mirror'],
+ ['glass',L('地上　／　午前五時十四分',"Street level  /  5:14 a.m."),L('ガラスの向こうで、素顔の男が朝の街へ歩き出す。\nこちら側で私の指に触れたのは、冷たい陶器だった。\nもう、仮面と皮膚の境目がない。',"Beyond the glass, a man walked barefaced into the morning. On my side, my fingertips met cold porcelain.\nI couldn’t tell where the mask ended and my skin began."),L('地下へ戻る',"Return downstairs")],
+ ['tiger',L('地下二階　／　次の招待客',"B2F  /  The next guest"),L('卓上の名簿には、既に次の対戦が組まれていた。\n第一戦　虎鉄　対　美咲\n「おい……あんた、上で娘を見なかったか？」',"The next match was already in the ledger.\nMatch 1 — Kotetsu vs. Misaki\n“Hey… Did you see my daughter up there?”"),L('虎鉄に伝える',"Tell Kotetsu")],
+ ['tiger',L('地下二階　／　支配人',"B2F  /  The Host"),L('「娘さんには会いましたよ、今からここに来ます。」\n私の口から、あの支配人と同じ穏やかな声が出た。\n虎鉄が椅子を蹴った。',"“I met your daughter. She’s on her way down now.”\nThe voice that came out of my mouth was as calm as the Host’s.\nKotetsu kicked his chair back."),L('虎鉄を見る',"Look at Kotetsu"),'slide'],
+ ['rage',L('地下二階　／　虎鉄',"B2F  /  Kotetsu"),L('「なんてことを！」\n虎鉄が卓を乗り越え、私の顔めがけて拳を振り上げた。',"“What have you done?!”\nKotetsu lunged across the table, his fist raised, aiming straight for my face."),L('目を閉じる',"Close your eyes"),'strike'],
+ ['stairs',L('午前五時十五分',"5:15 a.m."),L('拳は仮面の寸前で止まった。\n鉄扉の向こうから、震える声がした。\n「……お父さん？」',"His fist stopped a breath from the mask.\nA trembling voice came from beyond the iron door.\n“…Dad?”"),L('黒箱を二人の間に置く',"Set the box between them"),'case'],
+ ['end',L('B2F　／　第一戦',"B2F  /  Match 1"),L('さて、ゲームスタートです。',"Now, let the game begin."),L('対戦・無限回廊 解放　／　メニューへ',"Duel & Endless unlocked · Menu"),'end']
 ];
 let pageIndex=0, pages=scenes;
 function showScene(i){
@@ -404,7 +544,7 @@ function showScene(i){
  const still={street:'dawn',letter:'letter',photo:'photo',back:'back',rage:'rage'}[backdrop];
  $('dawn').style.backgroundImage=still?'url("'+artPath(still)+'")':'none';
  $('dawn').setAttribute('role','img');
- $('dawn').setAttribute('aria-label',({street:'会場前の美咲',photo:'リングで幼い美咲を肩車する虎鉄',back:'同じ側に親指のある赤いグローブの落書き',letter:'黒い招待状を握る美咲',rage:'卓を越えて拳を振り上げる虎鉄'})[backdrop]||'');
+ $('dawn').setAttribute('aria-label',({street:L('会場前の美咲',"Misaki outside the venue"),photo:L('リングで幼い美咲を肩車する虎鉄',"Kotetsu carrying young Misaki on his shoulders in the ring"),back:L('同じ側に親指のある赤いグローブの落書き',"Two red gloves with both thumbs on the same side"),letter:L('黒い招待状を握る美咲',"Misaki holding a black invitation"),rage:L('卓を越えて拳を振り上げる虎鉄',"Kotetsu lunging across the table")})[backdrop]||'');
  $('locationLabel').textContent=label;
  $('story').textContent=story;
  $('advance').textContent=action;
@@ -419,7 +559,7 @@ function beginEnding(sequence=scenes){
  Lines.stop();Cinema.stop();Cinema.ending(true);
  $('movie').pause();$('movie').hidden=true;
 
- $('ending').setAttribute('aria-label',pages===keepsake?'虎鉄の伝言':'エンディング');
+ $('ending').setAttribute('aria-label',pages===keepsake?L('虎鉄の伝言',"Kotetsu’s message"):L('エンディング',"Ending"));
  if(!$('ending').open)$('ending').showModal();
  showScene(0);
 }
@@ -440,9 +580,9 @@ $('newGame').onclick=()=>{
  readClear();
  $('resetError').hidden=true;
  $('resetNote').textContent=cleared
-  ?'このブラウザのB2Fのクリア記録だけを消して、虎鉄戦から始めます。自由対戦と無限回廊は再クリアまで選べません。連勝記録は残ります。この操作は取り消せません。'
-  :'まだクリア記録はありません。虎鉄戦から勝ち抜き戦を始めます。';
- $('confirmReset').textContent=cleared?'記録を消して始める':'第1戦から始める';
+  ?L('このブラウザのB2Fのクリア記録だけを消して、虎鉄戦から始めます。自由対戦と無限回廊は再クリアまで選べません。連勝記録は残ります。この操作は取り消せません。',"Erase your Story clear and start with Kotetsu? Free Duel and Endless will lock until you clear Story again. Streak records stay. This cannot be undone.")
+  :L('まだクリア記録はありません。虎鉄戦から勝ち抜き戦を始めます。',"No clear saved. Story begins with Kotetsu.");
+ $('confirmReset').textContent=cleared?L('記録を消して始める',"Reset and start"):L('第1戦から始める',"Start from Match 1");
  $('resetGame').showModal();
 };
 $('cancelReset').onclick=()=>$('resetGame').close();
@@ -457,7 +597,7 @@ $('confirmReset').onclick=()=>{
  $('seat').onclick();
 };
 const endpoint='https://b2f-endless-ranking.dryradish3.chatgpt.site/api';
-const publicGame='https://possibility-games.github.io/okaeri-0407-gen/b2f/';
+const publicGame='https://possibility-games.github.io/okaeri-0407-gen/b2f/'+(english?'?lang=en':'');
 const storage={get(k){try{return localStorage.getItem('b2f.'+k)}catch{return null}},put(k,v){try{localStorage.setItem('b2f.'+k,v);return true}catch{return false}}};
 let endless=false,wins=0,best=Number(storage.get('best'))||0,session=null,playerName='',service='',post='',cardScore=null;
 const ga='G-PVP91FB76E';
@@ -465,7 +605,7 @@ const savedAnalytics=storage.get('analytics');
 let opted=savedAnalytics==='yes',loadedGA=false;
 function analytics(){
  window['ga-disable-'+ga]=!opted;
- $('privacyState').textContent=opted?'解析を許可しています。':'解析はオフです。';
+ $('privacyState').textContent=opted?L('解析を許可しています。',"Analytics enabled."):L('解析はオフです。',"Analytics off.");
  if(!opted){if(loadedGA)window.gtag('consent','update',{analytics_storage:'denied'});return}
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
@@ -489,23 +629,23 @@ async function api(payload){
 }
 function identity(){
  const net=$('service').value,custom=net==='任意名';
- $('handleLabel').textContent=custom?'表示名（16文字まで）':net+' のユーザー名';
- $('handle').placeholder=custom?'例　地下の旅人':'@username';
+ $('handleLabel').textContent=custom?L('表示名（16文字まで）',"Display name (up to 16 characters)"):net+L(' のユーザー名'," handle");
+ $('handle').placeholder=custom?L('例　地下の旅人',"Night Owl"):'@username';
  $('handle').maxLength=custom?16:net==='X'?16:31;
- $('identityHelp').textContent=custom?'公開用のニックネームを入力してください。':'自分のアカウント名を入力してください。ログインや本人認証は行いません。';
+ $('identityHelp').textContent=custom?L('公開用のニックネームを入力してください。',"Enter a public nickname."):L('自分のアカウント名を入力してください。ログインや本人認証は行いません。',"Enter your own handle. No login or verification.");
  $('handle').value=storage.get('handle.'+net)||'';$('badName').textContent='';
 }
 $('service').onchange=identity;
 $('corridor').onclick=()=>{
  if(!cleared)return;
- $('best').textContent='自己ベスト　'+best+'連勝';
+ $('best').textContent=L('自己ベスト　',"Best streak — ")+best+L('連勝',best===1?" win":" wins");
  $('service').value=storage.get('service')||'任意名';identity();$('runBox').showModal()
 };
 $('goRun').onclick=()=>{
  if(!cleared||endless)return;
  const raw=$('handle').value.trim();service=$('service').value;
  const pattern=service==='任意名'?/^[\p{L}\p{N}ー_. ・-]{1,16}$/u:service==='X'?/^@?[a-zA-Z0-9_]{1,15}$/:/^@?[a-zA-Z0-9_](?:[a-zA-Z0-9_.]{0,28}[a-zA-Z0-9_])?$/;
- if(!pattern.test(raw)||(service!=='任意名'&&raw.includes('..'))){$('badName').textContent=service==='任意名'?'名前を1〜16文字で入力してください。':'アカウント名を確認してください。';return}
+ if(!pattern.test(raw)||(service!=='任意名'&&raw.includes('..'))){$('badName').textContent=service==='任意名'?L('名前を1〜16文字で入力してください。',"Enter 1–16 characters."):L('アカウント名を確認してください。',"Check your handle.");return}
  playerName=service==='任意名'?raw:'@'+raw.replace(/^@/,'');
  storage.put('service',service);storage.put('handle.'+service,playerName);
  $('runBox').close();unlock();wins=0;endless=free=true;
@@ -519,18 +659,18 @@ function advanceRun(){
  track('b2f_streak',{streak:n})
 }
 function results(){
- $('runScore').textContent=playerName+'　'+wins+'連勝';
+ $('runScore').textContent=playerName+'　'+wins+L('連勝',wins===1?" win":" wins");
  $('publishScore').hidden=!wins||session.posted;
  $('publishScore').disabled=session.sending;
- $('publishScore').textContent=g.winner===0?'挑戦を終了して公開する':'名前と記録を公開する';
- $('publishNote').textContent=session.message||(!wins?'1勝以上でランキングに参加できます。':'公開すると挑戦を終了します。同じブラウザの最高記録を1件掲載します。');
+ $('publishScore').textContent=g.winner===0?L('挑戦を終了して公開する',"End run and publish"):L('名前と記録を公開する',"Publish name and score");
+ $('publishNote').textContent=session.message||(!wins?L('1勝以上でランキングに参加できます。',"Win at least once to join the leaderboard."):L('公開すると挑戦を終了します。同じブラウザの最高記録を1件掲載します。',"Posting ends the run. Only your best score in this browser is listed."));
  $('scoreBox').showModal()
 }
 $('publishScore').onclick=async()=>{
  const run=session,n=wins,name=playerName,net=service;
  if(!n||run.sending||run.posted)return;
  run.sending=true;$('publishScore').disabled=true;
- $('publishNote').textContent='記録を照合中…';
+ $('publishNote').textContent=L('記録を照合中…',"Checking score…");
  try{
   const token=await run.ready;
   if(!token)throw Error();
@@ -538,40 +678,40 @@ $('publishScore').onclick=async()=>{
   if(!storage.put('scoreOwner',key))throw Error();
   const r=await api({action:'post',token,wins:n,name,service:net,player:key});
   if(!r.place)throw Error();
-  run.posted=true;run.message='自己記録　'+r.wins+'連勝 ／ 第'+r.place+'位'+(r.wins>n?'（以前の記録を維持）':'');
- }catch{run.message='登録できませんでした。通信・保存設定を確認してください。記録はシェアできます。'}
+  run.posted=true;run.message=L('自己記録　',"Best — ")+r.wins+L('連勝 ／ 第',wins===1?" win / Rank #":" wins / Rank #")+r.place+L('位',"")+(r.wins>n?L('（以前の記録を維持）'," (previous best kept)"):'');
+ }catch{run.message=L('登録できませんでした。通信・保存設定を確認してください。記録はシェアできます。',"Cannot post. Check your connection and storage. You can still share.")}
  finally{
   run.sending=false;
   if(run===session&&endless){
    $('publishNote').textContent=run.message;$('publishScore').disabled=false;$('publishScore').hidden=run.posted;
-   if(run.posted){$('continue').textContent='メインメニューへ';$('leave').textContent='記録・シェア'}
+   if(run.posted){$('continue').textContent=L('メインメニューへ',"Main menu");$('leave').textContent=L('記録・シェア',"Score & share")}
   }
  }
 };
 $('endRun').onclick=()=>{$('scoreBox').close();menu()};
 async function rankings(){
- const box=$('rankRows');box.textContent='読み込み中…';$('localBest').textContent='この端末の最高記録　'+best+'連勝';
+ const box=$('rankRows');box.textContent=L('読み込み中…',"Loading…");$('localBest').textContent=L('この端末の最高記録　',"Best on this device — ")+best+L('連勝',best===1?" win":" wins");
  $('withdraw').hidden=!storage.get('scoreOwner');
  if(!$('rankBox').open)$('rankBox').showModal();
  try{
-  const {rows}=await api();box.textContent=rows.length?'':'まだ登録がありません。';
+  const {rows}=await api();box.textContent=rows.length?'':L('まだ登録がありません。',"No scores yet.");
   let place=0;
   rows.forEach((r,i)=>{
    if(!i||r.wins!==rows[i-1].wins)place=i+1;
    const entry=document.createElement('div');
-   for(const part of [place+'位',r.name,r.service,r.wins+'連勝']){const cell=document.createElement('span');cell.textContent=part;entry.append(cell)}
+   for(const part of [place+L('位',""),r.name,english&&r.service==='任意名'?'Nickname':r.service,r.wins+L('連勝',wins===1?" win":" wins")]){const cell=document.createElement('span');cell.textContent=part;entry.append(cell)}
    box.append(entry)
   })
- }catch{box.textContent='ランキングに接続できません。通信環境をご確認ください。'}
+ }catch{box.textContent=L('ランキングに接続できません。通信環境をご確認ください。',"Cannot reach the leaderboard. Check your connection.")}
 }
 $('leader').onclick=$('viewRank').onclick=$('refreshRank').onclick=rankings;
 $('withdraw').onclick=async()=>{
- if(!confirm('このブラウザから公開した記録を取り下げますか？'))return;
+ if(!confirm(L('このブラウザから公開した記録を取り下げますか？',"Remove the score posted from this browser?")))return;
  try{await api({action:'remove',player:storage.get('scoreOwner')});storage.put('scoreOwner','');await rankings()}
- catch{$('rankRows').textContent='取り下げに失敗しました。'}
+ catch{$('rankRows').textContent=L('取り下げに失敗しました。',"Could not remove score.")}
 };
 function share(score){
- $('cardPreview').hidden=true;cardScore=score;post='B2F -地下二階の招待状-\n'+(score===null?'黒箱を開けるのは、自分か、相手か。':playerName+'　無限回廊で'+score+'連勝！\nこの記録、超えられる？')+'\n'+publicGame+'\n#B2F #Possibilitygames\n#ここ何処やねん可能性事案';
+ $('cardPreview').hidden=true;cardScore=score;post=L('B2F -地下二階の招待状-\n',"B2F – Invitation to the Second Basement\n")+(score===null?L('黒箱を開けるのは、自分か、相手か。',"Open the box or pass it on?"):playerName+L('　無限回廊で'," · Endless streak — ")+score+L('連勝！\nこの記録、超えられる？',"!\nCan you beat that?"))+'\n'+publicGame+'\n#B2F #Possibilitygames\n#ここ何処やねん可能性事案';
  $('shareText').textContent=post;$('shareNote').textContent='';
  $('xLink').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(post);
  $('thLink').href='https://www.threads.com/intent/post?text='+encodeURIComponent(post);
@@ -580,7 +720,7 @@ function share(score){
 $('shareHome').onclick=()=>share(null);$('shareRun').onclick=()=>share(wins);
 for(const id of ['xLink','thLink'])$(id).onclick=()=>track('b2f_share',{method:id});
 $('nativeShare').onclick=async()=>{try{await navigator.share({text:post});track('b2f_share',{method:'native'})}catch{}};
-$('copyPost').onclick=async()=>{try{await navigator.clipboard.writeText(post);$('shareNote').textContent='コピーしました';track('b2f_share',{method:'copy'})}catch{$('shareNote').textContent='上の文章を長押しでコピーしてください。'}};
+$('copyPost').onclick=async()=>{try{await navigator.clipboard.writeText(post);$('shareNote').textContent=L('コピーしました',"Copied");track('b2f_share',{method:'copy'})}catch{$('shareNote').textContent=L('上の文章を長押しでコピーしてください。',"Press and hold to copy the text above.")}};
 $('getCard').onclick=async()=>{
  try{
  const c=document.createElement('canvas');c.width=1080;c.height=1920;const ctx=c.getContext('2d'),pic=new Image();pic.src='room.png';await pic.decode();
@@ -589,12 +729,12 @@ $('getCard').onclick=async()=>{
  ctx.textAlign='center';
  function line(text,y,font,color='#f7e2ba',x=540,width=940){ctx.font=font;ctx.fillStyle=color;ctx.fillText(text,x,y,width)}
  for(let i=0;i<3;i++)line('B2F'[i],1020,'900 270px sans-serif',i===1?'#f00':'#efd4a2',340+200*i);
- line('－ 地下二階の招待状 －',1120,'bold 57px serif');
- if(cardScore!==null){line('無 限 回 廊',1280,'54px serif');line(cardScore+' 連勝',1500,'bold 180px serif');line(playerName,1630,'bold 66px sans-serif')}
- else line('その箱、誰に開けさせる？',1430,'bold 60px serif');
+ line(L('－ 地下二階の招待状 －',"Invitation to the Second Basement"),1120,'bold 57px serif');
+ if(cardScore!==null){line(L('無 限 回 廊',"ENDLESS"),1280,'54px serif');line(cardScore+L(' 連勝',cardScore===1?" win":" wins"),1500,'bold 180px serif');line(playerName,1630,'bold 66px sans-serif')}
+ else line(L('その箱、誰に開けさせる？',"Who opens the box?"),1430,'bold 60px serif');
  line('#B2F   #Possibilitygames',1770,'42px sans-serif','#c5ab85');
  const link=$('saveCard');link.href=$('cardImage').src=c.toDataURL();$('cardPreview').hidden=false;$('cardPreview').scrollIntoView({block:'nearest'});track('b2f_share',{method:'card'})
- }catch{$('shareNote').textContent='画像を保存できませんでした。'}
+ }catch{$('shareNote').textContent=L('画像を保存できませんでした。',"Could not save image.")}
 };
 
 menu();
