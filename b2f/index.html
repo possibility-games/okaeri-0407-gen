@@ -69,7 +69,7 @@
 <label>キャラクターの声<input type="range" id="voiceVol" min="0" max="100" value="90"></label><label><input type="checkbox" id="captions" checked> セリフ字幕</label><label>効果音<input type="range" id="fxVol" min="0" max="100" value="74"></label>
 <label><span>BGM <output id="bgmLevel" for="bgmVol">0 dB</output></span><input type="range" aria-label="BGM" id="bgmVol" min="-45" max="0" value="0"></label>
 <label>雑踏・環境音<input type="range" id="ambVol" min="0" max="100" value="22"></label>
-</dialog><audio id="bgm" preload="metadata" src="B2F.mp3" loop></audio><script src="mixer.js?v=20"></script><script src="voices.js?v=25"></script><script>const specials=[
+</dialog><audio id="bgm" preload="metadata" src="B2F.mp3" loop></audio><script src="mixer.js?v=29"></script><script src="voices.js?v=25"></script><script>const specials=[
  ['死神','HPを半分にする（切り捨て、最低1）'],
  ['天使','両者のHPを2回復'],
  ['毒蛇','次の自分の手番開始時に1ダメージ。2回分'],
@@ -83,6 +83,7 @@
  ['夢を喰らうバク','次の箱を喰らい、効果を無効化。最後の箱なら何も起きない']
 ];
 const BAKU=14;
+const revealSounds=['meal','report','blast','blade',"reaper","seraph","viper","abyss","swarm","shackle","pulse","cerberus","oracle","porcelain",'baku'];
 let slot=4;
 function specialMove(g,p,card){
  const turn=g.turn,old=[...g.hp],other=1-p,scale=g.boost?2:1;
@@ -311,17 +312,17 @@ function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intr
  const opener=player[p]+'の分身', target=player[r.target]+'の分身';
  let detail=r.note;
  if(g.winner===null&&g.turn===r.turn)detail+=' '+player[r.turn]+'がもう一手！';
- reveal={card:r.card,p,person:opener,detail};log(opener+'：「'+N[r.card]+'」 '+detail);play('case');render();
+ reveal={card:r.card,p,person:opener,detail};log(opener+'：「'+N[r.card]+'」 '+detail);play('case',r.card>=4&&r.card<BAKU ? .72:1);render();
  timer=setTimeout(()=>{phase='reveal';cardView='face';const pan=p ? .23 : -.23;
- play(['meal','report','blast','blade','baku'][r.card]||([5,10].includes(r.card)?'heal':[11,BAKU].includes(r.card)?'baku':'mirror'),1,r.card===1||r.card===2 ? .82 : .06,pan);render();
+ play(revealSounds[r.card],1,r.card===1||r.card===2 ? .82 : .06,pan);render();
  timer=setTimeout(()=>{phase='settled';
  if(g.winner!==null)track('b2f_battle',{opponent:stage,result:['win','loss','draw'][g.winner]});
  if(endless&&g.winner===0)advanceRun();
  if(!free&&stage===3&&g.winner===0)saveClear();
  if(!free&&g.winner===1)losses++;
  else if(g.winner===0)losses=0;
- recordCard(r.card,player[p]);if(r.ghost!==null)recordCard(r.ghost,'喰われた',true);render();combat();if(r.delta<0)play('strike',r.card===3 ? .88 : .48,0,r.target ? .4 : -.4);
- if(r.delta>0)play('heal',.64);
+ recordCard(r.card,player[p]);if(r.ghost!==null)recordCard(r.ghost,'喰われた',true);render();combat();if(r.delta<0)play('strike',r.card===3 ? .88 : r.card>=4 ? .24 : .48,0,r.target ? .4 : -.4);
+ if(r.delta>0&&r.card===0)play('heal',.64);
  if(g.winner!==null)play('end',.86,.64);
  const outcome=g.winner;timer=setTimeout(()=>{if(outcome!==2)Lines.result(r,outcome,g.hp[1],before[1]);timer=setTimeout(()=>{$('continue').disabled=false},free?520:outcome===0&&stage===0?4800:outcome===0&&stage===3?4050:520)},520);
  $('continue').disabled=true;
