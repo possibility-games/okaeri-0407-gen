@@ -225,3 +225,11 @@ h1{display:flex;align-items:center;gap:8px;margin:4px 0 0}
  #board:not(.lobby)[data-phase=settled] #deckBack{top:82%;transform:scale(.92)}
  #board:not(.lobby)[data-side="1"] #deckBack{transform:translateY(-3vh) scale(.8)}
 }
+#newGame{padding:10px 12px;min-height:40px;font:14px serif;letter-spacing:.08em;background:#110c08de;color:#efd7b5}
+#resetGame h2{font:600 21px serif;margin:0 0 14px;color:#ffdfaa}
+#resetGame p{font:14px/1.8 system-ui;margin-bottom:20px}
+#resetGame footer{gap:8px;flex-wrap:wrap}
+#resetGame button{flex:1 0 auto;min-height:44px;padding:9px;font-size:14px}
+#confirmReset{background:#60221a;border-color:#dc8b73;color:#fff1e4}
+#resetError{color:#ffb59c}
+@media(max-width:360px){#newGame{padding:8px;font-size:12px}}

@@ -1,6 +1,6 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="異なる分身を操る四人との勝ち抜き戦。最後の相手は地下二階の支配人。"><title>B2F-地下二階の招待状-</title><link rel="stylesheet" href="room.css?v=26"><body>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="異なる分身を操る四人との勝ち抜き戦。最後の相手は地下二階の支配人。"><title>B2F-地下二階の招待状-</title><link rel="stylesheet" href="room.css?v=27"><body>
 <main id="board" class="lobby"><div id="room"><img id="opponent" src="guest0.png" alt=""><video id="movie" hidden muted loop playsinline disablepictureinpicture preload="none" poster="room.png" src="dealer.mp4?v=14"></video></div>
-<header><div><button id="path" onclick="lineup.showModal()">第1戦 / 全4戦</button><h1><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h1></div><div class="controls"><button onclick="mixBox.showModal()" aria-label="音量設定">音量</button><button onclick="guide.showModal()">遊び方  ☰</button></div></header>
+<header><div><button id="newGame" aria-haspopup="dialog">新しく遊ぶ</button><button id="path" onclick="lineup.showModal()">第1戦 / 全4戦</button><h1><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h1></div><div class="controls"><button onclick="mixBox.showModal()" aria-label="音量設定">音量</button><button onclick="guide.showModal()">遊び方  ☰</button></div></header>
 <section class="scores" id="scores"><div class="score fighter guest" id="s0"><div class="fighter-label">あなたの分身<small id="life0">具現化</small></div><div class="fighter-hp"><span>HP <strong id="you">6</strong></span><span class="delta" id="d0"></span></div><div class="life-track" aria-hidden="true"><i id="bar0"></i></div></div><div class="score fighter house" id="s1"><div class="fighter-label"><span id="enemy"></span><small id="life1">具現化</small></div><div class="fighter-hp"><span>HP <strong id="dealer">6</strong></span><span class="delta" id="d1"></span></div><div class="life-track" aria-hidden="true"><i id="bar1"></i></div></div></section>
 <div id="duel" aria-hidden="true"><div id="a0" class="spirit"><div></div></div><div id="a1" class="spirit"><div></div></div></div>
 <button id="supply" onclick="stockroom.showModal()" aria-label="未開封の箱の内訳"><span>未開封 <b id="total"></b></span><span id="remaining"></span></button>
@@ -19,6 +19,12 @@
 <div id="fighters" hidden></div></div>
 <div id="soon">Coming soon...</div>
 </section></main>
+<dialog id="resetGame" aria-labelledby="resetTitle" aria-describedby="resetNote">
+<h2 id="resetTitle">新しく遊びますか？</h2>
+<p id="resetNote"></p>
+<p id="resetError" role="alert" hidden>クリア記録を削除できませんでした。ブラウザの保存設定を確認してください。</p>
+<footer><button id="cancelReset" autofocus>キャンセル</button><button id="confirmReset">第1戦から始める</button></footer>
+</dialog>
 <dialog id="ending" aria-label="エンディング">
  <div id="dawn"></div>
  <section id="epilogue">
@@ -192,6 +198,7 @@ function artPath(n){return n+(['guest1','letter','dawn'].includes(n)?'.webp':'.p
 function start(level=0, streak=0,lobby=false){
  $('board').classList.toggle('lobby',lobby);
  $('mainMenu').hidden=!lobby;
+ $('newGame').hidden=!lobby;
  $('restart').hidden=lobby;
  $('path').hidden=lobby;
  $('path').disabled=free;
@@ -340,5 +347,25 @@ foes.forEach(([,name,,hp],i)=>{
  $('fighters').append(btn);
 });
 $('seat').onclick=()=>{unlock();free=false;start()};
+$('newGame').onclick=()=>{
+ readClear();
+ $('resetError').hidden=true;
+ $('resetNote').textContent=cleared
+  ?'このブラウザのB2Fのクリア記録を消して、虎鉄戦から始めます。自由対戦は再クリアまで選べません。この操作は取り消せません。'
+  :'まだクリア記録はありません。虎鉄戦から勝ち抜き戦を始めます。';
+ $('confirmReset').textContent=cleared?'記録を消して始める':'第1戦から始める';
+ $('resetGame').showModal();
+};
+$('cancelReset').onclick=()=>$('resetGame').close();
+$('confirmReset').onclick=()=>{
+ if(cleared&&!temporary){
+  try{localStorage.removeItem(clearKey)}
+  catch{$('resetError').hidden=false;return}
+ }
+ cleared=false;temporary=false;
+ $('fighters').hidden=true;
+ $('resetGame').close();
+ $('seat').onclick();
+};
 menu();
 </script></html>
