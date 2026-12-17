@@ -134,8 +134,11 @@ html[lang=en] .archive small{white-space:nowrap}
 #view .specialScene407{width:min(95vw,1000px);max-height:84dvh;overflow:auto;overscroll-behavior:contain;background:#030708;box-shadow:0 0 28px #000;display:flex;flex-direction:column;align-items:center;padding:14px 12px}
 .specialArt{width:min(100%,72vh);position:relative;overflow:hidden;line-height:0}
 .specialArt img{display:block;width:100%;aspect-ratio:1672/941;object-fit:contain}
-.scan407{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0008 2px 3px);opacity:.3;animation:signal407 7s infinite}
-@keyframes signal407{0%,19%,24%,68%,73%,100%{opacity:.30}21%,70%{opacity:.62}}
+.monitor407{isolation:isolate}
+.monitorNoise407{display:block;position:absolute;z-index:2;top:0;left:0;width:100%;height:100%;pointer-events:none;opacity:.93;image-rendering:pixelated}
+.scan407{position:absolute;z-index:3;top:0;right:0;bottom:0;left:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 2px,rgba(0,0,0,.65) 2px,rgba(0,0,0,.65) 4px);opacity:.55}
+.monitor407 .rec407,.monitor407 #specialClock407{z-index:4}
+
 .rec407,#specialClock407{position:absolute;top:6%;font:12px monospace;line-height:1.3;color:#edf3ed;text-shadow:0 1px 3px black}.rec407{left:5%;color:#f05b50}#specialClock407{right:5%}
 .specialCopy407{width:min(100%,680px);padding:14px 6px 8px}
 #specialStory407{white-space:pre-line;line-height:1.75;font-size:clamp(16px,2vw,22px);margin:12px auto 18px;text-wrap:balance}
@@ -260,6 +263,31 @@ function specialNoise407(d,vol,freq,pan=0,delay=0){
  activeClips.push(s);s.start(ac.currentTime+delay);
  }catch{}
 }
+// Real pixel noise, independent of CSS filter/blend support in mobile Safari.
+function drawMonitorNoise407(){
+ const canvas=$('monitorNoise407');
+ if(!canvas||document.hidden)return;
+ const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced&&canvas._painted407)return;
+ try{
+  const c=canvas.getContext('2d');
+  if(!c)return;
+  const w=canvas.width,h=canvas.height;
+  const frame=canvas._frame407||(canvas._frame407=c.createImageData(w,h));
+  const d=frame.data;
+  for(let y=0;y<h;y++){
+   const band=(Math.floor(specialTick/8)%13===Math.floor(y/18));
+   for(let x=0;x<w;x++){
+    const p=(y*w+x)*4;
+    const value=Math.random()<.5?0:255;
+    d[p]=d[p+1]=d[p+2]=value;
+    d[p+3]=42+Math.floor(Math.random()*52)+(band?18:0);
+   }
+  }
+  c.putImageData(frame,0,0);
+  canvas._painted407=true;
+ }catch(e){/* Scanlines remain visible if canvas is unavailable. */}
+}
 function specialFX(k){
  if(k==='music')chip407();
  if(k==='meow')playCat407();
@@ -282,7 +310,7 @@ function specialDraw(){
  eng=specialOpen?'The lock clicked.\nThe man held the door and shook his head.':'I ended the call.\n…The monitor stayed on. His voice continued through the door.';
  }
  const monitor=pic==='man'||pic==='man-up';
- let body=pic?'<div class="specialArt'+(monitor?' monitor407':'')+'"><img alt="'+L(ja,enTitle)+'" src="'+specialAssets+pic+'.webp">'+(monitor?'<div class="scan407"></div><div class="rec407">● REC</div><span id="specialClock407">17:34:00</span>':'')+'</div>':'';
+ let body=pic?'<div class="specialArt'+(monitor?' monitor407':'')+'"><img alt="'+L(ja,enTitle)+'" src="'+specialAssets+pic+'.webp">'+(monitor?'<canvas class="monitorNoise407" id="monitorNoise407" width="384" height="216" aria-hidden="true"></canvas><div class="scan407"></div><div class="rec407">● REC</div><span id="specialClock407">17:34:00</span>':'')+'</div>':'';
  let more='';
  if(k==='shutdown')more='<pre class="terminal407">'+L('> RETURN_HOME.EXE\n> オペレーター：NEKO\n> 怪異を休憩室へ戻しています…\n> 407号室を初期化中…\n> RESTART READY','> RETURN_HOME.EXE\n> OPERATOR: NEKO\n> Returning creatures to the break room…\n> Resetting Room 407…\n> RESTART READY')+'</pre>';
  if(k==='credits')more='<pre class="terminal407">'+L('POSSIBILITY GAMES / STAFF ROLL\n帰宅管理　猫\n怪異出演　休憩中の皆さん\n操作補助　僕（無給）\nTHANK YOU FOR PLAYING','POSSIBILITY GAMES / STAFF ROLL\nHomecoming operator: CAT\nCreature cast: Everyone on break\nAssistant: Me (unpaid)\nTHANK YOU FOR PLAYING')+'</pre>';
@@ -290,7 +318,7 @@ function specialDraw(){
  const nav=final?share407(id)+button(L('もう一度','Replay'),'end('+id+',&quot;&quot;,true)'.replaceAll('&quot;','"'))+button(L('結末の記録','Endings'),'records()'):id===11&&specialPage===3?button(L('解錠する','Unlock'),'specialChoice(true)')+' '+button(L('見送る','Turn away'),'specialChoice(false)'):button(id===10&&specialPage===0?L('解錠する','Unlock'):id===10&&specialPage===2?L('中に入る','Enter'):id===11&&specialPage===0?L('モニターを見る','View monitor'):L('次へ','Next'),'specialNext()');
  v.innerHTML='<section class="specialScene407">'+body+'<div class="specialCopy407"><div class="tag">'+L(ja,enTitle)+(final?' / 12':'')+'</div><p id="specialStory407"></p>'+more+'<div class="specialNav407">'+nav+' '+back()+'</div></div></section>';
  $('specialStory407').textContent=L(jp,eng);
- if(monitor)$('specialClock407').textContent='17:34:'+String(specialSeconds%60).padStart(2,'0');
+ if(monitor){$('specialClock407').textContent='17:34:'+String(specialSeconds%60).padStart(2,'0');drawMonitorNoise407()}
  specialFX(k);syncMusic();
 }
 
@@ -643,7 +671,7 @@ else if(k===9)$('roster').insertAdjacentHTML('afterend',L('<button class="mother
 if(verify&&n<=3&&!(k>=6&&k<=11))$('roster').insertAdjacentHTML('afterend',L('<button class="checkNow" onclick="inspectVisitor()">照合する　','<button class="checkNow" onclick="inspectVisitor()">Verify · ')+asked.filter(Boolean).length+' / 3</button>')
 run=true;tick(0)}
 function tick(dt){if(!run)return;remaining-=dt;$('fill').style.transform='scaleX('+Math.max(0,remaining/duration)+')';if(remaining<=0)decide(false)}
-setInterval(()=>{if(!document.hidden){tick(100);if(run)seconds+=.1;$('clock').textContent=lastPending&&verify&&clockTaps>=4?'17:34:00':new Date((85620+seconds)*1000).toISOString().slice(11,19);if(specialId===11){specialTick++;if(specialTick%10===0)specialSeconds++;const c=$('specialClock407');if(c)c.textContent='17:34:'+String(specialSeconds%60).padStart(2,'0')}}},100)
+setInterval(()=>{if(!document.hidden){tick(100);if(run)seconds+=.1;$('clock').textContent=lastPending&&verify&&clockTaps>=4?'17:34:00':new Date((85620+seconds)*1000).toISOString().slice(11,19);if(specialId===11){specialTick++;drawMonitorNoise407();if(specialTick%10===0)specialSeconds++;const c=$('specialClock407');if(c)c.textContent='17:34:'+String(specialSeconds%60).padStart(2,'0')}}},100)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)silence();if(document.hidden&&run)guide(true);syncMusic()})
 
 function decide(open){
