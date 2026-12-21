@@ -33,10 +33,6 @@ const extension=window.QuokkaOutskirts;
 const rankings=rankBoard($);let rankReturn='menu';
 const params=new URLSearchParams(location.search), quietStroll=params.get('stroll')!=='before', expanding=params.get('outskirts')!=='before', weighted=!params.has('compare'), spring=weighted&&params.get('body')!=='before', wildlife=params.get('wildlife')!=='before', characterPolish=wildlife&&params.get('characters')!=='before';
 $('game').dataset.motionVersion=weighted?'new':'original';
-const comparison=new URL(location.href);
-if(spring)comparison.searchParams.set('body','before');else{comparison.searchParams.delete('body');comparison.searchParams.delete('compare');}
-$('compare-motion').href=comparison.pathname+comparison.search;
-$('compare-motion').textContent=spring?'前の動きに切り替え':'新しい動きに切り替え';
 $('motion-label').textContent=spring?'新モデルを読み込み中…':weighted?'比較中 · 前の足運び':'比較中 · 初期の顔と足運び';
 $('game').dataset.bodyMotion=spring?'spring':'previous';
 let renderer, fallback=params.has('lite');
