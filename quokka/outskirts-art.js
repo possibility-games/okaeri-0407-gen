@@ -20,6 +20,18 @@ export function outskirtsArt(scene,lite,data){
  const rocks=['#798176','#8b8578','#807568','#aaa89a'].map(c=>mat(c));
  const woods=['#69513d','#705a42'].map(c=>mat(c));
  const leaves=['#516846','#445c43','#436044','#627957'].map(c=>mat(c));
+ if(!lite){
+  for(const m of rocks){
+   m.map=m.bumpMap=scene.userData.rockMap;m.bumpScale=.076;
+  }
+  const v=stone.attributes.position;
+  for(let j=0;j<v.count;j++){
+   const x=v.getX(j),y=v.getY(j),z=v.getZ(j),r=.97+.15*Math.sin(7*x+3*y+z)*Math.cos(6*z-x);
+   v.setXYZ(j,(x+.15*y)*r,y*r,z*r);
+  }
+  stone.computeVertexNormals();
+  for(const m of woods){m.map=scene.userData.barkMap;m.color.multiplyScalar(1.25);}
+ }
  const plank=(x,y,z,a,b,c,m=woods[0])=>mesh(root,box,m,x,y,z,a,b,c);
  const sign=(x,z,name,yaw,color)=>{
   const y=Y(x,z);for(const s of [-1,1])plank(x+s*.38*Math.cos(yaw),y+.63,z-s*.38*Math.sin(yaw),.09,1.23,.10);
@@ -42,9 +54,10 @@ export function outskirtsArt(scene,lite,data){
  const billboard=(map,x,y,z,w,h)=>{
   const o=new T.Sprite(coastMats[map]);o.userData.groveCard=true;o.position.set(x,y,z);o.scale.set(w,h,1);root.add(o);return o;
  };
- const barkMat=mat('#ffffff',{vertexColors:true});
+ const barkMat=mat('#ffffff',{vertexColors:true,map:scene.userData.barkMap||null});
  for(let i=0;i<(lite?29:48);i++){
   const west=i%2===0,x=west?-31.8+rnd()*10.1:-12+rnd()*27,z=west?-8+rnd()*31:-33+rnd()*11;
+  if(west&&((Math.abs(x+27)<2&&Math.abs(z-1)<4)||(x<-28.4&&Math.abs(z-15)<2.5)))continue;
   if(data.path(x,z)<(west?2.65:1.9)||data.inCoast(x,z)||(west&&z>3.7&&z<12.1&&x<-27)||(z<-30&&x>-2&&x<10))continue;
   const y=Y(x,z),h=2.7+rnd()*3.70,a=rnd()*Math.PI*2,dx=Math.cos(a)*.47,dz=Math.sin(a)*.47;
   const bend=new T.CatmullRomCurve3([new T.Vector3(x,y-.06,z),new T.Vector3(x+dx*.36,y+h*.46,z+dz*.09),new T.Vector3(x+dx,y+h*.86,z+dz)]);
@@ -90,6 +103,7 @@ export function outskirtsArt(scene,lite,data){
   if(footprints.some(([a,b])=>Math.hypot(a-x,b-z)<(lite?2.8:2.06)))continue;
   footprints.push([x,z]);
   const h=2.95+borderRandom()*3.28,lean=(borderRandom()-.5)*.42;
+  if((x<-26&&Math.abs(z-15)<2.8)||(Math.abs(x+27)<2.3&&Math.abs(z-1)<4.25)){if(i%3===0){borderRandom();borderRandom()}continue;}
   borderForms.push([x,y,z,h,lean,i]);
   billboard(i%2,x+lean*.6,y+h*.80,z,h*.68,h*.53);
   if(!lite||i%2===0)billboard((i+1)%2,x-lean*.65-.3,y+h*.69,z+.19,h*.58,h*.45);
@@ -112,13 +126,14 @@ export function outskirtsArt(scene,lite,data){
  }
  const roadGeo=new T.BufferGeometry();roadGeo.setAttribute('position',new T.Float32BufferAttribute(roadV,3));roadGeo.setIndex(roadI);roadGeo.computeVertexNormals();
  mesh(root,roadGeo,mat('#9b8c71',{side:T.DoubleSide}));
- addVillageArt(root,lite,data,roadPath);
+ const village=addVillageArt(root,lite,data,roadPath);
  buildVillageVerges(root,lite,data,roadPath,coastMats.slice(2));
  const villagers=villagePeople(root,lite,roadPath);
  // Same world-space shader as the wading area: no material jump at the offshore join.
  const oceanStart=-45.75,oceanStep=14;
  const seaMaterial=lite?new T.MeshBasicMaterial({side:T.DoubleSide,fog:false}):scene.userData.coastWaterMaterial;
  const tile=new T.PlaneGeometry(oceanStep+.015,14.015,lite?3:1,lite?2:1);
+ tile.setAttribute('floor25',new T.Float32BufferAttribute(new Float32Array(tile.attributes.position.count).fill(.8),1));tile.setAttribute('rim24',new T.Float32BufferAttribute(new Float32Array(tile.attributes.position.count),1));
  tile.setAttribute('shallow',new T.Float32BufferAttribute(new Float32Array(tile.attributes.position.count),1));
  for(let i=0;i<8;i++)for(let j=-5;j<=5;j++){
   const o=mesh(root,tile,seaMaterial,oceanStart-(i+.5)*oceanStep,-.188,j*14);
@@ -162,9 +177,10 @@ export function outskirtsArt(scene,lite,data){
   }
  }
  const dusk=new T.Color('#ad785f'),navy=new T.Color('#23344a');
- return {root,update(show,t,sunset,night,camera,player){
+ return {root,roadPath,update(show,t,sunset,night,camera,player){
 
   root.visible=show;if(!show)return;
+  village.userData.lamps(sunset,night);
   views.update(sunset,night);forest.update(sunset,night);buildings.visible=!views.city.ready;
   villagers.update(t,night,!!player&&player.y<-21);
   if(camera&&player){

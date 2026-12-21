@@ -94,13 +94,13 @@ export function setupSkyWeather(scene,lite){
   if(dome){dome.position.copy(camera.position);dome.renderOrder=-100;}
   root.position.copy(camera.position);root.updateMatrixWorld();
   for(const [o,az,alt,a] of [[sunDay,-.34,.26,dayWeight],[sunLow,-1.47,.048,duskWeight],[moon,-.23,.28,n]]){
-   o.position.copy(direction(az,alt));o.visible=a>.007;o.material.opacity=a;
+   o.position.copy(direction(az,alt));o.visible=a>.007;o.material.opacity=a*(1-.94*(scene.userData.cover25||0));
   }
   for(const {az,elev,a,sprites,i} of clouds){
    const p=direction(az+Math.sin(time*.035+i)*.035+time*.0010,elev+Math.sin(i+time*.052)*.013,80);
    [dayWeight,duskWeight,n].forEach((weight,j)=>{
     const o=sprites[j];o.position.copy(p);o.visible=weight>.008;
-    o.material.opacity=clamp(a*weight*(j===2?.85:1));
+    o.material.opacity=clamp((a+.32*(scene.userData.cover25||0))*weight*(j===2?.85:1));
    });
   }
   root.updateMatrixWorld(true);

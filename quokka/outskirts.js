@@ -32,6 +32,7 @@ function extraGround(x,z,current){
   const tide=smooth(shore(z)-1.6,shore(z)+3.3,x);
   soil=lerp(-.65,soil,tide);
  }
+ if(x<-29.7&&Math.abs(z-15)<2.43){const bay=(1-smooth(-32.3,-29.7,x))*(1-smooth(.52,2.43,Math.abs(z-15)));soil=lerp(soil,Math.min(soil,-.26+.08*Math.sin((z-15)*.77)**2),bay)}
  return soil;
 }
 const path=(x,z)=>Math.min(project(x,z,coast),project(x,z,city));

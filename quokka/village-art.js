@@ -80,6 +80,20 @@ export function addVillageArt(parent,lite,data,roadPath){
   block(0,.104,F+.025,w*.98,.065,.047,tint(stone,1.14));
   if(i%3===0){block(-L*.50,R-.084,-F*.36,.15,.53,.16,'#907865');block(-L*.5,R+.18,-F*.36,.20,.06,.20,'#6d5d50');}
   const panel=(x,y,w,h,c,n=.013)=>quad([x-w/2,y-h/2,F+n],[x+w/2,y-h/2,F+n],[x+w/2,y+h/2,F+n],[x-w/2,y+h/2,F+n],c);
+  if(!lite){
+   for(let j=1;j<11;j++){
+    const v=h*j/11,shade=tint(wall,(j%3===1?.74:.81));
+    panel((portalL-L)*.5,v,portalL+L,.008,shade,.006);
+    panel((portalR+L)*.5,v,L-portalR,.008,shade,.006);
+    if(v>portalT)panel(dx,v,portalR-portalL,.008,shade,.006);
+   }
+   for(const s of [-1,1]){
+    block(-dx+s*(w*.119+.061),h*.62,F+.026,.062,h*.365,.027,'#5f725f');
+    block(s*(L-.028),h*.48,F+.041,.042,h*.95,.038,tint(cream,.91));
+   }
+   block(dx,portalT+.023,F+.086,dw*1.35,.054,.21,tint(roof,.84));
+   block(0,h*1.065,F+.024,.148,.055,.03,'#655141');
+  }
   panel(dx,dy,dw+.053,dh+.041,cream);
   panel(dx,dy,dw,dh,wood,.022);
   panel(dx,dy-.088,dw*.75,dh*.24,'#594a40',.033);
@@ -118,6 +132,28 @@ export function addVillageArt(parent,lite,data,roadPath){
   add('village-hedge');
  }
  const lots=villageLots(data,roadPath);
+ // Four recessed panes per cottage. One shared draw call, no point lights.
+ const panes=[],colors=[];
+ for(const {x,z,w,h,d,yaw,i} of lots){
+  const {x:sx,y:sy,z:sz}=villageHouseScale;
+  const wx=(i%2?1:-1)*w*.235,wy=h*.62,ww=w*.238,wh=h*.30;
+  const cs=Math.cos(yaw),sn=Math.sin(yaw),cz=(d*.5+.030)*sz,y=Y(x,z);
+  for(const side of [-1,1])for(const top of [-1,1]){
+   const tone=new T.Color(top===1?'#ffe3a8':'#ffb66e').multiplyScalar(.86+.16*(i%4));
+   for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){
+    const u=(wx+side*(ww*.25+.004)+a*(ww*.25-.008))*sx;
+    const v=(wy+top*(wh*.25+.004)+b*(wh*.25-.008))*sy;
+    panes.push(x+u*cs+cz*sn,y+v,z-u*sn+cz*cs);colors.push(tone.r,tone.g,tone.b);
+   }
+  }
+ }
+ const glass=new T.BufferGeometry();
+ glass.setAttribute('position',new T.Float32BufferAttribute(panes,3));
+ glass.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+ glass.computeVertexNormals();
+ const glow=new T.Mesh(glass,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false,transparent:true,depthWrite:false}));
+ glow.name='cottage-windows';glow.visible=false;root.add(glow);
+ root.userData.lamps=(d,n)=>{glow.material.opacity=Math.min(1,.67*d+.96*n);glow.visible=glow.material.opacity>.03;};
  for(const {x,z,w,h,d,yaw:a,i,side:s} of lots){
   home(x,z,w,h,d,a,i);
   for(const k of (i%3===0?[-1,1]:[s])){

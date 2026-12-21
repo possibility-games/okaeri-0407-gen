@@ -96,3 +96,21 @@ button{font:inherit;color:var(--ink);appearance:none;border:1px solid #e4d4af69;
  .brand{font-size:9px;letter-spacing:.1em;min-width:75px}
  .brand span{letter-spacing:0;font-size:8px}
 }
+
+#climate:not([hidden]){display:flex;align-items:center;justify-content:center;gap:14px;margin:6px auto 16px;font-size:14px;color:#f4eedc}
+#forecast{border:1px solid #d0d6a590;border-radius:12px;background:#19382e;color:#fff8da;padding:9px 14px;font:inherit;font-size:16px}
+@media(max-height:430px){#climate:not([hidden]){margin:3px auto 7px}#paused .panel{max-height:95dvh;overflow:auto;padding:12px 20px}#paused h2{margin:3px auto;font-size:23px}}
+#studio{position:absolute;inset:0;background:#102820;z-index:100;isolation:isolate}
+#capture26{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}
+#studio nav,#studio fieldset{position:absolute;display:flex;align-items:center;justify-content:center;gap:9px;background:#10241ee8;border:1px solid #e1dab14d;border-radius:18px;left:50%;transform:translateX(-50%);padding:9px 12px;max-width:96vw;color:#fff3d5;box-sizing:border-box}
+#studio nav{top:max(9px,env(safe-area-inset-top));white-space:nowrap}
+#studio fieldset{bottom:max(10px,env(safe-area-inset-bottom));width:min(94vw,610px);margin:0;min-width:0;font-size:13px}
+#studio label{display:grid;gap:5px;flex:1;min-width:0}
+#studio input{width:100%;accent-color:#f7ca78;margin:0}
+#studio select{font:inherit;background:#274638;border:0;color:white;padding:4px;border-radius:6px}
+#studio button{font-size:14px;padding:9px 13px}
+#save26{background:#ffd58a;color:#183328}
+#studio.clean nav,#studio.clean fieldset{display:none}
+#open26{width:100%;margin:0 0 10px;background:#355d4d;border:1px solid #8eaa81}
+@media(max-height:455px){#paused .panel{max-height:calc(100dvh - 56px)}#paused .kicker{display:none}#open26{padding:7px;margin:0 0 5px}}
+#place26{position:absolute;left:50%;top:23%;transform:translateX(-50%);color:#fff9da;text-shadow:0 2px 5px #152821;font-size:clamp(15px,2.7vw,23px);pointer-events:none;letter-spacing:.12em;white-space:nowrap}
