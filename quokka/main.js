@@ -1,3 +1,4 @@
+import {woodland23} from './woodland23.js';
 import {adaptiveQuality} from './adaptive-quality.mjs';
 import {setupSkyWeather} from './sky-weather.js';
 import {outskirtsArt} from './outskirts-art.js';
@@ -31,7 +32,7 @@ const comparison=new URL(location.href);
 if(spring)comparison.searchParams.set('body','before');else{comparison.searchParams.delete('body');comparison.searchParams.delete('compare');}
 $('compare-motion').href=comparison.pathname+comparison.search;
 $('compare-motion').textContent=spring?'前の動きに切り替え':'新しい動きに切り替え';
-$('motion-label').textContent=spring?'改善版 · ぴょんっと足運び':weighted?'比較中 · 前の足運び':'比較中 · 初期の顔と足運び';
+$('motion-label').textContent=spring?'新モデルを読み込み中…':weighted?'比較中 · 前の足運び':'比較中 · 初期の顔と足運び';
 $('game').dataset.bodyMotion=spring?'spring':'previous';
 let renderer, fallback=params.has('lite');
 try{if(fallback)throw Error('Lite');renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false});}
@@ -439,7 +440,9 @@ flash=Math.max(0,flash-dt*4.6);$('flash').style.opacity=flash*.78;
   ambientAnimal.animate(near?{x:(lodge.x+ambient.x)/S+358,y:(lodge.z+ambient.z)/S+300,speed:ambient.pace,angle:0,state:'patrol'}:null,time,0,true);
   if(near){ambientAnimal.root.position.y=ambient.y;ambientAnimal.root.scale.setScalar(.88*(.62+.38*ambient.opacity));}
  }
- const ground=elevated??Y(pos.x,pos.y), move=Math.min(1,Math.hypot(velocity.x,velocity.y)), cycle=Math.sin(gait), step=Math.max(0,Math.sin(gait-.62)), snap=waitingShot||s.photoPose>0;
+ const nestDistance=Math.hypot(pos.x-X(Q.home.x),pos.y-Z(Q.home.y)-.15);
+ const nestHeight=.052*(1-T.MathUtils.smoothstep(nestDistance,.19,.93));
+ const ground=elevated??(Y(pos.x,pos.y)+nestHeight), move=Math.min(1,Math.hypot(velocity.x,velocity.y)), cycle=Math.sin(gait), step=Math.max(0,Math.sin(gait-.62)), snap=waitingShot||s.photoPose>0;
  const breathing=Math.sin(time*3.5)*.014;
  const meal=mealPose(s.mealKind,mealAge,move>.22||hopY>.02,rollOK);
  player.root.position.set(pos.x,ground+hopY+meal.roll*.35,pos.y);player.root.rotation.set(0,face,-1.22*meal.roll,'YXZ');
@@ -503,6 +506,7 @@ flash=Math.max(0,flash-dt*4.6);$('flash').style.opacity=flash*.78;
  splashes.tick(dt);$('game').dataset.ripples=splashes.active();$('game').dataset.waterAudio=inlet.ready()?'ready':'loading';$('game').dataset.waterSounds=inlet.count();
  const debug=$('game').dataset;debug.cameraWarning=aiming.danger?'yes':'no';debug.mealPose=meal.frame;player.head.rotation.x-=motion.pitch*.33*(1-motion.crawl)*(1-meal.roll);
  debug.coil=motion.coil.toFixed(2);debug.impact=motion.impact.toFixed(2);if(mode==='play'&&motion.coil>.30)debug.seenCoil='yes';if(mode==='play'&&motion.impact>.45)debug.seenImpact='yes';debug.paws=motion.planted;debug.frontPlanted=motion.frontPlanted;debug.bounce=motion.bounce.toFixed(2);debug.foreReach=motion.foreReach.toFixed(2);if(mode==='play'){if(motion.bounce>.37)debug.seenHop='yes';if(motion.frontPlanted>0&&direction>.18)debug.seenFrontTouch='yes';if(motion.planted>0&&motion.frontPlanted===0)debug.seenRearSupport='yes';}debug.stance=motion.crawl>.8?'crawl':hopY>.018?'air':'stand';
+ avatar.update({dt,time,move,gait,hopY,hopV,meal,kind:s.mealKind,mealAge,leanX,leanZ,crawl:motion.crawl,local});
  shadow.position.set(pos.x,ground+.04,pos.y);shadow.material.opacity=(Q.depth(s.x,s.y)>.005?.17:.82-pawEase*.42)-hopY*.51;shadow.scale.setScalar(1-hopY*.22);
  for(let i=0;i<tourists.length;i++){
   const t=tourists[i],o=s.campers[i],x=X(o.x),z=Z(o.y),yy=Y(x,z);
@@ -530,7 +534,7 @@ flash=Math.max(0,flash-dt*4.6);$('flash').style.opacity=flash*.78;
  Object.values(meals).forEach(m=>m.o.visible=false);
  s.foods.forEach((f,i)=>{const m=meals[f.kind]??meals.leaf,x=X(f.x),z=Z(f.y),yy=Y(x,z);m.o.visible=Q.available(s,f)&&f!==s.carry;m.o.position.set(x,Math.max(yy,Q.WATER)+.24+Math.sin(time*3+i)*.068,z);m.o.rotation.y=time*.88+i*2;m.ring.position.y=-.205-Math.sin(time*3+i)*.068;m.ring.visible=!f.bonus;if(f.moon){m.ring.material.opacity=.65+.22*Math.sin(time*4);m.ring.scale.setScalar(1.1+(1+Math.sin(time*4))*.19);}});
  for(const m of carries)m.o.visible=false;
- if(s.carry){const idx=Math.max(0,kinds.indexOf(s.carry.kind)),carry=carries[idx];carry.o.visible=true;carry.ring.visible=false;carry.o.scale.setScalar(.77);carry.o.position.copy(player.head.localToWorld(v.set(0,-.196,.405)));carry.o.rotation.y=face+player.head.rotation.y;}
+ if(s.carry){const idx=Math.max(0,kinds.indexOf(s.carry.kind)),carry=carries[idx];carry.o.visible=true;carry.ring.visible=false;carry.o.scale.setScalar(.77);carry.o.position.copy(avatar.point('mouth',player.head.localToWorld(v.set(0,-.196,.405))));carry.o.rotation.y=face+player.head.rotation.y;}
  const k=1-Math.exp(-dt*8.5);
  const onTrail=quietStroll&&mode==='play'&&walkClock&&!(local&&(local.under||windowView(local)))?trailCamera(s.x,s.y):0;
  const strollWanted=onTrail*(1-Math.max(inspectEase,upEase,pawEase,rollView));
@@ -541,9 +545,9 @@ flash=Math.max(0,flash-dt*4.6);$('flash').style.opacity=flash*.78;
  if(mode==='menu'){const initPose=3.8+Math.sin(time*.31)*.36;look.lerp(v.set(pos.x-.28,ground+.71,pos.y-.13),k);want.set(pos.x+Math.sin(initPose)*3.30,ground+1.7,pos.y+Math.cos(initPose)*3.30);}
  else{const off=T.MathUtils.lerp(local?.14:small.matches?.16:.52,.22,stroll),reach0=(local?local.under?1.95:Math.min(dist,3.65):dist)+(s.sprinting?.38:0),reach=T.MathUtils.lerp(reach0,Math.min(3.42,reach0),stroll);
  const pitchFollow=T.MathUtils.lerp(pitch,Math.max(.095,pitch-.255),stroll),h=reach*Math.sin(pitchFollow),d=reach*Math.cos(pitchFollow);
- const aim=v.set(pos.x-Math.sin(yaw)*.67+Math.cos(yaw)*off*.35,ground+.86-.30*stroll+hopY*.18,pos.y-Math.cos(yaw)*.67-Math.sin(yaw)*off*.35);
- if(inspectEase>.001)aim.lerp(player.head.localToWorld(new T.Vector3(0,-.010,.125)),inspectEase);
- if(pawEase>.001)aim.lerp(new T.Vector3(pos.x+Math.sin(face)*.31,ground+.32+hopY*.37,pos.y+Math.cos(face)*.31),pawEase);
+ const aim=v.set(pos.x-Math.sin(yaw)*.67+Math.cos(yaw)*off*.35,ground+.90-.24*stroll+hopY*.18,pos.y-Math.cos(yaw)*.67-Math.sin(yaw)*off*.35);
+ if(inspectEase>.001)aim.lerp(avatar.point('focus',player.head.localToWorld(new T.Vector3(0,-.010,.125))),inspectEase);
+ if(pawEase>.001)aim.lerp(new T.Vector3(pos.x+Math.sin(face)*.31,ground+.43+hopY*.37,pos.y+Math.cos(face)*.31),pawEase);
  if(upEase>.001)aim.lerp(new T.Vector3(pos.x-Math.sin(yaw)*1.55,ground+2.74+(pitch-.38)*1.18,pos.y-Math.cos(yaw)*1.55),upEase);
  if(local&&inspectEase<.01&&pawEase<.01&&upEase<.01){aim.y=ground+(local.under?.32:.60)+hopY*.60;if(local.under){aim.x=pos.x;aim.z=pos.y+(Math.cos(lodgeInputYaw)<0?.27:-.27);}else if(lodgeView==='window'){aim.x=pos.x+.14;aim.z=pos.y+.43;}}
  look.lerp(aim,k);
@@ -651,6 +655,7 @@ flash=Math.max(0,flash-dt*4.6);$('flash').style.opacity=flash*.78;
 }
 document.addEventListener('visibilitychange',()=>{last=0;});
 function frame(now){
+ avatar.select(economy);
  const elapsed=last?(now-last)/1000:0;last=now;const dt=Math.min(.12,elapsed);
  walkSeconds=addWalkTime(walkSeconds,elapsed,mode==='play'&&usesWalkClock(s),!document.hidden);
  if(mode==='play'&&!manualQuality&&!economy&&elapsed>.052){slow+=dt;if(slow>1.2){economy=true;$('quality').setAttribute('aria-pressed',true);resize();}}
@@ -659,4 +664,6 @@ function frame(now){
  if(mode!=='paused'){const steps=Math.max(1,Math.ceil(dt/.028));for(let i=0;i<steps;i++)tick(dt/steps);if(!fallback||now-lastPaint>=24){render(Math.min(.08,(now-lastPaint)/1000));lastPaint=now;track(now);}}if(!boot){boot=true;$('zero').disabled=$('day').disabled=$('normal').disabled=$('hard').disabled=$('explore').disabled=false;$('loading').textContent='';}requestAnimationFrame(frame);
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();$('loading').textContent='3D表示が中断されました。再読み込みしてください。';show('menu');$('normal').disabled=$('hard').disabled=true;});
+const avatar=woodland23(scene,player,fallback,spring,$('game').dataset,$('motion-label'));
+avatar.select(economy);
 menu();camera.position.set(pos.x-2,2,pos.y-3);look.set(pos.x,Y(pos.x,pos.y)+.7,pos.y);requestAnimationFrame(frame);

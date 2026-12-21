@@ -83,3 +83,16 @@ button{font:inherit;color:var(--ink);appearance:none;border:1px solid #e4d4af69;
 #food-arrow{white-space:normal}
 /* The den album must not intercept the expanded day HUD's target button. */
 #game[data-ranked-day="yes"] #album-den{top:calc(max(245px, env(safe-area-inset-top) + 233px))}
+/* Keep the face and paws unobstructed in observation modes. */
+#game:is([data-camera="inspect"],[data-camera="forepaw"]) :is(#food-arrow,#home-arrow,#food-pin,#feedback:not(.danger),#desktop){display:none}
+@media(max-height:500px) and (orientation:landscape){
+ #game #food-arrow,#game #home-arrow{top:124px;left:14px;transform:none;min-height:27px;max-width:30vw;font-size:11px}
+ #game #feedback{top:87px;left:14px;transform:none;max-width:32vw;font-size:11px}
+}
+@media(max-width:480px){
+ header{left:9px;right:9px;gap:4px}
+ .tools{flex-wrap:wrap;justify-content:flex-end;gap:3px}
+ .tools button{white-space:nowrap;font-size:11px;padding:7px 6px}
+ .brand{font-size:9px;letter-spacing:.1em;min-width:75px}
+ .brand span{letter-spacing:0;font-size:8px}
+}

@@ -458,9 +458,9 @@ export function setup(scene,rules,lite=false,trail=true,quietStroll=true){
  for(let i=0;i<5;i++){const x=ex+.61,z=ez-1.37+i*.62;mesh(scene,geos.box,wood,x,Y(x,z)+.24,z,.11,.13,.56);mesh(scene,geos.roll,wood,x,Y(x,z-.22)+.24,z-.22,.087,.50,.093);}
  const h=rules.home, x=sx(h),z=sz(h),y=Y(x,z);ring(scene,x,z,h.r*S,0xdac878,.65);
  const soil=standard('#464132'), dark=standard('#211e17');
- orb(scene,soil,x,y+.02,z+.14,1.0,.24,.77);orb(scene,dark,x,y+.16,z+.18,.59,.29,.59);
+ orb(scene,soil,x,y-.033,z+.14,1.0,.074,.77);orb(scene,dark,x,y+.005,z+.18,.59,.053,.59);
  for(let i=0;i<9;i++){
-  const a=i*.384+.1,xx=x+Math.cos(a)*.83,zz=z+Math.sin(a)*.46-.19,r=.19+(i%4)*.04;
+  const a=i*.384+.1,xx=x+Math.cos(a)*1.04,zz=z+Math.sin(a)*.82-.04,r=.19+(i%4)*.04;
   const o=mesh(scene,strata,mossStone,xx,Y(xx,zz)+r*.12,zz,r*1.13,r*.80,r*(1.12-(i%3)*.10));
   o.rotation.set(.19*Math.sin(i*2),i*1.82,.17*Math.cos(i*.71));o.castShadow=true;o.receiveShadow=true;o.userData.cpuSurface='rock';
  }
