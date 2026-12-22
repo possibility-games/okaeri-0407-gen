@@ -235,7 +235,7 @@ function updateRustles(){
 }
  $('sound').onclick=()=>{muted=!muted;if(windGain)windGain.gain.value=muted?0:.09;$('sound').textContent=muted?'音なし':'音あり';$('sound').setAttribute('aria-pressed',!muted);if(!muted){audioReady();sonic(470,.12);}syncBgm();};
 const closeLookout=()=>!!s.lodge&&(s.lodge.level>=0||!!s.lodge.jump||nearLodge(X(s.x),Z(s.y)));
-const stop=()=>{keys.clear();quietToggle=sprintToggle=restQueued=false;$('crouch').setAttribute('aria-pressed',false);$('sprint').setAttribute('aria-pressed',false);joystick=drag=null;jx=jy=0;queuedJump=queuedSniff=false;$('stick').firstElementChild.style.transform='';velocity.set(0,0);};
+const stop=()=>{keys.clear();quietToggle=sprintToggle=restQueued=false;$('crouch').setAttribute('aria-pressed',false);$('sprint').setAttribute('aria-pressed',false);resetPad();drag=null;queuedJump=queuedSniff=false;velocity.set(0,0);};
 function show(goto){if(goto!=='rank')rankings.close();$('rank').hidden=goto!=='rank';mode=goto;syncBgm();$('album').hidden=goto!=='album';$('album-menu').hidden=goto!=='menu'||!savedFeast;$('album-den').hidden=goto!=='play'||!savedFeast||Q.meters(s,Q.home)>Q.home.r;$('menu').hidden=goto!=='menu';$('hud').hidden=goto!=='play';$('result').hidden=goto!=='result';$('paused').hidden=goto!=='paused';controls();if(goto!=='play'){$('feedback').textContent='';$('region').hidden=$('ledge-pin').hidden=true;homeArrow.hidden=true;arrowWas=false;foodArrow.hidden=foodPin.hidden=true;targetFood=null;}}
 function setStart(kind){sky25.reset();$('forecast').value='auto';walkSeconds=0;strollEase=0;encounter.reset();freshFeast=null;feastPending=false;splashes.clear();earCue.reset();mealAge=99;rollView=0;rollOK=justAimed=false;inspect=lookUp=pawLook=false;inspectEase=upEase=pawEase=0;$('game').dataset.camera='follow';playKind=kind;hard=kind===true;foodGoal='near';$('guide-goal').textContent='近い餌を案内';$('guide-goal').setAttribute('aria-pressed','false');s=Q.make(kind,{ranked:kind==='day'});if(s.rankedDay)rankings.start();lastLodgeView='';lodgeInputYaw=0;lodgeSteering=false;s.lodge=begin(X(s.x),Z(s.y));footAt=gait=rigTravel=0;rig.reset();lastPhase=0;dayBlend=duskBlend=nightBlend=0;uiAt=0;birdAt=2.6;stop();audioReady();yaw=targetYaw=0;pitch=targetPitch=.38;face=Math.PI;hopY=hopV=flash=until=deadTime=0;picture=waitingShot=false;notice='';tourists.forEach(o=>o.last=null);pos.set(X(s.x),Z(s.y));look.set(pos.x,Y(pos.x,pos.y)+.8,pos.y-.6);camera.position.set(pos.x+.46,look.y+2.0,pos.y+4.35);show('play');if(s.challenge){notice='撮られずに3つ届けよう。時間制限なし';until=4;}updateUI();sonic(435,.15);sonic(618,.17,.13);}
 function menu(){sky25.reset();walkSeconds=0;strollEase=0;encounter.reset();splashes.clear();earCue.reset();mealAge=99;rollView=0;rollOK=justAimed=false;inspect=lookUp=pawLook=false;inspectEase=upEase=pawEase=0;rig.reset();rigTravel=0;stop();s=Q.make();face=2.45;hopY=hopV=flash=0;pos.set(X(s.x),Z(s.y));show('menu');}
@@ -260,13 +260,57 @@ const mk={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyW
 window.addEventListener('keydown',e=>{if(studio.active){if(e.code==='Escape')studio.close();return;}if(e.code==='Escape'){if(mode==='play')pause();else if(mode==='paused')$('resume').click();else if(mode==='album')$('album-back').click();return;}if(mode!=='play')return;if(mk[e.code]){e.preventDefault();keys.add(mk[e.code]);}
  if(e.code==='Space'&&!e.repeat&&(!(e.target instanceof HTMLButtonElement)||closeLookout())){e.preventDefault();queuedJump=true;}if(e.code==='KeyR')resetView();if(e.code==='KeyV'&&!e.repeat)toggleInspect();if(e.code==='KeyU'&&!e.repeat)toggleUp();if(e.code==='KeyF'&&!e.repeat){if(closeLookout())queuedSniff=true;else if(s.day)restQueued=true;}});
 window.addEventListener('keyup',e=>keys.delete(mk[e.code]));
-function localStick(e){const r=$('stick').getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2,d=Math.max(1,Math.hypot(x,y)),st=Math.min(1,d/(r.width*.33));jx=(x/d)*st;jy=(y/d)*st;$('stick').firstElementChild.style.transform='translate('+jx*r.width*.25+'px,'+jy*r.height*.25+'px)';}
-$('stick').addEventListener('pointerdown',e=>{if(mode!=='play'||joystick!==null)return;e.preventDefault();joystick=e.pointerId;$('stick').setPointerCapture(joystick);localStick(e);});
-$('stick').addEventListener('pointermove',e=>{if(e.pointerId===joystick)localStick(e);});
-for(const name of ['pointerup','pointercancel','lostpointercapture'])$('stick').addEventListener(name,e=>{if(e.pointerId===joystick){joystick=null;jx=jy=0;$('stick').firstElementChild.style.transform='';}});
-canvas.addEventListener('pointerdown',e=>{if(e.button!==0||mode!=='play'||drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;targetYaw-=(e.clientX-drag.x)*.008;targetPitch=T.MathUtils.clamp(targetPitch+(e.clientY-drag.y)*.005,.16,.88);drag.x=e.clientX;drag.y=e.clientY;});
-for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{if(drag?.id===e.pointerId)drag=null;});
+const pad26=$('stick');
+let stickTouch=false;
+function resetPad(){
+ joystick=null;stickTouch=false;jx=jy=0;
+ pad26.firstElementChild.style.transform='';
+}
+function releaseControl(e){
+ if(e.pointerId===joystick)resetPad();
+ if(e.pointerId===drag?.id)drag=null;
+}
+function localStick(e){
+ const r=pad26.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+ const d=Math.hypot(x,y),dead=r.width*.08;
+ const scale=d<=dead?0:Math.min(1,(d-dead)/(r.width*.33-dead))/d;
+ jx=x*scale;jy=y*scale;
+ pad26.firstElementChild.style.transform='translate('+jx*r.width*.25+'px,'+jy*r.height*.25+'px)';
+}
+function grab(el,e){
+ try{el.setPointerCapture(e.pointerId)}catch{releaseControl(e)}
+}
+window.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'&&e.isPrimary){
+  if(stickTouch)resetPad();
+  if(drag?.touch)drag=null;
+ }
+},true);
+pad26.addEventListener('pointerdown',e=>{
+ if(mode!=='play'||joystick!==null||e.button!==0)return;
+ e.preventDefault();joystick=e.pointerId;stickTouch=e.pointerType==='touch';localStick(e);grab(pad26,e);
+});
+canvas.addEventListener('pointerdown',e=>{
+ if(e.button!==0||mode!=='play'||drag)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch'};grab(canvas,e);
+});
+window.addEventListener('pointermove',e=>{
+ if(e.buttons===0&&e.pointerType!=='touch'){releaseControl(e);return}
+ if(e.pointerId===joystick)localStick(e);
+ if(!drag||drag.id!==e.pointerId)return;
+ targetYaw-=(e.clientX-drag.x)*.008;targetPitch=T.MathUtils.clamp(targetPitch+(e.clientY-drag.y)*.005,.16,.88);drag.x=e.clientX;drag.y=e.clientY;
+},true);
+for(const name of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(name,releaseControl,true);
+// Touch identifiers and pointer IDs are separate on Safari. Check the original target.
+function reconcileTouches(e){
+ if(stickTouch&&!Array.from(e.touches).some(t=>pad26.contains(t.target)))resetPad();
+ if(drag?.touch&&!Array.from(e.touches).some(t=>t.target===canvas))drag=null;
+}
+for(const name of ['touchend','touchcancel'])window.addEventListener(name,reconcileTouches,{capture:true,passive:true});
+document.addEventListener('touchmove',e=>{
+ if(mode==='play'&&e.cancelable)e.preventDefault();
+},{capture:true,passive:false});
+for(const name of ['pagehide','pageshow','orientationchange','resize'])window.addEventListener(name,()=>{if(mode==='play')stop()});
 canvas.addEventListener('wheel',e=>{if(mode==='play'){e.preventDefault();dist=T.MathUtils.clamp(dist+e.deltaY*.004,3.05,6.35);}},{passive:false});
 function resetView(){targetYaw=yaw+Math.atan2(Math.sin(face-Math.PI-yaw),Math.cos(face-Math.PI-yaw));targetPitch=.38;}
 function toggleInspect(){
