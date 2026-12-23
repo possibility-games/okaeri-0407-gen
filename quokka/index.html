@@ -8,7 +8,7 @@
 <div id="dayhud" hidden aria-label="島の一日の状態"><div><b id="dayTime">朝</b><span id="alertLevel">安全</span></div><label for="energy">スタミナ</label><div class="stamina"><i id="energy"></i></div><button id="guide-goal" type="button" aria-pressed="false" hidden>近い餌を案内</button><button id="rest" hidden>巣で休む</button></div><div id="feedback" role="status"></div><div id="ledge-pin" hidden aria-hidden="true"></div>
 <div id="touch" hidden><div id="stick" aria-label="移動スティック"><i></i></div><div class="actions"><button id="center" aria-label="カメラを正面に戻す">カメラ<br>正面</button><button id="hop">ジャンプ</button><button id="crouch" hidden aria-pressed="false">身を伏せる</button><button id="sprint" hidden aria-pressed="false">ダッシュ</button></div></div>
 <div id="food-arrow" hidden aria-label="近くのごはんへの方向"><svg id="food-pointer" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 26 22 15 17 4 22Z" fill="#d9f6a1" stroke="#324522" stroke-width="1.2"/></svg><span id="food-distance">ごはんまで</span></div><div id="food-pin" hidden aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M15 2a10 10 0 0 1 10 10c0 6-10 16-10 16S5 18 5 12A10 10 0 0 1 15 2Z" fill="#d9f6a1" stroke="#243927" stroke-width="1.5"/><path d="M11 16q0-6 9-7-1 8-9 7Zm0 3 7-7" fill="none" stroke="#31452a" stroke-width="1.6" stroke-linecap="round"/></svg><span>ごはん</span></div><div id="home-arrow" hidden aria-label="巣への方向"><svg id="home-pointer" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 26 22 15 17 4 22Z" fill="#ffe596" stroke="#423921" stroke-width="1.2"/></svg><span id="home-distance">巣まで</span></div><p id="region" hidden></p><button id="look-up" hidden aria-pressed="false" title="のんびり散策中に森の上を見る">見上げる</button><button id="album-den" hidden>巣のごちそう写真</button><button id="paw-look" hidden aria-pressed="false">前足を見る</button><div id="desktop" hidden>WASD / 矢印：移動　・　ドラッグ / Q E：視点　・　Space：ジャンプ</div>
-<section class="overlay" id="menu"><div class="cover-layout"><h1 class="cover-title"><picture><source media="(orientation: portrait)" srcset="./art/cover-portrait.webp" width="810" height="1440"><img src="./art/cover-wide.webp" width="1440" height="810" alt="はらぺこクオッカの大冒険" fetchpriority="high"></picture></h1><div class="panel"><p class="kicker">HARAPEKO FOREST <span>撮影ゼロチャレンジ / 3D</span></p><p class="lead">撮るな、食わせろ。</p><p id="loading" role="status">島を読み込み中…</p><p class="intro">緑の矢印が近くのごはん、金の矢印が巣への方向。<br>南東の入江には、小さな木造の休憩所。床下は伏せると通れるよ。</p><div class="choices"><button id="zero" disabled>撮影ゼロチャレンジ</button><button id="day" disabled>島の一日｜5分チャレンジ</button><button id="normal" disabled>通常であそぶ</button><button id="hard" disabled>上級モード</button><button id="explore" disabled>のんびり散策</button></div><button id="rank-menu" class="rank-link">島の一日ランキング</button> <button id="album-menu" hidden>巣のごちそう写真</button><p class="help">スマホ：左スティックで移動、右画面をなぞって視点操作<br>島の一日：5分で何点集められる？ 近場は1点、観光客の近くは2点、夜の月明かりの実は3点。<br>のんびり散策：西の浜と北の高台へ。3分ごとに朝・夕方・夜が巡る。「見上げる」で枝葉を観察（PCはU）</p><p class="motion-compare"><span id="motion-label"></span></p></div></div></section>
+<section class="overlay" id="menu"><div class="cover-layout"><h1 class="cover-title"><picture><source media="(orientation: portrait)" srcset="./art/cover-portrait.webp" width="810" height="1440"><img src="./art/cover-wide.webp" width="1440" height="810" alt="はらぺこクオッカの大冒険" fetchpriority="high"></picture></h1><div class="panel"><p class="kicker">HARAPEKO FOREST <span>撮影ゼロチャレンジ / 3D</span></p><p class="lead">撮るな、食わせろ。</p><p id="loading" role="status">島を読み込み中…</p><p class="intro">緑の矢印が近くのごはん、金の矢印が巣への方向。<br>南東の入江には、小さな木造の休憩所。床下は伏せると通れるよ。</p><div class="choices"><button id="zero" disabled>撮影ゼロチャレンジ</button><button id="day" disabled>島の一日｜5分チャレンジ</button><button id="normal" disabled>通常であそぶ</button><button id="hard" disabled>上級モード</button><button id="explore" disabled>のんびり散策</button></div><button id="rank-menu" class="rank-link">島の一日ランキング</button> <button id="album-menu" hidden>巣のごちそう写真</button><p class="help">スマホ：左スティックで移動、右画面をなぞって視点操作<br>島の一日：5分で何点集められる？ 近場は1点、観光客の近くは2点、夜の月明かりの実は3点。<br>のんびり散策：西の浜と北の高台へ。3分ごとに朝・夕方・夜が巡る。「見上げる」で枝葉を観察（PCはU）</p><button id="q-settings" type="button">アクセス解析の設定</button><p class="motion-compare"><span id="motion-label"></span></p></div></div></section>
 <section class="overlay" id="result" hidden><div class="panel result"><p class="kicker" id="result-label"></p><h2 id="result-title"></h2><p id="result-copy"></p><figure id="photo-card" hidden><canvas width="210" height="135" id="print" aria-label="最後に撮られた記念写真"></canvas><figcaption>しっかりカメラ目線。</figcaption></figure><figure id="feast-card" hidden><img id="feast-result" width="420" height="270" alt="巣でごちそうを並べたクオッカ"><figcaption>ごちそう写真 ・ 撮影ゼロ</figcaption></figure><div class="choices"><button id="rank-result" hidden>記録を登録・ランキング</button><button id="retry">もう一回</button><button id="title">タイトルへ</button></div></div></section>
 <section class="overlay" id="rank" hidden><div class="panel rank-panel">
 <p class="kicker">5 MINUTE FOOD RUN</p><h2>島の一日ランキング</h2>
@@ -24,4 +24,94 @@
 <fieldset><label>光<select id="hour26"><option value="-1">現在</option><option value="0">朝</option><option value="1">昼</option><option value="2">夕方</option><option value="3">夜</option></select></label>
 <label>距離<input type="range" min="1.25" max="8" step=".05" value="2.8" id="distance26"></label>
 <label>高さ<input type="range" min="-.55" max="1.5" step=".05" value="0" id="height26"></label>
-<label>ぼかし<input type="range" min="0" max="10" value="0" id="blur26"></label></fieldset></section></main><audio id="bgm" src="art/sfx/quokka-bgm.mp3" loop preload="none"></audio><script src="outskirts.js?v=26"></script><script src="coast.js"></script><script src="day.js"></script><script src="chase.js"></script><script type="importmap">{"imports":{"./rank-board.mjs":"./rank-board.mjs?v=26r","./woodland23.js":"./woodland23.js?v=26","./outskirts-art.js":"./outskirts-art.js?v=26","./world.js":"./world.js?v=26","./season25.js":"./season25.js?v=26","./main.js":"./main.js?v=26input","./island25.js":"./island25.js?v=26","./sky-weather.js":"./sky-weather.js?v=26","./field24.js":"./field24.js?v=26","./village-art.js":"./village-art.js?v=26","./canopy24.js":"./canopy24.js?v=26","./photo26.js":"./photo26.js?v=26","./immersion26.js":"./immersion26.js?v=26","./water-steps.js":"./water-steps.js?v=26","./coast-blend.mjs":"./coast-blend.mjs?v=26","./lite.js":"./lite.js?v=26","./island-rules.mjs":"./island-rules.mjs?v=26"}}</script><script type="module">const boardButton=document.getElementById('rank-menu');boardButton.disabled=true;import('./main.js?v=26input').then(()=>{boardButton.disabled=false}).catch(err=>{console.error(err);document.getElementById('loading').textContent='3Dを起動できませんでした。ページの再読み込み、または下の2D版をお試しください。';});</script></body></html>
+<label>ぼかし<input type="range" min="0" max="10" value="0" id="blur26"></label></fieldset></section></main><style>
+#q-settings{display:block;margin:9px auto 0;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;font-size:13px;color:#e9edcf;min-height:40px}
+#q-consent{width:min(420px,93vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#172e26;color:#fff6df;border:1px solid #ffdc9060;border-radius:21px;padding:20px;box-shadow:0 15px 65px #0008}
+#q-consent::backdrop{background:#041611ac}
+#q-consent h2{font-size:19px;margin:0 0 10px}
+#q-consent p{font-size:14px;line-height:1.65;margin:8px 0 14px}
+#q-consent div{display:flex;gap:9px}
+#q-consent button{flex:1;background:#375346;color:#fff6df;border:1px solid #ffe9ae88;padding:10px 4px;font-size:14px;min-height:44px}
+</style>
+<dialog id="q-consent" aria-labelledby="q-heading" aria-describedby="q-info">
+<h2 id="q-heading">アクセス解析について</h2>
+<p id="q-info">ゲームの改善のため、Google アナリティクスで Cookie を使い、閲覧・プレイ回数、遊んだモードと時間、再訪、端末、国や地域、エラーの種類を集計してもいいですか？</p>
+<p>ランキングの名前や得点は解析に送りません。どちらを選んでも遊べます。タイトル画面の「アクセス解析の設定」で変更できます。</p>
+<div><button id="q-no" autofocus>許可しない</button><button id="q-yes">許可する</button></div>
+</dialog>
+<script>
+(()=>{
+ const id='G-PVP91FB76E',key='quokka.analytics.v1',path='/okaeri-0407-gen/quokka/',off='ga-disable-'+id;
+ const dialog=document.getElementById('q-consent'),settings=document.getElementById('q-settings');
+ const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+ const set=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}};
+ const ipad=/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const device=ipad?'ipad':/iPhone|Mobile/.test(navigator.userAgent)?'phone':/Android|Tablet/.test(navigator.userAgent)?'tablet':'desktop';
+ let allowed=false,loaded=false,viewed=false,run='',state='menu',since=null,ms=0,failed=false,atHome=false;
+ const tag=function(){(window.dataLayer=window.dataLayer||[]).push(arguments)};
+ const send=(event,params={})=>{
+  if(allowed)tag('event',event,{send_to:id,game_title:'はらぺこクオッカの大冒険',device_group:device,...(run?{game_mode:run}:{}),...params});
+ };
+ function report(kind){
+  if(!allowed||failed)return;
+  failed=true;send('quokka_error',{error_type:kind});
+ }
+ function flush(){
+  if(since!==null){const now=performance.now();ms+=Math.max(0,now-since);since=now}
+  if(run&&ms>=100){const seconds=Math.floor(ms/100)/10;ms-=seconds*1000;send('quokka_play_time',{value:seconds})}
+ }
+ function change(next){
+  if(!allowed)return;
+  flush();state=next;since=null;
+  if(next==='menu'||next==='result'||next==='finishing'){
+   if(run)send('quokka_end',{end_type:next==='menu'?'quit':'finished'});
+   run='';ms=0;atHome=false;
+  }
+  if(run&&next==='house'&&!atHome){send('quokka_housing');atHome=true}
+  if(run&&!document.hidden&&(next==='play'||next==='house'))since=performance.now()
+ }
+ function start(kind){
+  if(!allowed)return;
+  run=kind===true?'hard':kind===false?'normal':kind==='walk'?'walk':kind==='day'?'day':'zero';
+  ms=0;since=null;atHome=false;change('play');
+  send('quokka_start');send('quokka_mode_'+run);send('quokka_device_'+device);
+  const prior=Number(get(key+'.played')),now=Date.now();
+  if(prior&&now-prior>1800000)send('quokka_return');
+  set(key+'.played',String(now));
+ }
+ function enable(){
+  if(allowed)return;
+  allowed=true;window[off]=false;
+  tag('consent',loaded?'update':'default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  if(!loaded){
+   tag('js',new Date());
+   tag('config',id,{send_page_view:false,cookie_prefix:'quokka',cookie_domain:'none',cookie_path:path,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+path,page_referrer:''});
+   const script=document.createElement('script');script.async=true;script.referrerPolicy='no-referrer';
+   script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);loaded=true;
+  }
+  if(!viewed){viewed=true;send('page_view',{page_title:document.title,page_location:location.origin+path})}
+ }
+ function disable(){
+  allowed=false;window[off]=true;run='';ms=0;since=null;set(key+'.played',null);
+  if(loaded)tag('consent','update',{analytics_storage:'denied'});
+  try{for(const entry of document.cookie.split(';')){
+   const k=entry.trim().split('=')[0];if(k.startsWith('quokka_'))document.cookie=k+'=; Max-Age=0; Path='+path+'; Secure'
+  }}catch{}
+ }
+ function choose(v){set(key,v);dialog.close();if(v==='yes')enable();else disable()}
+ settings.onclick=()=>{if(!dialog.open)dialog.showModal()};
+ document.getElementById('q-yes').onclick=()=>choose('yes');
+ document.getElementById('q-no').onclick=()=>choose('no');
+ dialog.oncancel=e=>{e.preventDefault();choose('no')};
+ window.addEventListener('storage',e=>{if((!e.key||e.key===key)&&get(key)!=='yes')disable()});
+ window.addEventListener('error',()=>report('script'));
+ window.addEventListener('unhandledrejection',()=>report('promise'));
+ document.getElementById('view').addEventListener('webglcontextlost',()=>report('webgl'));
+ window.addEventListener('pagehide',()=>{flush();since=null});
+ window.addEventListener('pageshow',e=>{if(e.persisted){if(get(key)!=='yes')disable();else change(state)}});
+ document.addEventListener('visibilitychange',()=>change(state));
+ setInterval(()=>{if(since!==null)flush()},30000);
+ window.quokkaStats={start,change,report};
+ const saved=get(key);if(saved==='yes')enable();else if(saved!=='no'&&dialog.showModal)settings.onclick();
+})();
+</script><audio id="bgm" src="art/sfx/quokka-bgm.mp3" loop preload="none"></audio><script src="outskirts.js?v=26"></script><script src="coast.js"></script><script src="day.js"></script><script src="chase.js"></script><script type="importmap">{"imports":{"./rank-board.mjs":"./rank-board.mjs?v=26r","./woodland23.js":"./woodland23.js?v=26","./outskirts-art.js":"./outskirts-art.js?v=26","./world.js":"./world.js?v=26","./season25.js":"./season25.js?v=26","./main.js":"./main.js?v=26stats1","./island25.js":"./island25.js?v=26","./sky-weather.js":"./sky-weather.js?v=26","./field24.js":"./field24.js?v=26","./village-art.js":"./village-art.js?v=26","./canopy24.js":"./canopy24.js?v=26","./photo26.js":"./photo26.js?v=26","./immersion26.js":"./immersion26.js?v=26","./water-steps.js":"./water-steps.js?v=26","./coast-blend.mjs":"./coast-blend.mjs?v=26","./lite.js":"./lite.js?v=26","./island-rules.mjs":"./island-rules.mjs?v=26"}}</script><script type="module">const boardButton=document.getElementById('rank-menu');boardButton.disabled=true;import('./main.js?v=26stats1').then(()=>{boardButton.disabled=false}).catch(err=>{window.quokkaStats?.report('boot');console.error(err);document.getElementById('loading').textContent='3Dを起動できませんでした。ページの再読み込み、または下の2D版をお試しください。';});</script></body></html>
