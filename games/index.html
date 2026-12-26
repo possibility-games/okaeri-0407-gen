@@ -73,9 +73,79 @@ dialog img[src="b2f.webp"]{aspect-ratio:16/9}
 dialog img[src*="cover-wide"]{aspect-ratio:16/9}
 @media(min-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:680px){.quokka .art{background-size:100% auto;background-position:top;mask-image:none}.quokka.hero{padding-top:57vw;min-height:0}.hero.quokka:after{background:linear-gradient(transparent 43vw,#05080a 56vw,transparent 100%)!important}.quokka .featuredName{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}.quokka .label{margin-bottom:12px}.bars button{width:30px}.quokka .copy{font-size:clamp(11px,3.45vw,15px)}}
+#news{padding-bottom:0}
+#news h2{margin-bottom:20px}
+#news article{padding:0;border-block:1px solid #30343a}
+#news summary{display:grid;grid-template-columns:clamp(160px,19vw,282px) minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.5vw,44px);padding:18px 0;cursor:pointer;list-style:none}
+#news summary::-webkit-details-marker{display:none}
+#news summary:focus-visible{outline:2px solid var(--g);outline-offset:4px}
+.newsArt{display:grid;grid-template-columns:1fr 1fr;gap:2px;overflow:hidden;border-radius:7px;background:#242528}
+.newsArt img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.newsText{display:grid;gap:9px}
+.newsDate{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;color:#b0b4be;font:600 13px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.newsDate b{color:var(--g);letter-spacing:.05em}
+.newsText strong{font-size:clamp(18px,1.8vw,28px);line-height:1.5;text-wrap:balance}
+.newsLead{color:#c8cbcf;font-size:clamp(13px,1.05vw,16px);line-height:1.8}
+.newsToggle{display:flex;align-items:center;gap:12px;color:var(--g);font-weight:bold;font-size:14px}
+.newsToggle:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#news details[open] .newsToggle:after{transform:translateY(2px) rotate(225deg)}
+#news details[open] .newsMore,#news details:not([open]) .newsLess{display:none}
+#news summary:hover .newsToggle{color:white}
+.newsBody{padding:0 0 24px;line-height:1.85;color:#d1d4d9;font-size:clamp(14px,1.07vw,17px);overflow-wrap:anywhere}
+.newsBody dl,.newsBody dd{margin:0}
+.newsBody dl>div{display:grid;grid-template-columns:clamp(160px,19vw,282px) minmax(0,1fr);gap:clamp(16px,2.5vw,44px);border-top:1px solid #ffffff12;padding:14px 0}
+.newsBody dt{font-weight:700;color:#fff}
+.newsBody .btn{width:fit-content;margin:8px 0 0;line-height:1.25}
+@media(min-width:991px) and (max-width:1150px){header nav{gap:20px}}
+@media(max-width:850px){
+ #news summary{grid-template-columns:clamp(108px,25vw,186px) minmax(0,1fr);gap:10px 16px}
+ .newsArt{grid-row:1/3}
+ .newsToggle{grid-column:2;font-size:13px}
+ .newsBody dl>div{display:block}
+ .newsBody dt{margin-bottom:4px}
+}
+@media(max-width:580px){
+ #news h2{margin-bottom:12px}
+ #news summary{grid-template-columns:32% minmax(0,1fr);gap:12px}
+ .newsArt{grid-row:1}
+ .newsArt img{aspect-ratio:1/1.7}
+ .newsText{gap:5px}
+ .newsText strong{font-size:16px}
+ .newsDate{font-size:11px;gap:3px 8px}
+ .newsLead{display:none}
+ .newsToggle{grid-column:1/-1;justify-content:space-between;padding:4px 5px 0 0}
+ .newsBody .btn{width:100%}
+}
 </style></head>
-<body id="top"><header><h1 style="margin:0" aria-label="Possibility Games"><a class="brand" href="#top"><svg viewBox="0 0 70 40"><path fill-rule="evenodd" d="M0 38 11 2H39L33 24H15L11 38ZM18 16H26L28 10H20ZM44 2H70L67 11H51L45 29H54L56 23H49L52 15H68L61 38H31Z"/></svg><span>POSSIBILITY<small>GAMES</small></span></a></h1><nav><a href="#top">ホーム</a><a href="#games" onclick="filterBy(0)">ゲーム一覧</a><a href="#about">ABOUT</a></nav><div class="sound"><audio id="music" preload="none" loop playsinline src="kasasagi.m4a"></audio><button id="bgmSwitch" aria-pressed="false" aria-label="鵲-kasasagi- BGMの再生・一時停止"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="track">BGM OFF</span></button><button id="skip" aria-label="次の曲"><svg viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M19 4V20"/></svg></button></div><button id="fav" aria-label="お気に入り" onclick="filterBy(-1);location.hash='games';document.querySelector('#games').scrollIntoView()">お気に入り</button></header>
+<body id="top"><header><h1 style="margin:0" aria-label="Possibility Games"><a class="brand" href="#top"><svg viewBox="0 0 70 40"><path fill-rule="evenodd" d="M0 38 11 2H39L33 24H15L11 38ZM18 16H26L28 10H20ZM44 2H70L67 11H51L45 29H54L56 23H49L52 15H68L61 38H31Z"/></svg><span>POSSIBILITY<small>GAMES</small></span></a></h1><nav><a href="#top">ホーム</a><a href="#news">ニュース</a><a href="#games" onclick="filterBy(0)">ゲーム一覧</a><a href="#about">ABOUT</a></nav><div class="sound"><audio id="music" preload="none" loop playsinline src="kasasagi.m4a"></audio><button id="bgmSwitch" aria-pressed="false" aria-label="鵲-kasasagi- BGMの再生・一時停止"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="track">BGM OFF</span></button><button id="skip" aria-label="次の曲"><svg viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M19 4V20"/></svg></button></div><button id="fav" aria-label="お気に入り" onclick="filterBy(-1);location.hash='games';document.querySelector('#games').scrollIntoView()">お気に入り</button></header>
 <main><div class="hero"><div class="art"></div><div id="feature" aria-live="polite"></div><div class="bars"><button onclick="show(0)" aria-label="はらぺこクオッカの大冒険"></button><button onclick="show(1)" aria-label="B2F -地下二階の招待状-"></button><button onclick="show(2)" aria-label="おかえりなさい。"></button><button onclick="show(3)" aria-label="呪いのジェンガ"></button></div><div class="pager"><button class="circle" aria-label="前の作品" onclick="show((current+titles.length-1)%titles.length)"></button><div class="number"></div><button class="circle" aria-label="次の作品" onclick="show((current+1)%titles.length)"></button></div></div>
+<section id="news" aria-labelledby="newsTitle">
+<h2 id="newsTitle">NEWS <small>お知らせ</small></h2>
+<article aria-labelledby="b2fHeadline">
+<details id="b2f-21">
+<summary>
+<span class="newsArt"><img src="../b2f/guest4.webp" width="1086" height="1448" alt="白縫" loading="lazy"><img src="../b2f/guest5.webp" width="1086" height="1448" alt="神代" loading="lazy"></span>
+<span class="newsText">
+<span class="newsDate"><time datetime="2026-12-27">2026.12.27</time><b>UPDATE 2.1</b></span>
+<strong id="b2fHeadline">『B2F -地下二階の招待状-』に白縫と神代が参戦</strong>
+<span class="newsLead">地下賭博場の探索と週替わり挑戦が登場。まずはバーで、二人に話しかけてみよう。</span>
+</span>
+<span class="newsToggle"><span class="newsMore">アップデート内容を見る</span><span class="newsLess">閉じる</span></span>
+</summary>
+<div class="newsBody">
+<dl>
+<div><dt>地下賭博場を探索</dt><dd>タイトル画面から、ロビー、対戦室、バー、呪具保管庫、支配人室、封鎖された地下三階への扉の6か所を巡れます。バーでは初対面の挨拶のあと、白縫と神代にそれぞれ6種類の会話がランダムで登場します。</dd></div>
+<div><dt>新たな対戦相手</dt><dd>勝ち抜き戦をクリアすると、自由対戦で白縫（シラヌイ）と神代（カミシロ）を選べます。元外科医の白縫は「精密診断」で次の黒箱を透視。元教団指導者の神代は「神託」で誰が箱を開けるかを予言し、的中すると自分への直接ダメージを1軽減します。対戦中は相手のHPの下をタップすると、発動条件と対策を確認できます。</dd></div>
+<div><dt>無限回廊</dt><dd>1周が全6戦に。虎鉄、翠、鴉堂、支配人の対戦順はそのままに、白縫と神代が毎周1回ずつ、ランダムな位置に加わります。</dd></div>
+<div><dt>週替わり挑戦</dt><dd>勝ち抜き戦クリア後に挑戦できます。全8種類のルールが毎週月曜の午前0時（日本時間）に切り替わります。「ランキング挑戦」で勝利したら「記録・公開」から週間ランキングに参加できます。</dd></div>
+<div><dt>契約「双印」と闇市場</dt><dd>ロビーで契約に署名し、自由対戦で白縫と神代にそれぞれ1勝すると、バーの闇市場が開きます。対戦画面を飾る「銀糸」と「金環」の卓装を選べます。</dd></div>
+<div><dt>ボイスと字幕</dt><dd>二人に日本語ボイスを追加。日本語・英語ともに、台詞の冒頭で字幕を全文表示するようにしました。</dd></div>
+</dl>
+<a class="btn primary" href="https://possibility-games.github.io/okaeri-0407-gen/b2f/" target="_blank" rel="noopener">B2Fをプレイする <span aria-hidden="true">↗</span></a>
+</div>
+</details>
+</article>
+</section>
 <section id="games"><div class="row"><h2>GAMES <small>ゲーム一覧</small></h2><div class="filters"></div></div><div class="grid"></div></section>
 <section id="about"><h2>ABOUT <small>Possibility Games について</small></h2>
 <div class="artist">
@@ -89,15 +159,21 @@ dialog img[src*="cover-wide"]{aspect-ratio:16/9}
 <footer>© 2026 Possibility Games<a href="#top">ページ上部へ ↑</a><button id="pgSettings">アクセス解析設定</button></footer><aside id="analyticsNotice" hidden aria-label="アクセス解析の設定" style="position:fixed;bottom:12px;left:3%;width:min(94%,460px);z-index:8;background:#101315;color:white;border:1px solid #535b60;padding:18px;border-radius:12px;font-size:13px;line-height:1.65;box-shadow:0 5px 30px #0008">サイト改善のため、同意いただいた場合にGoogle アナリティクスでCookieを使用し、閲覧状況、ゲームへのクリック、BGMの再生状況を計測します。選択はページ下部で変更できます。<br><a style="text-decoration:underline" target="_blank" rel="noopener" href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの利用</a><div style="display:flex;gap:12px;margin-top:10px"><button class="btn" id="pgNo" style="flex:1;padding:0">許可しない</button><button class="btn" id="pgYes" style="flex:1;padding:0;color:var(--g)">許可する</button></div></aside><dialog aria-labelledby="detailTitle"></dialog>
 <script>
 const $=s=>document.querySelector(s),icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>',heart=icon('M12 21 3 12C-2 5 6 0 12 6C18 0 26 5 21 12Z'),person=icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 0 1 16 0Z'),pad=icon('M8 5h8q4 0 5 6l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-6 5-6ZM6 11h4M8 9v4M15 12h.2M18 10h.2')
-const titles=['はらぺこクオッカの大冒険','B2F -地下二階の招待状-','おかえりなさい。','呪いのジェンガ'],genre=['3Dアクション','心理戦','心理ホラー','パーティー'],players=['1人用','1人用','1人用','複数人用'],urls=['okaeri-0407-gen/quokka','okaeri-0407-gen/b2f','okaeri-0407-gen','curse-jenga'].map(x=>'https://possibility-games.github.io/'+x+'/'),pics=['../quokka/art/cover-wide.webp','b2f.webp','okaeri.webp','jenga.webp'],copy=['観光客のカメラをかわして、ごはんを巣まで！<br>5分チャレンジはオンラインランキング対応。','黒箱を開けるか、相手に渡すか。<br>地下二階で、四人の相手に勝ち抜け。','「ただいま。」その声、本当に家族ですか？<br>インターホン越しに、本物の家族を見極めろ。','抜くたび、呪いが増えていく。<br>次の一本、左手だけで抜けますか？'],rules=['クオッカになって森や浜辺を駆け回ろう。「島の一日」では、5分間で巣に届けたごはんの得点をオンラインランキングで競えます。同点なら撮られた写真が少ない方が上位。「のんびり散策」では、休憩メニューからフォトモードも楽しめます。','残りの黒箱と相手の手を読み、どちらの分身に箱を開けさせるか選ぼう。道具を使って虎鉄たちに勝ち、支配人の待つ最終戦へ。クリアすると自由対戦と、連勝記録を競う「無限回廊」が解放されます。','雨の夜、407号室に帰ってくる母、父、妹。映像と声を頼りに、ドアを開けるか、見送るかを選ぼう。通常モードと家族照合モードで、10通りの結末を探してみよう。','実物のジェンガを用意して、代表者がルームを作成。ほかの人はルームコードで参加しよう。順番にブロックを抜き、ルーレットを回して、増え続ける呪いを守りながら遊ぼう。全42種類。']
+const titles=['はらぺこクオッカの大冒険','B2F -地下二階の招待状-','おかえりなさい。','呪いのジェンガ'],genre=['3Dアクション','心理戦','心理ホラー','パーティー'],players=['1人用','1人用','1人用','複数人用'],urls=['okaeri-0407-gen/quokka','okaeri-0407-gen/b2f','okaeri-0407-gen','curse-jenga'].map(x=>'https://possibility-games.github.io/'+x+'/'),pics=['../quokka/art/cover-wide.webp','b2f.webp','okaeri.webp','jenga.webp'],copy=['観光客のカメラをかわして、ごはんを巣まで！<br>5分チャレンジはオンラインランキング対応。','黒箱を開けるか、相手に渡すか。<br>白縫と神代が参戦。地下賭博場を探索しよう。','「ただいま。」その声、本当に家族ですか？<br>インターホン越しに、本物の家族を見極めろ。','抜くたび、呪いが増えていく。<br>次の一本、左手だけで抜けますか？'],rules=['クオッカになって森や浜辺を駆け回ろう。「島の一日」では、5分間で巣に届けたごはんの得点をオンラインランキングで競えます。同点なら撮られた写真が少ない方が上位。「のんびり散策」では、休憩メニューからフォトモードも楽しめます。','残りの黒箱と相手の手を読み、どちらの分身に箱を開けさせるか選ぼう。道具を使って虎鉄たちに勝ち、支配人の待つ最終戦へ。地下賭博場の探索は最初から楽しめます。勝ち抜き戦クリア後は、白縫と神代を含む全6人との自由対戦、無限回廊、週替わり挑戦が解放されます。','雨の夜、407号室に帰ってくる母、父、妹。映像と声を頼りに、ドアを開けるか、見送るかを選ぼう。通常モードと家族照合モードで、10通りの結末を探してみよう。','実物のジェンガを用意して、代表者がルームを作成。ほかの人はルームコードで参加しよう。順番にブロックを抜き、ルーレットを回して、増え続ける呪いを守りながら遊ぼう。全42種類。']
 // Keep the existing storage IDs for おかえりなさい。 and 呪いのジェンガ.
 const favoriteIds=[3,2,0,1]
 let current=0,filter=0,favs=new Set()
 try{favs=new Set(JSON.parse(localStorage.pgFav||'[]'))}catch{}
 const meta=i=>'<div class="meta">'+pad+genre[i]+'<i></i>'+person+players[i]+'</div>',play=i=>'<a class="btn primary" href="'+urls[i]+'" target="_blank" rel="noopener">'+icon('M6 3 21 12 6 21Z')+'今すぐプレイ</a>',save=i=>'<button class="square '+(favs.has(favoriteIds[i])?'saved':'')+'" aria-pressed="'+favs.has(favoriteIds[i])+'" aria-label="'+titles[i]+' お気に入り" onclick="toggleFav('+i+')">'+heart+'</button>'
 function toggleFav(i){if(favs.has(favoriteIds[i]))favs.delete(favoriteIds[i]);else favs.add(favoriteIds[i]);try{localStorage.pgFav=JSON.stringify([...favs])}catch{}show(current);filterBy(filter)}
-function show(i){current=i;$('.hero').classList.toggle('second',i===3);$('.hero').classList.toggle('b2f',i===1);$('.hero').classList.toggle('quokka',i===0);$('.number').innerHTML='0'+(i+1)+' <span>/ 0'+titles.length+'</span>';document.querySelectorAll('.bars button').forEach((b,n)=>b.classList.toggle('active',n===i));$('#feature').innerHTML='<div class="label">'+(i===0?'NEW GAME':'FEATURED GAME')+'</div><div role="heading" aria-level="2" class="featuredName">'+(i===0?'はらぺこ<br>クオッカの大冒険':i===1?'B<em>2</em>F <small>-地下二階の招待状-</small>':titles[i].replace('。','<em>。</em>'))+'</div>'+meta(i)+'<p class="copy">'+copy[i]+'</p><div class="actions">'+play(i)+'<button class="btn" onclick="detail('+i+')">'+icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.3')+'詳細を見る</button>'+save(i)+'</div>'}
-function filterBy(f){filter=f;$('#games small').textContent=f===-1?'お気に入り':'ゲーム一覧';$('.filters').innerHTML=['すべて',...genre].map((s,i)=>'<button class="'+(i===f?'active':'')+'" onclick="filterBy('+i+')">'+s+'</button>').join('');$('.grid').innerHTML=titles.map((t,i)=>f!==0&&(f===-1?!favs.has(favoriteIds[i]):f!==i+1)?'':'<div><button aria-label="'+t+'の詳細" class="poster" style="--bg:url('+pics[i]+')" onclick="detail('+i+')">'+(i===3?'<strong>呪いのジェンガ</strong>':i===0?'<b>NEW</b>':'')+'</button><div class="caption"><div><strong>'+t+'</strong><p>'+genre[i]+'　/　'+players[i]+'</p></div>'+save(i)+'</div></div>').join('')+(!f?'<div class="soon">'+icon('M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 15v2')+'COMING SOON</div>':'');if(!$('.grid').innerHTML)$('.grid').innerHTML='<p id="empty">お気に入りはまだありません。<br>ゲームのハートを押すと、ここに保存されます。</p>'}
+function show(i){current=i;$('.hero').classList.toggle('second',i===3);$('.hero').classList.toggle('b2f',i===1);$('.hero').classList.toggle('quokka',i===0);$('.number').innerHTML='0'+(i+1)+' <span>/ 0'+titles.length+'</span>';document.querySelectorAll('.bars button').forEach((b,n)=>b.classList.toggle('active',n===i));$('#feature').innerHTML='<div class="label">'+(i===0?'NEW GAME':i===1?'UPDATE 2.1':'FEATURED GAME')+'</div><div role="heading" aria-level="2" class="featuredName">'+(i===0?'はらぺこ<br>クオッカの大冒険':i===1?'B<em>2</em>F <small>-地下二階の招待状-</small>':titles[i].replace('。','<em>。</em>'))+'</div>'+meta(i)+'<p class="copy">'+copy[i]+'</p><div class="actions">'+play(i)+'<button class="btn" onclick="detail('+i+')">'+icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.3')+'詳細を見る</button>'+save(i)+'</div>'}
+function filterBy(f){filter=f;$('#games small').textContent=f===-1?'お気に入り':'ゲーム一覧';$('.filters').innerHTML=['すべて',...genre].map((s,i)=>'<button class="'+(i===f?'active':'')+'" onclick="filterBy('+i+')">'+s+'</button>').join('');$('.grid').innerHTML=titles.map((t,i)=>f!==0&&(f===-1?!favs.has(favoriteIds[i]):f!==i+1)?'':'<div><button aria-label="'+t+'の詳細" class="poster" style="--bg:url('+pics[i]+')" onclick="detail('+i+')">'+(i===3?'<strong>呪いのジェンガ</strong>':i===0?'<b>NEW</b>':i===1?'<b>UPDATE 2.1</b>':'')+'</button><div class="caption"><div><strong>'+t+'</strong><p>'+genre[i]+'　/　'+players[i]+'</p></div>'+save(i)+'</div></div>').join('')+(!f?'<div class="soon">'+icon('M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 15v2')+'COMING SOON</div>':'');if(!$('.grid').innerHTML)$('.grid').innerHTML='<p id="empty">お気に入りはまだありません。<br>ゲームのハートを押すと、ここに保存されます。</p>'}
+function openNewsLink(){
+ const item=document.getElementById(location.hash.slice(1))
+ if(item?.matches('#news details'))item.open=true
+}
+window.addEventListener('hashchange',openNewsLink)
+openNewsLink()
 const dlg=$('dialog')
 function detail(i){dlg.innerHTML='<button class="circle" aria-label="閉じる" onclick="dlg.close()">✕</button><img alt="" src="'+(i===2?'mother.webp':pics[i])+'"><article><h3 id="detailTitle">'+titles[i]+'</h3>'+meta(i)+'<p>'+rules[i]+'</p><div class="actions">'+play(i)+'<a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent('『'+titles[i]+'』 #Possibilitygames '+urls[i])+'">𝕏 でシェア</a></div></article>';dlg.showModal()}
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
@@ -182,6 +258,6 @@ for(const evt of ['click','auxclick'])document.addEventListener(evt,e=>{
  const a=e.target.closest('a.primary')
  if(!a)return
  const i=urls.indexOf(a.href)
- if(i>=0)sendEvent('game_play_click',{game_title:titles[i],placement:a.closest('dialog')?'details':'featured'})
+ if(i>=0)sendEvent('game_play_click',{game_title:titles[i],placement:a.closest('dialog')?'details':a.closest('#news')?'news':'featured'})
 },true)
 </script></body></html>
