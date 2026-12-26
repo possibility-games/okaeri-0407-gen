@@ -142,6 +142,12 @@ html:lang(en) #fighters strong{font:clamp(10px,1.6vw,13px) system-ui;letter-spac
  html:lang(en) #rivalSkill{width:clamp(119px,32vw,145px);line-height:1.15}
  html:lang(en) #rivalSkill b{letter-spacing:0}
 }
+#floorV2 #lineV:not(:empty){border-left:2px solid #acdaed;background:linear-gradient(90deg,#191819e6,#15111066);padding:10px 13px;line-height:1.6;scroll-margin-block:8px}
+#floorV2 #lineV[data-guest="5"]{border-color:#e1aa52}
+#floorV2 .barScene{display:block;color:#d5c3ad}
+#floorV2 .barScene+#barVoice{margin-top:5px}
+#floorV2 #barVoice{font:600 15px/1.6 serif;min-height:1.6em}
+#floorV2 #lineV small{font:13px/1.55 system-ui;letter-spacing:normal}
 </style><body>
 <main id="board" class="lobby"><div id="room"><img id="opponent" src="guest0.png" alt=""><video id="movie" hidden muted loop playsinline disablepictureinpicture preload="none" poster="room.png" src="dealer.mp4?v=14"></video></div>
 <header><div><button class="langSwitch" type="button" lang="en">English</button><button id="newGame" aria-haspopup="dialog">新しく遊ぶ</button><button id="path" onclick="lineup.showModal()">第1戦 / 全4戦</button><h1><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h1></div><div class="controls"><button onclick="mixBox.showModal()" aria-label="音量設定">音量</button><button onclick="guide.showModal()">遊び方  ☰</button></div></header>
@@ -1273,7 +1279,11 @@ function drawGuest(line){
   $('speaker').textContent=foes[line.s][1];$('quote').textContent=line.text;
   $('caption').hidden=!show;
  }else if(line.mode==='review')$('reviewText').textContent=show?line.text:'';
- else if($('barVoice'))$('barVoice').textContent=show?foes[line.s][1]+'「'+line.text+'」':'';
+ else if($('barVoice')){
+  const voice=$('barVoice');
+  voice.hidden=!show;
+  voice.textContent=foes[line.s][1]+L('「',' “')+line.text+L('」','”');
+ }
 }
 async function guestBuffer(key,ctx){
  if(!guestCache.has(key)){
@@ -1501,6 +1511,57 @@ function fightV(i,w=null){
  if(!unlockedV2())return;
  explore.close();unlock();free=true;endless=false;weekly=w;if(w)track('b2f_week_start',{week_id:w.id,rule_id:w.rule,ranked:Number(!!w.token)});track('b2f_start');start(i);
 }
+// Each scene leads into one complete recorded line from the matching guest.
+const barScenes={
+ 4:[
+  [5,L('「いつもの」と言いかけて、注文を変えた。白縫が指を三本立てる。今夜、もう三度目だ。','I almost order my usual, then change my mind. Shiranui holds up three fingers. Third time tonight.')],
+  [12,L('白縫が私の手首に指を当てた。地下三階の話をしたときだけ、脈が一拍飛ぶらしい。','Shiranui takes my pulse. Apparently, my heart skips a beat only when I mention B3F.')],
+  [6,L('箱を相手に渡すつもりで手を伸ばす。白縫の視線は、無意識に握りしめた私の左手に落ちた。','I reach out to pass the box. Shiranui glances at my left hand. I hadn’t noticed I’d made a fist.')],
+  [13,L('白縫が氷の溶ける時間を紙ナプキンに書いた。時計はもう、そこに書かれた時刻を二分過ぎている。','Shiranui writes down when the ice will melt. Two minutes past her estimate, it’s still there.')],
+  [14,L('隣の卓では、まだ誰も箱に触れていない。白縫はもう、負ける方の客に水を頼んでいた。','Nobody at the next table has touched the box. Shiranui has already ordered water for the loser.')],
+  [8,L('白縫がカウンターを三度叩く。三度目の音にぴたりと重なって、奥の卓で悲鳴が上がった。','Shiranui taps the bar three times. A scream from the back table lands exactly on the third tap.')]
+ ],
+ 5:[
+  [5,L('どちらの手にチップがあるかと神代に問われた。私が答えを変えるたび、彼は嬉しそうにうなずく。','Kamishiro asks which hand holds the chip. Each time I change my answer, he nods approvingly.')],
+  [10,L('鏡の中で、私の背後に誰かが立った。振り向く前に、神代がそっと鏡を伏せた。','In the mirror, someone steps up behind me. Before I can turn, Kamishiro lays the mirror face down.')],
+  [11,L('誰かが手を合わせた。カウンターの下から、こつ、こつ、と返事があった。','Someone clasps their hands in prayer. Two soft knocks answer from beneath the bar.')],
+  [8,L('神代の前に水を一杯置いた。彼は私の肩越しに、深々と頭を下げた。','I set a glass of water before Kamishiro. He bows deeply to someone just over my shoulder.')],
+  [12,L('「次は自分で開ける」と告げる。神代が裏返したコースターには、私の答えが一字一句、書いてあった。','“I’ll open the next one myself.” Kamishiro turns over a coaster. My exact words are already written on it.')],
+  [9,L('もう帰らないのかと聞いた。神代は入口の方を見たまま、隣の空席を引いた。','I ask if he’s going home. Without taking his eyes off the entrance, Kamishiro pulls out the empty chair beside him.')]
+ ]
+};
+function nextBarScene(i){
+ const seenKey='bar'+i, historyKey='barHistory'+i, scenes=barScenes[i];
+ if(!stateV2[seenKey]){
+  stateV2[seenKey]=true;
+  return [0,i===4?L('脈を取るのは、残り三つになった頃。怖いなら、先に護符を貼っておくことね。','At three or less, I check your pulse. Put up a ward beforehand if that scares you.'):L('同じ仕草を繰り返す方ほど、私の言葉をよく信じてくださいます。','People who repeat themselves are the first to believe my words.')]
+ }
+ const history=Array.isArray(stateV2[historyKey])?stateV2[historyKey]:[];
+ let available=scenes.filter(([id])=>!history.includes(id));
+ if(!available.length){
+  const previous=history[history.length-1];
+  available=scenes.filter(([id])=>id!==previous);
+  history.length=0;
+ }
+ const scene=available[Math.floor(Math.random()*available.length)];
+ history.push(scene[0]);
+ stateV2[historyKey]=history;
+ return scene
+}
+function talkAtBar(i){
+ const [id,scene]=nextBarScene(i);
+ persist();
+ const box=$('lineV');
+ box.replaceChildren();
+ box.dataset.guest=i;
+ if(id)elV('span',scene,'barScene',box);
+ const voice=elV('span','','',box);
+ voice.id='barVoice';
+ voice.hidden=!$('captions').checked;
+ if(!id)elV('small',L('手がかり　','Hint · ')+scene,'',box);
+ unlock();guestSay(i,id,'bar');play('coin',.28);
+ box.scrollIntoView({block:'nearest'});
+}
 function guestsV(talk){
  const cards=elV('div','','guestsV');
  for(const i of [4,5]){
@@ -1512,16 +1573,13 @@ function guestsV(talk){
   if(!talk)elV('p',skill,'',box);
   const btn=buttonV(talk?L('話す','Talk'):L('対戦する','Duel'),()=>{
    if(!talk)return fightV(i);
-   stateV2['bar'+i]=true;persist();
-   const tip=i===4?L('脈を取るのは、残り三つになった頃。怖いなら、先に護符を貼っておくことね。','At three or less, I check your pulse. Put up a ward beforehand if that scares you.'):L('同じ仕草を繰り返す方ほど、私の言葉をよく信じてくださいます。','People who repeat themselves are the first to believe my words.');
-   $('lineV').replaceChildren();
-   elV('span','','',$('lineV')).id='barVoice';
-   elV('small',L('手がかり　','Hint · ')+tip,'',$('lineV'));
-   unlock();guestSay(i,0,'bar');play('coin',.28);$('lineV').scrollIntoView({block:'nearest'});
+   talkAtBar(i);
   },box);
   btn.disabled=!talk&&!unlockedV2();
  }
- if(talk)elV('p','','notice').id='lineV';else lockV();
+ if(talk){
+  const box=elV('p','','notice');box.id='lineV';box.setAttribute('aria-live','polite');box.setAttribute('aria-atomic','true');
+ }else lockV();
 }
 function contractV(){
  headingV(L('契約書　双印','Contract · Twin Seals'));
