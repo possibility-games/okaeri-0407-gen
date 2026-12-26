@@ -1,3 +1,4 @@
+import {housing} from './home27.js';
 import {photoStudio} from './photo26.js';
 import {immersion} from './immersion26.js';
 import {season} from './season25.js';
@@ -379,7 +380,7 @@ function emit(event){
  if(event==='photo'){flash=1;waitingShot=true;until=s.t+1.35;notice=s.notice?'パシャッ！ ごはんを落とした':'パシャッ！ そのまま逃げよう';const at=s.photoAt,pan=at?((X(at.x)-pos.x)*Math.cos(yaw)-(Z(at.y)-pos.y)*Math.sin(yaw))*.18:0;sonic(139,.09,0,'triangle',pan);sonic(292,.10,.08,'triangle',pan);}
  if(event==='pickup'){sonic(615,.13);sonic(825,.10,.095);notice=s.carry.bonus?'隠し餌を発見！ 潮風の実を巣へ':s.day?'拾った：'+s.carry.name+'。巣に持っていこう':'拾った！ 巣に持っていこう';until=s.t+.8;}
  if(event==='moon-stolen'&&Q.meters(s,s.critter)<110){notice='ポッサムに先を越された！ 月明かりの実は少し待つとまた出る。';until=s.t+2.7;sonic(440,.13);}
- if(event==='deposit'){mealAge=0;rollOK=!s.rankedDay&&s.got>=3;foley('eat');notice=s.mealBonus?'潮風の実を味わった！':s.rankedDay?'巣に届けた！ ＋'+s.lastValue+'点（合計 '+s.points+'点）':s.meal+'を食べた！';until=s.t+1.2;sonic(560,.13);sonic(720,.13,.10);sonic(950,.15,.20);}
+ if(event==='deposit'){house.reward();mealAge=0;rollOK=!s.rankedDay&&s.got>=3;foley('eat');notice=s.mealBonus?'潮風の実を味わった！':s.rankedDay?'巣に届けた！ ＋'+s.lastValue+'点（合計 '+s.points+'点）':s.meal+'を食べた！';notice+='　＋25 C';until=s.t+1.2;sonic(560,.13);sonic(720,.13,.10);sonic(950,.15,.20);}
  if(earnedPhoto(s))feastPending=true;
  if(s.phase!=='play'){deadTime=s.phase==='caught'?.76:s.phase==='win'?(event==='deposit'?2.53:.83):.45;mode='finishing';window.quokkaStats?.change(mode);stop();}
 }
@@ -727,13 +728,15 @@ flash=Math.max(0,flash-dt*4.6);$('flash').style.opacity=flash*.78;
 }
 document.addEventListener('visibilitychange',()=>{last=0;});
 function frame(now){
+ house.offer(mode==="play"&&playKind==="walk"&&Q.meters(s,Q.home)<=Q.home.r+6);
+ if(mode==="house"){house.draw(Math.min(.06,(now-last)/1000));last=now;requestAnimationFrame(frame);return}
  avatar.select(economy);
  const elapsed=last?(now-last)/1000:0;last=now;const dt=Math.min(.12,elapsed);
  walkSeconds=addWalkTime(walkSeconds,elapsed,mode==='play'&&usesWalkClock(s),!document.hidden);
  if(mode==='play'&&!manualQuality&&!economy&&elapsed>.052){slow+=dt;if(slow>1.2){economy=true;$('quality').setAttribute('aria-pressed',true);resize();}}
  else slow=Math.max(0,slow-dt*.5);
  if(mode==='play'&&!document.hidden&&!manualQuality&&adaptive.sample(elapsed))resize();
- if(mode!=='paused'){const steps=Math.max(1,Math.ceil(dt/.028));for(let i=0;i<steps;i++)tick(dt/steps);if(!fallback||now-lastPaint>=24){render(Math.min(.08,(now-lastPaint)/1000));lastPaint=now;track(now);}}if(!boot){boot=true;$('zero').disabled=$('day').disabled=$('normal').disabled=$('hard').disabled=$('explore').disabled=false;$('loading').textContent='';}requestAnimationFrame(frame);
+ if(mode!=='paused'){const steps=Math.max(1,Math.ceil(dt/.028));for(let i=0;i<steps;i++)tick(dt/steps);if(!fallback||now-lastPaint>=24){render(Math.min(.08,(now-lastPaint)/1000));lastPaint=now;track(now);}}if(!boot){boot=true;$('start27').disabled=$('zero').disabled=$('day').disabled=$('normal').disabled=$('hard').disabled=$('explore').disabled=false;$('loading').textContent='';}requestAnimationFrame(frame);
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();$('loading').textContent='3D表示が中断されました。再読み込みしてください。';show('menu');$('normal').disabled=$('hard').disabled=true;});
 const avatar=woodland23(scene,player,fallback,spring,$('game').dataset,$('motion-label'));
@@ -742,4 +745,10 @@ const beauty=immersion(scene,world,outskirts,renderer,camera,extension,Q,fallbac
 const studio=photoStudio($,canvas,camera,player,()=>{
  const q=camera.position.clone(),rot=camera.quaternion.clone();render(0);camera.position.copy(q);camera.quaternion.copy(rot);
 },()=>{last=0;$('resume').click();});
+const house=housing(renderer,canvas,fallback,()=>{
+ if(mode!=='play'||playKind!=='walk'||Q.meters(s,Q.home)>Q.home.r+6)return false;
+ stop();show('house');return true
+},()=>{stop();last=performance.now();show('play')});
+$('start27').onclick=()=>{setStart('walk');house.open()};
 menu();camera.position.set(pos.x-2,2,pos.y-3);look.set(pos.x,Y(pos.x,pos.y)+.7,pos.y);requestAnimationFrame(frame);
+

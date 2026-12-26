@@ -21,7 +21,7 @@ export class LiteRenderer{
   }else{
    sky.addColorStop(0,tone([151,179,160],[161,104,103],[18,36,64]));sky.addColorStop(Math.max(.05,horizon/H),tone([212,212,171],[252,158,73],[47,62,88]));sky.addColorStop(Math.min(.95,horizon/H+.05),tone([131,145,119],[154,101,64],[38,50,74]));sky.addColorStop(1,tone([85,105,78],[97,61,39],[22,34,53]));
   }
-  c.fillStyle=sky;c.fillRect(0,0,W,H);
+  c.fillStyle=scene.userData.den27||sky;c.fillRect(0,0,W,H);
   if(!scene.userData.skyWeatherSprites&&lift>.20&&night<.35){
     const sun=[];project(-24,38,-38,sun,0);
     if(sun[2]>5&&sun[0]>-W*.3&&sun[0]<W*1.3&&sun[1]>-H*.3&&sun[1]<H*.92){
@@ -93,7 +93,12 @@ export class LiteRenderer{
      for(let ii=0;ii<count;ii++){
       if(o.isInstancedMesh){o.getMatrixAt(ii,this.aux);this.obj.multiplyMatrices(o.matrixWorld,this.aux);if(o.instanceColor)o.getColorAt(ii,instTint);else instTint.setRGB(1,1,1);}
       else {this.obj.copy(o.matrixWorld);instTint.setRGB(1,1,1);}
-      tint.copy(o.material.color).multiply(instTint);const M=this.obj.elements;
+      tint.copy(o.material.color).multiply(instTint);
+      if(scene.userData.den27&&!isBasic){
+       if(scene.userData.homeLight===2){tint.r*=.47;tint.g*=.53;tint.b*=.92}
+       if(scene.userData.homeLight===0){tint.g*=.88;tint.b*=.76}
+      }
+      const M=this.obj.elements;
       const xs=M[12]-cam.position.x,ys=M[13]-cam.position.y,zs=M[14]-cam.position.z,range=xs*xs+ys*ys+zs*zs;
       if(o.isInstancedMesh){
        if(range>235&&ii%3&&!o.userData.fenceStatic)continue;
@@ -114,7 +119,7 @@ export class LiteRenderer{
        const cross=(x2-x)*(y3-y)-(x3-x)*(y2-y);if(Math.abs(cross)<.32||cross>=0&&o.material.side===T.FrontSide)continue;
        const dep=(out[a+2]+out[b+2]+out[d+2])/3;
        if(o.userData.cpuPrint){
-        if(img?.width&&img?.height&&uvw){const ij=[a,b,d].map(k=>k/3*2);jobs.push({depth:dep-.025,pts:[x,y,x2,y2,x3,y3],print:img,softEdge:o.userData.distancePhoto,tex:ij.flatMap(k=>[uvw[k]*img.width,(1-uvw[k+1])*img.height])});}
+        if(img?.width&&img?.height&&uvw){const ij=[a,b,d].map(k=>k/3*2);jobs.push({depth:dep-.025+(o.userData.roomLayer||0),pts:[x,y,x2,y2,x3,y3],alpha:o.userData.roomLayer?alpha:1,print:img,softEdge:o.userData.distancePhoto,tex:ij.flatMap(k=>[uvw[k]*img.width,(1-uvw[k+1])*img.height])});}
         continue;
        }
        let light=1;
@@ -156,7 +161,7 @@ export class LiteRenderer{
         const ij=[a,b,d].map(k=>k/3*2);
         return {img:surfaceImg,r:rr,g:gg,b:bb,uv:ij.flatMap(k=>[uvw[k]*surfaceImg.width,uvw[k+1]*scale])};
        })():null;
-       const job={depth:dep,pts:[x,y,x2,y2,x3,y3],style:'rgb('+rr+','+gg+','+bb+')',alpha,tone,surf};
+       const job={depth:dep+(o.userData.roomLayer||0),pts:[x,y,x2,y2,x3,y3],style:'rgb('+rr+','+gg+','+bb+')',alpha,tone,surf};
        jobs.push(job);if(surf)textured.push([job,Math.abs(cross)/(1+dep*.25)*(surface==='bark'?1.34:1)]);
       }
      }

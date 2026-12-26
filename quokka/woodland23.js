@@ -135,7 +135,7 @@ export function woodland23(scene,player,cpu,enabled,debug,label){
   if(!current)return;
   const {anchor,root,actions,mixer,bones,key}=current;
   if(debug.model!==key){
-   debug.model=key;label.textContent='WOODLAND 26 · '+(key==='mobile'?'軽量モデル':'通常モデル');
+   debug.model=key;label.textContent='WOODLAND 29 · '+(key==='mobile'?'軽量モデル':'通常モデル');
   }
   player.root.visible=false;anchor.visible=true;
   anchor.position.copy(player.root.position);anchor.quaternion.copy(player.root.quaternion);
