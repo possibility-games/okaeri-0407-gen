@@ -110,10 +110,42 @@ html:lang(en) #fighters strong{font:clamp(10px,1.6vw,13px) system-ui;letter-spac
 #signature.halo:after{content:"";position:absolute;inset:7%;border:1px solid #ffcf63;border-radius:50%}
 @keyframes appearSkill{0%{opacity:0;transform:scale(.38) rotate(-18deg)}25%,62%{opacity:1}100%{opacity:0;transform:scale(1.18) rotate(18deg)}}
 @media(prefers-reduced-motion:reduce){#signature.thread,#signature.halo{animation:none;opacity:.65}}
+#board:is([data-stage="4"],[data-stage="5"]):not(.lobby) #scores{display:grid;grid-template-columns:1fr 1fr;align-items:start;--skillInk:#bdeaff}
+#board[data-stage="5"]:not(.lobby) #scores{--skillInk:#ffd482}
+#scores #s1{justify-self:end}
+#rivalSkill{grid-column:1/-1;justify-self:end;display:flex;align-items:center;gap:.55em;pointer-events:auto;position:relative;z-index:4;min-height:38px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--skillInk) 52%,transparent);border-right:3px solid var(--skillInk);background:linear-gradient(105deg,#0c0a09eb,#1b1614fa);color:var(--skillInk);font:clamp(12px,1vw,15px)/1.24 system-ui;box-shadow:0 3px 10px #0006}
+#rivalSkill b{font-weight:650;letter-spacing:.03em}
+#skillState{border-left:1px solid #fff3;padding-left:.55em;color:#f5e6d8;font-size:.94em}
+#rivalSkill i{border:1px solid currentColor;border-radius:50%;font:600 12px/15px serif;width:17px}
+#rivalSkill[data-state=active]{background:var(--skillInk);color:#120e09;box-shadow:0 0 14px color-mix(in srgb,var(--skillInk) 40%,transparent)}
+#rivalSkill[data-state=active] span{border-color:#0005;color:inherit;font-weight:700}
+#rivalSkill[data-state=spent]{--skillInk:#c2b7aa}
+#rivalSkill[data-state=spent] span{color:#cabdab}
+#rivalSkill:is(:hover,:focus-visible){border-color:white}
+#skillDetails #skillNow{color:#ffdb94}
+#skillDetails p{font-size:15px}
+#skillDetails #skillHint{border-left:2px solid #b28851;padding-left:12px;color:#f9e5c7}
+@media(max-aspect-ratio:1/1){
+ #board:is([data-stage="4"],[data-stage="5"]):not(.lobby) #caption{grid-row:3;top:3%;bottom:auto;max-width:94%}
+ #rivalSkill{min-height:40px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:700px){
+ #board:is([data-stage="4"],[data-stage="5"]) #caption{max-width:42%;padding:3px 6px}
+ #rivalSkill{max-width:26vw;gap:4px;padding:4px 6px;min-height:34px}
+ #rivalSkill i{flex-shrink:0}
+ #rivalSkill #skillState{padding-left:4px}
+}
+@media(max-width:500px) and (max-aspect-ratio:1/1){
+ #rivalSkill{display:grid;grid-template-columns:1fr auto;gap:2px 5px;align-items:center;text-align:center;width:clamp(106px,29vw,135px);padding:4px 5px}
+ #rivalSkill i{grid-area:1/2/3/3}
+ #rivalSkill #skillState{border:none;padding:0;grid-column:1}
+ html:lang(en) #rivalSkill{width:clamp(119px,32vw,145px);line-height:1.15}
+ html:lang(en) #rivalSkill b{letter-spacing:0}
+}
 </style><body>
 <main id="board" class="lobby"><div id="room"><img id="opponent" src="guest0.png" alt=""><video id="movie" hidden muted loop playsinline disablepictureinpicture preload="none" poster="room.png" src="dealer.mp4?v=14"></video></div>
 <header><div><button class="langSwitch" type="button" lang="en">English</button><button id="newGame" aria-haspopup="dialog">新しく遊ぶ</button><button id="path" onclick="lineup.showModal()">第1戦 / 全4戦</button><h1><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h1></div><div class="controls"><button onclick="mixBox.showModal()" aria-label="音量設定">音量</button><button onclick="guide.showModal()">遊び方  ☰</button></div></header>
-<section class="scores" id="scores"><div class="score fighter guest" id="s0"><div class="fighter-label">天照<small id="life0">具現化</small></div><div class="fighter-hp"><span>HP <strong id="you">6</strong></span><span class="delta" id="d0"></span></div><div class="life-track" aria-hidden="true"><i id="bar0"></i></div></div><div class="score fighter house" id="s1"><div class="fighter-label"><span id="enemy"></span><small id="life1">具現化</small></div><div class="fighter-hp"><span>HP <strong id="dealer">6</strong></span><span class="delta" id="d1"></span></div><div class="life-track" aria-hidden="true"><i id="bar1"></i></div></div></section>
+<section class="scores" id="scores"><div class="score fighter guest" id="s0"><div class="fighter-label">天照<small id="life0">具現化</small></div><div class="fighter-hp"><span>HP <strong id="you">6</strong></span><span class="delta" id="d0"></span></div><div class="life-track" aria-hidden="true"><i id="bar0"></i></div></div><div class="score fighter house" id="s1"><div class="fighter-label"><span id="enemy"></span><small id="life1">具現化</small></div><div class="fighter-hp"><span>HP <strong id="dealer">6</strong></span><span class="delta" id="d1"></span></div><div class="life-track" aria-hidden="true"><i id="bar1"></i></div></div><button id="rivalSkill" type="button" hidden aria-haspopup="dialog" aria-controls="skillDetails"><b id="skillName"></b><span id="skillState"></span><i aria-hidden="true">i</i></button></section>
 <div id="duel" aria-hidden="true"><div id="a0" class="spirit"><div></div></div><div id="a1" class="spirit"><div></div><i id="signature"></i></div><canvas id="waveLayer" hidden></canvas></div>
 <button id="supply" onclick="stockroom.showModal()" aria-label="未開封の箱の内訳"><span>未開封 <b id="total"></b></span><span id="remaining"></span></button>
 <div id="deckBack"><span class="prop p5"></span><div class="lid"><b>Ⅱ</b></div><div class="front"></div></div>
@@ -133,7 +165,7 @@ html:lang(en) #fighters strong{font:clamp(10px,1.6vw,13px) system-ui;letter-spac
 <div class="corrRow sub"><button id="shareHome">SNSシェア</button><button id="statsOpen">アクセス解析設定</button></div>
 <button id="newsV"></button><div id="soon">Coming soon...</div>
 </section></main>
-<dialog id="bulletin" aria-labelledby="bulletinTitle"></dialog><dialog id="weekPublish" class="panel"></dialog><dialog id="floorV2" aria-labelledby="nameV"><div id="vHero"><div id="viewV"></div><button id="closeV"></button><div id="vTitle"><span id="countV"></span><h2 id="nameV"></h2></div></div><div id="bodyV"><div id="sceneV2"></div></div><div id="mapV"></div></dialog>
+<dialog id="skillDetails" class="panel" aria-labelledby="skillTitle"><small id="skillOwner"></small><h2 id="skillTitle"></h2><strong id="skillNow" aria-live="polite"></strong><p id="skillRule"></p><p id="skillHint"></p><button id="skillDismiss" autofocus></button></dialog><dialog id="bulletin" aria-labelledby="bulletinTitle"></dialog><dialog id="weekPublish" class="panel"></dialog><dialog id="floorV2" aria-labelledby="nameV"><div id="vHero"><div id="viewV"></div><button id="closeV"></button><div id="vTitle"><span id="countV"></span><h2 id="nameV"></h2></div></div><div id="bodyV"><div id="sceneV2"></div></div><div id="mapV"></div></dialog>
 <dialog id="runBox" class="panel"><form method="dialog"><button aria-label="閉じる">×</button></form>
 <h2>無限回廊</h2><p>虎鉄から支配人まで、何周でも。毎戦HPと道具が全回復。1敗で終了、相打ちは再戦。</p>
 <div id="best"></div>
@@ -1338,6 +1370,7 @@ function preparePlayer(){
 function beforeMove(p){
  clearTimeout(idleTimer);
  if(stage<4){Lines.open(g.turn,p,itemUsed);return}
+ g.scanning=false;
  g.prevent=g.turn===0&&p===g.prophecy;
  if(g.turn===0){g.reads.push(p);g.prophecy=null}
  else if(!itemUsed)speakV2(p?3:4);
@@ -1349,7 +1382,7 @@ function oracleGuard(t,d){
 function rivalAI(w,certain){
  const scan=stage===4&&g.hp[1]<=3&&!g.skillUsed;
  if(scan){
-  g.skillUsed=true;known[1]=g.deck[0];signatureFx(4);speakV2(16,true);
+  g.scanning=true;g.skillUsed=true;known[1]=g.deck[0];signatureFx(4);speakV2(16,true);
   log(L('精密診断で白縫が中身を確認。','Shiranui inspected the box.'));
  }
  if(g.eye||certain)known[1]=g.deck[0];
@@ -1384,6 +1417,7 @@ function rivalAI(w,certain){
  timer=setTimeout(()=>act(pick),scan?2100:itemUsed?1450:950)
 }
 function renderDuel(result){
+ updateSkill();
  ['self','other'].forEach(id=>$(id).classList.remove('foretold'));if(stage<4)return;
  if(result&&g.stamp)$('tip').textContent=!diskOK?L('保存できません。','Storage unavailable.'):completeV()?L('双印達成　バーの闇市場が開きました。','Twin Seals complete · Market open at the bar.'):L('契約「双印」に一つ目の印が刻まれた。','Twin Seals · First seal earned.');
  const prophecy=phase==='idle'&&g.prophecy!==null;
@@ -1397,6 +1431,36 @@ function renderDuel(result){
    $('continue').textContent=g.winner===0?L('次の対戦へ','Next duel'):L('もう一度挑戦','New run');
   }
  }
+}
+
+// The skill panel observes the duel. Opening it does not consume an action.
+const badge=$('rivalSkill'),infoSkill=$('skillDetails');
+badge.onclick=()=>infoSkill.showModal();
+$('skillDismiss').onclick=()=>infoSkill.close();
+$('skillDismiss').textContent=L('閉じる','Close');
+function updateSkill(){
+ badge.hidden=stage!==4&&stage!==5;
+ if(badge.hidden){if(infoSkill.open)infoSkill.close();return}
+ const scan=stage===4;
+ const title=scan?L('精密診断','Precision Diagnosis'):L('神託','Prophecy');
+ const active=phase==='idle'&&(scan?g.scanning:g.prophecy!==null);
+ const prediction=active&&!scan?avatarName(g.prophecy):'';
+ const status=active?(scan?L('透視中','Inspecting'):L('予言：','Foretold · ')+prediction)
+  :g.skillUsed?L('使用済み','Used'):phase==='settled'&&g.winner!==null?L('未使用','Unused'):L('HP3以下・1回','≤3 HP · Once');
+ badge.dataset.state=active?'active':g.skillUsed?'spent':'ready';
+ $('skillName').textContent=title;
+ $('skillState').textContent=status;
+ const label=player[1]+L('の固有スキル','’s signature skill');
+ badge.setAttribute('aria-label',label+' · '+title+' · '+status);
+ $('skillOwner').textContent=label;
+ $('skillTitle').textContent=title;
+ $('skillNow').textContent=active?(scan?L('白縫がこの箱の中身を確認した。','Shiranui has seen inside this box.'):L('今回の予言　','Prediction · ')+prediction+L('が開封',' opens the box')):status;
+ $('skillRule').textContent=scan
+  ?L('白縫のHPが3以下で白縫の手番が始まると、道具を使わずに次の黒箱の中身を確認する。1試合に1回だけ。','Once per match, if Shiranui starts her turn at 3 HP or less, she looks inside the next box without using an item.')
+  :L('神代のHPが3以下であなたの手番が始まると、神代が開封役を予言する。的中すると、その箱で神代が受ける直接ダメージが1減る。1試合に1回だけ。','Once per match, if Kamishiro has 3 HP or less at the start of your turn, he predicts who will open the box. A correct prediction reduces his direct damage from that box by 1.');
+ $('skillHint').textContent=scan
+  ?L('白縫は透視した後も道具を使える。攻撃に備えて、先に護符を使っておこう。','She can still use an item after inspecting the box. Use a ward beforehand if you have one.')
+  :L('直近3回の選択が予言の手がかり。予言と逆の開封役を選べば、軽減を防げる。','He reads your last three choices. Pick the other opener to deny the damage reduction.');
 }
 
 const roomsV2=[
