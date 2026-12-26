@@ -167,7 +167,7 @@ html:lang(en) #fighters strong{font:clamp(10px,1.6vw,13px) system-ui;letter-spac
 </section></main>
 <dialog id="skillDetails" class="panel" aria-labelledby="skillTitle"><small id="skillOwner"></small><h2 id="skillTitle"></h2><strong id="skillNow" aria-live="polite"></strong><p id="skillRule"></p><p id="skillHint"></p><button id="skillDismiss" autofocus></button></dialog><dialog id="bulletin" aria-labelledby="bulletinTitle"></dialog><dialog id="weekPublish" class="panel"></dialog><dialog id="floorV2" aria-labelledby="nameV"><div id="vHero"><div id="viewV"></div><button id="closeV"></button><div id="vTitle"><span id="countV"></span><h2 id="nameV"></h2></div></div><div id="bodyV"><div id="sceneV2"></div></div><div id="mapV"></div></dialog>
 <dialog id="runBox" class="panel"><form method="dialog"><button aria-label="閉じる">×</button></form>
-<h2>無限回廊</h2><p>虎鉄から支配人まで、何周でも。毎戦HPと道具が全回復。1敗で終了、相打ちは再戦。</p>
+<h2>無限回廊</h2><p>1周6戦。白縫と神代が毎周1回ずつ、ランダムな順番で登場。毎戦HPと道具が全回復。1敗で終了、相打ちは再戦。</p>
 <div id="best"></div>
 <label>名前の種類<select id="service"><option value="任意名">任意名</option><option>X</option><option>Threads</option><option>Instagram</option></select></label>
 <label id="handleLabel" for="handle">表示名</label><input id="handle" maxlength="16" autocomplete="off" placeholder="例　地下の旅人">
@@ -218,7 +218,7 @@ html:lang(en) #fighters strong{font:clamp(10px,1.6vw,13px) system-ui;letter-spac
 <p>たとえあなたの分身でも、黒箱の命令には逆らえません。</p>
 <p>さあ、どちらに開けさせますか？</p>
 <button id="acceptFate" autofocus>席に着く</button></dialog>
-<dialog id="guide"><form method="dialog"><button aria-label="閉じる">×</button></form><h2><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h2><ul><li>黒箱の掟　自ら運命を受け入れると天照が、相手に運命を委ねると相手の分身が開封します。祝福は開封者に宿り、災厄は対峙する分身が執行します。</li><li>勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。</li><li>勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。下部の「タイトルへ」から勝ち抜き戦を終了できます。画面左上から対戦表を確認できます。</li><li>あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。</li><li>祝福の食餌：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。</li><li>災厄（波動弾／滅却波動砲）：開けた分身が相手の分身から攻撃を受け、HPがそれぞれ1／3減少。あなたの分身は「天照」。</li><li>霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。</li><li>特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは祝福の食餌、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。</li></ul><div id="catalog"></div><ul><li>無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。</li><li>アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。</li></ul><footer><button onclick="mixBox.showModal()">音量設定</button><button id="restart">最初から</button></footer></dialog>
+<dialog id="guide"><form method="dialog"><button aria-label="閉じる">×</button></form><h2><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h2><ul><li>黒箱の掟　自ら運命を受け入れると天照が、相手に運命を委ねると相手の分身が開封します。祝福は開封者に宿り、災厄は対峙する分身が執行します。</li><li>勝ち抜き戦で支配人に勝つと自由対戦と無限回廊が解放されます。自由対戦は相手を選んで１戦ずつ遊べます。HPと道具は各対戦の勝ち抜き戦と同じです。</li><li>勝ち抜き戦は全4戦。勝利すると道具を1種類解放し、HPと道具を全回復。負けても同じ相手と再戦できます。再戦時は両者のHPと道具が全回復。勝つと連敗数はリセット。5連敗で第1戦に戻ります。下部の「タイトルへ」から勝ち抜き戦を終了できます。画面左上から対戦表を確認できます。</li><li>あなたのHPは6。相手の最大HPは順に4、5、6、6。それぞれのHPは独立。先に0になった側が消滅。箱が切れたら特殊箱を再抽選して10箱を補充。</li><li>祝福の食餌：開けた分身だけHPを1回復（最大HPまで）。自分の手番で自分が開けた場合はもう一手。</li><li>災厄（波動弾／滅却波動砲）：開けた分身が相手の分身から攻撃を受け、HPがそれぞれ1／3減少。あなたの分身は「天照」。</li><li>霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。</li><li>特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは祝福の食餌、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。</li></ul><div id="catalog"></div><ul><li>無限回廊は1周6戦。虎鉄、翠、鴉堂、支配人の順を保ち、白縫と神代が毎周1回ずつランダムな位置に入ります。毎戦HPと道具が回復し、1敗で終了。</li><li>アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。</li></ul><footer><button onclick="mixBox.showModal()">音量設定</button><button id="restart">最初から</button></footer></dialog>
 <dialog id="stockroom"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>未開封の箱　<small>ROUND <span id="round"></span></small></h2><div id="counts"></div></dialog>
 <dialog id="toolbox"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>アイテム</h2><p>各種１戦に１回、手番ごとに１つまで。勝利で補充。</p><div id="items"></div></dialog>
 <dialog id="historyBox"><form method="dialog"><button aria-label="閉じる">×</button></form><h2>開封の記録</h2><p id="playedEmpty">まだ開封していません。</p><ol id="playedList" hidden></ol><ul id="log"></ul></dialog>
@@ -339,7 +339,7 @@ if(english){
  "SNSシェア": "Share",
  "アクセス解析設定": "Analytics",
  "閉じる": "Close",
- "虎鉄から支配人まで、何周でも。毎戦HPと道具が全回復。1敗で終了、相打ちは再戦。": "Face Kotetsu through the Host in a loop. HP and items reset each match. One loss ends your run. Draws are replayed.",
+ "1周6戦。白縫と神代が毎周1回ずつ、ランダムな順番で登場。毎戦HPと道具が全回復。1敗で終了、相打ちは再戦。": "Six matches per cycle. Shiranui and Kamishiro each appear once at random points. HP and items reset each match. One loss ends your run. Draws are replayed.",
  "名前の種類": "Name type",
  "任意名": "Nickname",
  "表示名": "Display name",
@@ -382,7 +382,7 @@ if(english){
  "災厄（波動弾／滅却波動砲）：開けた分身が相手の分身から攻撃を受け、HPがそれぞれ1／3減少。あなたの分身は「天照」。": "Calamity (Pulse Orb / Oblivion Beam) — The opposing avatar hits the opener for 1 or 3 damage respectively. Your avatar is Amaterasu.",
  "霊剣：開けた分身のHPが相手より少なければ相手に2ダメージ。同数以上なら開けた分身に1ダメージ。": "Spirit Blade — If the opener has less HP, the other side loses 2 HP. Otherwise the opener loses 1 HP.",
  "特殊箱は10箱につき1個。補充のたびに下記の全11種類から1種を抽選。赤のコインは祝福の食餌、通常ダメージ、天使と双頭の獣に適用。毒と死神は護符・仮面を無視します。": "One of every ten boxes holds a random special from the eleven below. Red Coin doubles blessings, regular damage, Angel and Twin Beast. Poison and Reaper bypass wards and masks.",
- "無限回廊は4人を順に繰り返す連勝戦。毎戦HPと道具が回復し、1敗で終了。": "Endless cycles through all four rivals. HP and items reset each match. One loss ends the run.",
+ "無限回廊は1周6戦。虎鉄、翠、鴉堂、支配人の順を保ち、白縫と神代が毎周1回ずつランダムな位置に入ります。毎戦HPと道具が回復し、1敗で終了。": "Endless cycles through six rivals. Shiranui and Kamishiro each appear once at random points in the usual lineup. HP and items reset each match. One loss ends the run.",
  "アイテムは各自、各種類1戦につき1回。箱を開ける前に手番につき1つまで。": "Use up to one item before opening a box. Each item can be used once per match.",
  "最初から": "Restart",
  "未開封の箱": "Unopened boxes",
@@ -802,7 +802,7 @@ function render(){
  if(endless){
   $('path').textContent=L('無限回廊　',"Endless · ")+wins+L('勝',"W");
   if(result){
-   $('cue').textContent=g.winner===0?wins+L('連勝！　次は'," straight! Next — ")+foes[wins%4][1]:wins+L('連勝で終了',wins===1?" win · Run over":" wins · Run over");
+   $('cue').textContent=g.winner===0?wins+L('連勝！　次は'," straight! Next — ")+foes[session.order[0]][1]:wins+L('連勝で終了',wins===1?" win · Run over":" wins · Run over");
    $('continue').textContent=g.winner===0?L('次の対戦へ',"Next match"):L('結果を見る',"Results");
    $('leave').textContent=L('記録・シェア',"Score & share");
   }
@@ -904,7 +904,7 @@ $('continue').onclick=()=>{if(phase!=='settled')return;document.querySelectorAll
   if(g.winner===1&&weekly.token){menu();visitV(4);return}if(g.winner===1){if(weekAt().id!==weekly.id){menu();visitV(4);return}weekly.score=0}
   retryV2=stage===weekFoe();start(weekFoe())
  }
- else if(endless){if(session.sending)return;if(session.posted){menu();return}if(g.winner===0)start(wins%4);else results()}
+ else if(endless){if(session.sending)return;if(session.posted){menu();return}if(g.winner===0){retryV2=false;start(session.order[0])}else results()}
  else if(free)start(stage);
  else if(g.winner===1&&losses<LOSS_LIMIT)start(stage,losses);
  else if(g.winner===0&&stage===0)beginEnding(keepsake);
@@ -1081,10 +1081,22 @@ $('goRun').onclick=()=>{
  playerName=service==='任意名'?raw:'@'+raw.replace(/^@/,'');
  storage.put('service',service);storage.put('handle.'+service,playerName);
  $('runBox').close();unlock();wins=0;endless=free=true;
- session={ready:api({action:'begin'}).then(r=>r.token).catch(()=>null),posted:false,sending:false};
- track('b2f_start');start(0)
+ session={order:corridorOrder(),ready:api({action:'begin'}).then(r=>r.token).catch(()=>null),posted:false,sending:false};
+ track('b2f_start');start(session.order[0])
 };
+// Keep the story rivals in order. Insert the previous guest last so we
+// can exclude the opening slot without rerolling or biasing the other slots.
+function corridorOrder(previous=-1){
+ const order=[0,1,2,3];
+ const second=previous===4?4:5, first=second===4?5:4;
+ order.splice(Math.floor(Math.random()*5),0,first);
+ const min=Number(previous===second);
+ order.splice(min+Math.floor(Math.random()*(6-min)),0,second);
+ return order
+}
 function advanceRun(){
+ const previous=session.order.shift();
+ if(!session.order.length)session.order=corridorOrder(previous);
  const n=++wins;
  if(n>best){best=n;storage.put('best',best)}
  session.ready=session.ready.then(async token=>token&&(await api({action:'win',token,wins:n})).ok?token:null).catch(()=>null);
@@ -1537,7 +1549,7 @@ function finishV(){
   const rows=boardV(weekly.id).filter(r=>r.name!==weekly.name||r.score>weekly.score);
   if(!rows.some(r=>r.name===weekly.name))rows.push({score:weekly.score,name:weekly.name});
   if(!storage.put('v2.week.'+weekly.id,JSON.stringify(rows.sort((a,b)=>b.score-a.score).slice(0,10))))weekly.unsaved=true;
- }else if(free&&stateV2.signed){g.stamp=!stateV2['win'+stage];stateV2['win'+stage]=true;persist()}
+ }else if(free&&!endless&&stateV2.signed){g.stamp=!stateV2['win'+stage];stateV2['win'+stage]=true;persist()}
 }
 function weekV(){
  const w=weekAt(),[title,details]=rulesV2[w.rule];
