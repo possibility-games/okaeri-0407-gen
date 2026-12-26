@@ -1199,16 +1199,6 @@ const guestCache=new Map();
 for(const [k,row] of Object.entries(guestCues)){
  clipOffsets['new/'+k]=['guests21',row.offset,row.offset+row.len];
 }
-const guestStarts={
- '4-1':['それじゃあ、','Let’s begin'],
- '4-17':['残念ね。','A pity.'],
- '4-18':['そう……','I see…'],
- '5-1':['さあ、','Now,'],
- '5-5':['迷いもまた、','Doubt, too,'],
- '5-13':['ふふ……','Heh…'],
- '5-17':['どうか、','May you'],
- '5-18':['なるほど……','I see…']
-};
 let guestLine=null,idleTimer,quietUntil=0;
 function guestGain(){return $('sound').checked?Number($('voiceVol').value)/100:0}
 function adjustGuest(){
@@ -1253,8 +1243,8 @@ async function guestBuffer(key,ctx){
 }
 async function guestSay(s,n,mode){
  stopGuest();
- const key=s+'-'+n, cue=guestCues[key], full=quoteV2(s,n);
- const line=guestLine={s,n,mode,key,text:guestStarts[key]?.[Number(english)]||full};
+ const key=s+'-'+n, cue=guestCues[key];
+ const line=guestLine={s,n,mode,key,text:quoteV2(s,n)};
  const ctx=Cinema.context();
  if(cue&&ctx&&guestGain()>0){
   const clip=await guestBuffer(key,ctx);
@@ -1266,16 +1256,14 @@ async function guestSay(s,n,mode){
    Cinema.duck(true);line.started=ctx.currentTime;line.node.start(line.started);
   }
  }
+ // Show the entire line once, even when the voice pauses after its opening words.
+ drawGuest(line);
  const wall=performance.now();
  const total=Math.max(1.25,line.node?.buffer.duration??(cue?cue.out-cue.in+.05:2.4));
  function tick(){
   if(guestLine!==line)return;
   const elapsed=line.node?ctx.currentTime-line.started:(performance.now()-wall)/1000;
   if(elapsed>total+.06){stopGuest();return}
-  if(!line.drawn||line.text!==full&&elapsed>=cue.next){
-   if(elapsed>=(cue?.next||0))line.text=full;
-   drawGuest(line);line.drawn=true;
-  }
   line.frame=requestAnimationFrame(tick);
  }
  tick()
