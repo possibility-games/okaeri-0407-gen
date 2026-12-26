@@ -1,8 +1,120 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="異なる分身を操る四人との勝ち抜き戦。最後の相手は地下二階の支配人。"><title>B2F-地下二階の招待状-</title><link rel="stylesheet" href="room.css?v=28"><body>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="異なる分身を操る四人との勝ち抜き戦。最後の相手は地下二階の支配人。"><title>B2F-地下二階の招待状-</title><link rel="stylesheet" href="room.css?v=28"><style>#mainMenu .v2go{display:grid;grid-template-columns:1.15fr 1fr;gap:6px}
+#mainMenu .v2go button,#floorV2 .primeV{color:#ffe6b5;background:linear-gradient(135deg,#571e18,#280e09);border:1px solid #b8784e;padding:11px 4px;font:600 clamp(13px,2dvh,17px) serif}
+#fighters{grid-template-columns:repeat(6,minmax(0,1fr))}
+#fighters button{min-width:0}
+#fighters button:nth-child(n+5){border-color:#c29059}
+#fighters button:nth-child(n+5) img{transform:none;clip-path:none;object-position:50% 14%}
+#fighters strong{font-size:clamp(12px,2vw,16px)}
+html:lang(en) #fighters strong{font:clamp(10px,1.6vw,13px) system-ui;letter-spacing:-.04em}
+#board:is([data-stage="4"],[data-stage="5"]) #room{background:radial-gradient(ellipse at center,#23130e,#070505)}
+#board:is([data-stage="4"],[data-stage="5"]) #room:before{content:'';position:absolute;inset:0;background:url(v2-rooms.webp) 100% 0/200% 300%;opacity:.55}
+#board:is([data-stage="4"],[data-stage="5"]) #opponent{position:absolute;inset:4% 0 auto;width:100%;height:80%;object-fit:contain;mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 67%,transparent)}
+#board:is([data-stage="4"],[data-stage="5"]) #a1>div{background-image:url(v2-avatars.webp);background-size:200% 100%;mask-image:none}
+#board[data-stage="4"] #a1>div{background-position:left}
+#board[data-stage="5"] #a1>div{background-position:right}
+#board[data-stage="4"] #a1{filter:drop-shadow(0 0 14px #99dfff88)}
+#board[data-stage="5"] #a1{filter:drop-shadow(0 0 14px #ffba4688)}
+#board[data-stage="4"] #a1:before{color:#b8ebff}
+#board[data-stage="5"] #a1:before{color:#ffc66e}
+#board[data-trim="gold"]{--trim:#ffbd53}
+#board[data-trim="silver"]{--trim:#addafa}
+#board:is([data-trim="gold"],[data-trim="silver"]):not(.lobby){box-shadow:inset 0 0 30px color-mix(in srgb,var(--trim) 38%,transparent);outline:1px solid var(--trim);outline-offset:-6px}
+#board:is([data-trim="gold"],[data-trim="silver"]) #choices button{border-color:var(--trim);color:var(--trim)}
+#choices .foretold{outline:2px solid #fec765;outline-offset:-4px;background:#58280e}
+#floorV2{position:fixed;inset:0;margin:auto;max-width:none;max-height:none;width:min(1080px,97vw);height:min(780px,96dvh);padding:0;border:1px solid #8d6340;background:#0f0b0a;color:#f5e0c1;border-radius:4px;box-shadow:0 20px 80px #000;overflow:hidden;text-align:left;line-height:1.5}
+#floorV2::backdrop{background:#050302eb}
+#floorV2[open]{display:grid;grid-template-columns:47% 1fr;grid-template-rows:1fr auto}
+#vHero{position:relative;overflow:hidden;isolation:isolate}
+#viewV{position:absolute;width:max(101%,calc(min(780px,96dvh)*1.23));height:101%;left:50%;top:50%;translate:-50% -50%;background:url(v2-rooms.webp) no-repeat;background-size:200% 300%;z-index:-2}
+#vHero:after{content:'';position:absolute;inset:0;background:linear-gradient(#03010192,transparent 32%,transparent 50%,#100b09);z-index:-1}
+#vTitle{position:absolute;bottom:6%;left:7%}
+#floorV2 #nameV{font:500 clamp(23px,3.5vw,43px) serif;letter-spacing:.07em;color:#ffedd7;margin:.18em 0;text-shadow:0 2px 9px #000}
+#floorV2 #countV{font:12px monospace;letter-spacing:.12em;color:#ebbe7b}
+#floorV2 button,#floorV2 input{min-height:44px;font:15px serif;color:#efdbbd;background:#231813;border:1px solid #715237;border-radius:3px;padding:7px 11px;min-width:0;letter-spacing:normal}
+#floorV2 button:hover,#floorV2 button[aria-current=true]{background:#51221b;color:#ffeac5;border-color:#c58e5b}
+#floorV2 #closeV{position:absolute;top:10px;left:12px;background:#0b0704c9}
+#bodyV{overflow:auto;padding:clamp(16px,3vw,36px);min-height:0;overscroll-behavior:contain;align-content:center}
+#floorV2 p{margin:0 0 14px;font:15px/1.75 system-ui;color:#dfccbb;text-wrap:pretty;overflow-wrap:anywhere}
+#floorV2 h3{font:600 19px serif;color:#f1c78d;margin:24px 0 10px;border-top:1px solid #613c2a;padding-top:16px}
+#floorV2 .notice{color:#ffc077;font-size:14px;margin:10px 0}
+#floorV2 .scoreV{border-bottom:1px solid #503831;padding:6px 0;margin:0}
+#mapV{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:10px;background:#0a0706}
+#mapV button{font-size:14px;padding:5px}
+.guestsV,.vaultV{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vaultV .count{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:8px;font-size:14px;padding:5px 0;border-bottom:1px solid #462d21}
+.vaultV small,.guestV small{color:#c9aa88}
+.guestV{display:flex;flex-direction:column;gap:6px}
+.guestV img{width:100%;height:clamp(115px,26dvh,265px);object-fit:cover;object-position:50% 12%;border:1px solid #664731}
+.guestV button{margin-top:auto}
+#floorV2 .guestV p{font-size:13px;line-height:1.55;margin:0}
+.vrow{display:flex;gap:8px}.vrow>*{flex:1}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #floorV2[open]{grid-template-columns:1fr;grid-template-rows:29% 1fr auto}
+ #viewV{width:101%;height:max(101%,81vw)}
+ #mapV{grid-template-columns:repeat(3,1fr);padding:6px}
+ #mapV button{font-size:clamp(11px,3.25vw,14px);padding:4px}
+ #floorV2 #bodyV{padding:13px 16px 22px}
+ #floorV2 h3{margin:14px 0 8px}
+ #floorV2 p{font-size:14px}
+ #floorV2 .guestV img{height:15dvh}
+ .vaultV{grid-template-columns:1fr}
+ #fighters{gap:3px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #floorV2[open]{grid-template-columns:36% 1fr;grid-template-rows:1fr auto}
+ #viewV{width:max(101%,110dvh);height:101%}
+ #mapV{grid-template-columns:repeat(6,1fr);padding:4px}
+ #mapV button{font-size:12px}
+ #bodyV{padding:12px}
+ #floorV2 .guestV img{height:94px}
+}
+@media(max-width:375px){html:lang(en) #fighters{grid-template-columns:repeat(3,1fr)}}
+#board:is([data-stage="4"],[data-stage="5"]) #opponent{mask-image:linear-gradient(transparent,#000 10%,#000 62%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+@media(min-aspect-ratio:3/4){
+ #board:is([data-stage="4"],[data-stage="5"]) #opponent{width:60dvh;left:50%;transform:translateX(-50%)}
+}
+@media(max-aspect-ratio:3/4){
+ #board:is([data-stage="4"],[data-stage="5"]) #caption{bottom:62%;max-width:94%;padding:3px 8px;line-height:1.3}
+ #board:is([data-stage="4"],[data-stage="5"]) #opponent{width:100%;left:0;transform:none}
+}
+#board:is([data-stage="4"],[data-stage="5"]) #caption{background:#0e0805e6;border-bottom:1px solid #a87845}
+#board:is([data-stage="4"],[data-stage="5"]) #speaker{padding-right:.48em;color:#eec792}
+#board:is([data-stage="4"],[data-stage="5"]) #path{opacity:1}
+@media(max-height:700px){#floorV2 #bodyV{align-content:start}}
+#reviewV{border-top:1px solid #825c39;margin-top:12px;padding-top:8px}
+#reviewV h3{font-size:16px;margin:5px 0;color:#f7d299}
+#reviewV select{display:block;color:#f8e1bd;background:#1b100a;border:1px solid #916843;max-width:100%;width:100%;padding:6px;font:16px system-ui;min-height:44px;margin:8px 0}
+#reviewV button{width:48%;margin-right:1%;min-height:42px}
+#reviewText{min-height:3em;font:15px/1.5 system-ui;margin:9px 0 0}
+#floorV2 #barVoice{display:block;color:#ffebc4}
+</style><style>#bulletin{padding:0 0 18px;background:linear-gradient(#24110d,#100907);border:1px solid #b38451;width:min(92vw,480px);max-height:90dvh;color:#f5e2be;text-align:center;overflow:auto;overscroll-behavior:contain}
+#bulletin::backdrop{background:#070302db;backdrop-filter:blur(5px)}
+#bulletin .portraits{display:flex;gap:1px;background:#ac7f51;margin-bottom:14px}
+#bulletin figure{position:relative;width:50%;margin:0}
+#bulletin img{display:block;width:100%;height:min(31dvh,280px);object-fit:cover;object-position:center 15%}
+#bulletin figcaption{position:absolute;inset:auto 0 0;padding:32px 0 10px;font:22px serif;background:linear-gradient(transparent,#0e0605);letter-spacing:.12em}
+#bulletin small{font:13px monospace;color:#d7ab70;letter-spacing:.19em}
+#bulletin h2{margin:9px 16px 14px;font:600 clamp(18px,4.6vw,23px)/1.55 serif;text-wrap:balance}
+#bulletin p{margin:8px 22px;font:15px/1.6 system-ui;color:#d2c1a9;text-align:left}
+#bulletin button,#weekPublish button{width:88%;min-height:44px;margin:9px auto 0;display:block;font:16px serif}
+#bulletin .enterV{background:linear-gradient(135deg,#74271a,#42110c);border-color:#c89260}
+#mainMenu #newsV{padding:5px;color:#e4c699;background:none;font-size:14px;min-height:30px}
+#floorV2 .weekName{width:100%;font:16px system-ui}
+.wRank{display:grid;grid-template-columns:3.2em 1fr auto;gap:6px;align-items:center;padding:9px;border-bottom:1px solid #623927;overflow-wrap:anywhere}
+.wRank span{color:#efbc78}.wRank:first-child{background:#402316}
+#weekScores button{margin:12px 6px 0 0}
+#signature{display:none;position:absolute;inset:-14%;pointer-events:none}
+#signature.thread,#signature.halo{display:block;animation:appearSkill 1.8s both}
+#signature.thread{background:repeating-linear-gradient(-23deg,transparent 0 8%,#ddf9ff 8.2%,transparent 8.75% 14%);filter:drop-shadow(0 1px 4px #8ed8ff);mask-image:radial-gradient(black 40%,transparent 70%)}
+#signature.halo{border-radius:50%;border:2px solid #fff7c2;box-shadow:0 0 18px #ffa928,inset 0 0 16px #f89b24;outline:1px dashed #ffd573;outline-offset:-8px}
+#signature.halo:after{content:"";position:absolute;inset:7%;border:1px solid #ffcf63;border-radius:50%}
+@keyframes appearSkill{0%{opacity:0;transform:scale(.38) rotate(-18deg)}25%,62%{opacity:1}100%{opacity:0;transform:scale(1.18) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){#signature.thread,#signature.halo{animation:none;opacity:.65}}
+</style><body>
 <main id="board" class="lobby"><div id="room"><img id="opponent" src="guest0.png" alt=""><video id="movie" hidden muted loop playsinline disablepictureinpicture preload="none" poster="room.png" src="dealer.mp4?v=14"></video></div>
 <header><div><button class="langSwitch" type="button" lang="en">English</button><button id="newGame" aria-haspopup="dialog">新しく遊ぶ</button><button id="path" onclick="lineup.showModal()">第1戦 / 全4戦</button><h1><span class="b2f">B<em>2</em>F</span><span class="subtitle">-地下二階の招待状-</span></h1></div><div class="controls"><button onclick="mixBox.showModal()" aria-label="音量設定">音量</button><button onclick="guide.showModal()">遊び方  ☰</button></div></header>
 <section class="scores" id="scores"><div class="score fighter guest" id="s0"><div class="fighter-label">天照<small id="life0">具現化</small></div><div class="fighter-hp"><span>HP <strong id="you">6</strong></span><span class="delta" id="d0"></span></div><div class="life-track" aria-hidden="true"><i id="bar0"></i></div></div><div class="score fighter house" id="s1"><div class="fighter-label"><span id="enemy"></span><small id="life1">具現化</small></div><div class="fighter-hp"><span>HP <strong id="dealer">6</strong></span><span class="delta" id="d1"></span></div><div class="life-track" aria-hidden="true"><i id="bar1"></i></div></div></section>
-<div id="duel" aria-hidden="true"><div id="a0" class="spirit"><div></div></div><div id="a1" class="spirit"><div></div></div><canvas id="waveLayer" hidden></canvas></div>
+<div id="duel" aria-hidden="true"><div id="a0" class="spirit"><div></div></div><div id="a1" class="spirit"><div></div><i id="signature"></i></div><canvas id="waveLayer" hidden></canvas></div>
 <button id="supply" onclick="stockroom.showModal()" aria-label="未開封の箱の内訳"><span>未開封 <b id="total"></b></span><span id="remaining"></span></button>
 <div id="deckBack"><span class="prop p5"></span><div class="lid"><b>Ⅱ</b></div><div class="front"></div></div>
 <div id="card"><i id="pip1"></i><span id="face"></span><strong id="cardname"></strong><i id="pip2"></i></div>
@@ -13,14 +125,15 @@
 <nav><button onclick="stockroom.showModal()">残り <b id="left"></b>  ▴</button><button onclick="toolbox.showModal()">道具 <span id="stockCount"></span> ▴</button><button onclick="historyBox.showModal()">履歴 <span id="playedCount"></span>  ▴</button><button id="backTitle" hidden aria-haspopup="dialog">タイトルへ</button></nav>
 </section>
 <section id="mainMenu" aria-label="メインメニュー">
-<button id="seat">勝ち抜き戦 <small>全４戦</small></button>
+<div class="v2go"><button id="goV"></button><button id="weekV"></button></div><button id="seat">勝ち抜き戦 <small>全４戦</small></button>
 <div id="freeMode"><div class="freeLabel">自由対戦</div>
 <div id="unlockInfo">勝ち抜き戦をクリアすると解放</div>
 <div id="fighters" hidden></div></div>
 <div class="corrRow"><button id="corridor">無限回廊</button><button id="leader">ランキング</button></div>
 <div class="corrRow sub"><button id="shareHome">SNSシェア</button><button id="statsOpen">アクセス解析設定</button></div>
-<div id="soon">Coming soon...</div>
+<button id="newsV"></button><div id="soon">Coming soon...</div>
 </section></main>
+<dialog id="bulletin" aria-labelledby="bulletinTitle"></dialog><dialog id="weekPublish" class="panel"></dialog><dialog id="floorV2" aria-labelledby="nameV"><div id="vHero"><div id="viewV"></div><button id="closeV"></button><div id="vTitle"><span id="countV"></span><h2 id="nameV"></h2></div></div><div id="bodyV"><div id="sceneV2"></div></div><div id="mapV"></div></dialog>
 <dialog id="runBox" class="panel"><form method="dialog"><button aria-label="閉じる">×</button></form>
 <h2>無限回廊</h2><p>虎鉄から支配人まで、何周でも。毎戦HPと道具が全回復。1敗で終了、相打ちは再戦。</p>
 <div id="best"></div>
@@ -266,7 +379,7 @@ if(english){
  }
  document.title=labels[document.title];
 }
-</script><script src="mixer.js?v=31"></script><script src="voices.js?v=30"></script><script>const specials=[
+</script><script src="mixer21.js?v=21"></script><script src="voices.js?v=30"></script><script>const specials=[
  [L('死神',"Reaper"),L('HPを半分にする（切り捨て、最低1）',"Halves HP, rounded down to at least 1")],
  [L('天使',"Angel"),L('両者のHPを2回復',"Both recover 2 HP")],
  [L('毒蛇',"Viper"),L('次の自分の手番開始時に1ダメージ。2回分',"Lose 1 HP at the start of your next two turns")],
@@ -288,6 +401,7 @@ function specialMove(g,p,card){
  function hit(t,d){
   if(g.mask[t]){g.mask[t]=false;t=1-t;note+=L('仮面で転送。',"Mask reflected the hit. ")}
   if(g.ward[t]){g.ward[t]=false;d=Math.max(0,d-2);note+=L('護符で軽減。',"Ward absorbed damage. ")}
+  const reduced=oracleGuard(t,d);if(reduced!==d)note+=L('神託で1軽減。','Prophecy blocked 1. ');d=reduced;
   blocked=d===0;target=t;g.hp[t]=Math.max(0,g.hp[t]-d);
  }
  if(card<4){
@@ -302,12 +416,12 @@ function specialMove(g,p,card){
    case 6:g.poison[p]+=2;break;
    case 7:{
     const left=stock[p].flatMap((yes,i)=>yes?[i]:[]);
-    if(left.length){const k=left[Math.floor(Math.random()*left.length)];stock[p][k]=false;note=player[p]+L('の「'," lost ")+itemNames[k]+L('」が消滅。',". ")}
+    if(left.length){const k=left[Math.floor(weekRandom()*left.length)];stock[p][k]=false;note=player[p]+L('の「'," lost ")+itemNames[k]+L('」が消滅。',". ")}
     else note=L('消せる道具がない。',"No items left. ");break}
    case 8:stock.reverse();break;
    case 9:g.skip[p]++;break;
    case 10:g.bonus[p]++;g.hp[p]++;break;
-   case 11:hit(0,2*scale);hit(1,2*scale);break;
+   case 11:hit(0,(ruleIs(2)?4:2)*scale);hit(1,(ruleIs(2)?4:2)*scale);break;
    case 12:g.eye=true;break;
    case 13:g.mask[p]=true;break;
    case BAKU:
@@ -381,7 +495,7 @@ function showFate(r){
   $('a'+r.target).classList.add(r.blocked?'guarded':'marked');
   const origin=impact(r.card,before,r.p,false).target;
   const why=origin!==r.target?L('仮面で転送','Reflected'):origin!==r.p?L('霊剣の反撃','Counter'):L('災厄','Calamity');
-  $('cue').textContent=why+' · '+name+(r.blocked?L('を護符が守る',' protected'):L('に呪印が刻まれる',' marked'));
+  $('cue').textContent=why+' · '+name+(r.blocked?L('への直撃を無効化',' protected'):L('に呪印が刻まれる',' marked'));
  }
 }
 function stopCast(){
@@ -394,18 +508,18 @@ function stopCast(){
 }
 function castWave(r,finish){
  const heavy=r.card===2, user=1-r.target,kind=user?stage+1:0;
- const hue=['#ffc743','#ff6219','#63fa79','#5babff','#ff174d'][kind];
+ const hue=['#ffc743','#ff6219','#63fa79','#5babff','#ff174d','#a8ebff','#ffcb67'][kind];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const layer=$('waveLayer'),box=$('duel'),caster=$('a'+user),victim=$('a'+r.target);
  const charge=heavy?800:360,hit=heavy?1270:680;
  caster.classList.add('resonance');
  const caption=L('災厄','Calamity')+' · '+avatarName(user)+' → '+avatarName(r.target);
  $('cue').textContent=caption;
- $('carddetail').textContent=N[r.card]+(r.blocked?L(' · 護符で無効',' · Blocked'):'');
+ $('carddetail').textContent=N[r.card]+(r.blocked?L(' · 無効',' · Blocked'):'');
  $('board').classList.add('casting');
  layer.hidden=false;
  if(heavy)Cinema.charge(true);
- play('wave'+kind+Number(heavy),heavy ? .92 : .78,0,user ? .12 : -.12);
+ play('wave'+(kind===5?3:kind===6?4:kind)+Number(heavy),heavy ? .92 : .78,0,user ? .12 : -.12);
  timer=setTimeout(()=>{
   Cinema.charge(false);
   if(!reduce){
@@ -477,6 +591,8 @@ function castWave(r,finish){
     }
     glow(x,y,R*1.5,hue,.86);
     if(beam)for(let i=0;i<6;i++)ring(lerp(start,x,i/6),y,R*(1.15+.24*Math.sin(t*17+i)),.84,0,.29);
+    if(kind===5)for(let i=-2;i<=2;i++)path([[tail,y+i*R],[x,y-i*R*.4]],1.6,hue,.9);
+    if(kind===6)for(let j=0;j<5;j++)ring(lerp(tail,x,j/5),y,R*(1.2-.12*j),.85,t*6+j,.38);
     if(kind===4){
      for(let i=0;i<3;i++)ring(x,y,R*(1.1+i*.37),.85,t*13+i,.28);
      glow(x,y,R*(.8+.12*Math.sin(t*38)),'#ff49bd',.95);
@@ -539,7 +655,7 @@ function combat(){
   animate(spark,[{opacity:0},{opacity:1,transform:'translate(0,0)',offset:.42},{opacity:0,transform:'translate('+Math.cos(angle)*dist+'vmin,'+Math.sin(angle)*dist+'vmin)'}],950).onfinish=()=>spark.remove()
  }
 }
-const fresh=()=>{slot=4+Math.floor(Math.random()*specials.length);const a=D.flatMap((n,i)=>Array(i===slot?1:n).fill(i));for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+const fresh=()=>{if(weekly)return weekDeck();slot=4+Math.floor(Math.random()*specials.length);const a=D.flatMap((n,i)=>Array(i===slot?1:n).fill(i));for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
 const counts=a=>D.map((_,i)=>a.filter(x=>x===i).length);
 const MAX_HP=6;
 const foes=[
@@ -548,6 +664,10 @@ const foes=[
  [L('葬儀屋',"Undertaker"),L('鴉堂',"Karasudo"),L('黒鴉',"Black Raven"),6,L('残りの箱から確率を読み、傷を癒やす。',"Plays the odds and heals."),L('「棺の寸法は、もう測ってある。」',"“Your coffin is measured.”")],
  [L('最終戦',"Final"),L('支配人',"Host"),L('紅蓮',"Crimson Lotus"),6,L('回復、防御、連続手番まで使いこなす。',"Masters healing, defense and extra turns."),L('「最後の席へ、ようこそ。」',"“Welcome to the final table.”")]
 ];
+foes.push(
+ [L('元外科医','Former surgeon'),L('白縫','Shiranui'),L('白骸','Hakugai'),6,L('精密診断 ｜ HP3以下の自分の手番に一度、箱を透視する。護符で備えよう。','Precision Diagnosis · At 3 HP or less, inspects a box once on her turn. Prepare a ward.'),''],
+ [L('元教団指導者','Former sect leader'),L('神代','Kamishiro'),L('偽神','Gishin'),6,L('神託 ｜ HP3以下で一度、開ける側を予言。的中時は自分への直撃を1軽減。逆を選べば外れる。','Prophecy · At 3 HP or less, predicts the opener once. A correct call blocks 1 direct damage. Pick the other side to foil him.'),'']
+);
 const clearKey='b2f.story.cleared.v1';
 let free=false,cleared=false,temporary=false;
 function readClear(){try{if(localStorage.getItem(clearKey)==='1')cleared=true}catch{}}
@@ -556,10 +676,10 @@ function saveClear(){track("b2f_clear");
  try{localStorage.setItem(clearKey,'1');temporary=false}catch{temporary=true}
 }
 function menu(){
- endless=false;free=false;readClear();$('corridor').disabled=!cleared;
+ weekly=null;retryV2=false;endless=false;free=false;readClear();$('corridor').disabled=!cleared;
  start(0,0,true);
- $('fighters').hidden=!cleared;
- $('unlockInfo').textContent=cleared?(temporary?L('この画面を閉じるまで解放中',"Unlocked for this session"):L('対戦相手を選択',"Choose a rival")):L('勝ち抜き戦をクリアすると解放',"Beat Story to unlock both modes");
+ $('fighters').hidden=!unlockedV2();
+ $('unlockInfo').textContent=previewV2?L('試遊版 ｜ 6人と自由対戦・通信なし','Preview · All 6 guests · Offline'):cleared?(temporary?L('この画面を閉じるまで解放中',"Unlocked for this session"):L('対戦相手を選択',"Choose a rival")):L('勝ち抜き戦をクリアすると解放',"Beat Story to unlock both modes");
  $('corridor').textContent=cleared?L('無限回廊',"Endless"):L('無限回廊　🔒',"Endless 🔒");
  $('seat').focus({preventScroll:true});
 }
@@ -576,12 +696,12 @@ const shield=t=>[g.ward[t]?L('護',"Ward"):'',g.mask[t]?L('仮面',"Mask"):'',g.
 function impact(card,hp,p,boost=false){
  const counter=card===3&&hp[p]<hp[1-p];
  const target=counter?1-p:p;
- const power=(card===0?1:card===2?-3:card===3&&counter?-2:card>=4?0:-1)*(boost?2:1);
+ const power=(card===0?1:card===2?-3:card===3&&counter?-2:card>=4?0:-1)*(boost?2:1)*(ruleIs(2)&&card>0?2:1);
  const delta=Math.max(-hp[target],Math.min(cap(target)-hp[target],power));
  return {target,power,delta,counter};
 }
 const next=(card,turn,p)=>card===0&&p===turn?turn:1-turn;
-function move(g,p){g.eye=false;return specialMove(g,p,g.deck.shift())}
+function move(g,p){g.eye=false;const r=specialMove(g,p,g.deck.shift());g.prevent=false;return r}
 function choice(hp,t,weights,boost=false){
  const score=p=>weights.reduce((sum,n,i)=>{
    const e=impact(i,hp,p,boost);
@@ -623,7 +743,7 @@ function render(){
  for(let i=0;i<2;i++)$('a'+i).classList.toggle('dead',!shown[i]);countsUI.forEach((el,i)=>{el.hidden=i>=4&&i!==slot;el.lastElementChild.textContent=n[i];el.classList.toggle('empty',!n[i])});
  $('enemy').textContent=player[1]+L('の分身',"’s avatar")+shield(1);
  $('life0').parentNode.firstChild.textContent=L('天照',"Amaterasu")+shield(0);
- $('stockCount').textContent=stock[0].filter(Boolean).length+'/'+(stage+3);
+ $('stockCount').textContent=stock[0].filter(Boolean).length+'/'+Math.min(6,stage+3);
  $('path').textContent=(stage===3?L('最終戦',"Final"):L('第',"Match ")+(stage+1)+L('戦',""))+' / 4　'+(g.winner===0&&phase==='settled'?stage+1:stage)+L('勝',"W")+(losses?' / '+losses+(losses===1?L('敗',"L"):L('連敗',"L")):'')+' ▾';
  const off=!$('seat').hidden||g.turn!==0||busy||g.winner!==null;
  $('self').disabled=$('other').disabled=off;
@@ -655,11 +775,11 @@ function render(){
    $('leave').textContent=L('記録・シェア',"Score & share");
   }
  }
- if(!endless||g.winner!==0)$('leave').textContent=L('タイトルへ戻る',"Return to title");
+ if(weekly?.token&&weekly.score)$('leave').textContent=L('記録・公開','Post / Exit');else if(!endless||g.winner!==0)$('leave').textContent=L('タイトルへ戻る',"Return to title");
  if(phase==='settled'&&g.winner===2){$('cue').textContent=L('相打ち　勝敗なし',"Draw · No winner");$('continue').textContent=L('再戦する',"Play again")}
- itemButtons.forEach((b,i)=>{const locked=i>=3+stage;
+ renderDuel(result);itemButtons.forEach((b,i)=>{const locked=i>=3+stage;
  b.disabled=off||itemUsed||!stock[0][i]||(i===1&&g.deck.length<2)||(i===3&&g.hp[0]>=cap(0));
- b.lastElementChild.textContent=locked?L('第',"Match ")+(i-1)+L('戦で解放'," required"):!stock[0][i]?L('使用済み',"Used"):itemHints[i];
+ b.lastElementChild.textContent=(ruleIs(1)&&[3,4].includes(i)||ruleIs(4)&&i===4||ruleIs(6)&&i===0)?L('今週は使用不可','Unavailable this week'):locked?L('第',"Match ")+(i-1)+L('戦で解放'," required"):!stock[0][i]?L('使用済み',"Used"):itemHints[i];
  b.classList.toggle('used',!stock[0][i])});
 }
 function recordCard(card,label,burned=false){
@@ -669,15 +789,15 @@ function recordCard(card,label,burned=false){
  [ ['strong',N[card],''],['small',label,''] ].forEach(([tag,str,kind])=>{const e=document.createElement(tag);e.textContent=str;if(kind)e.className=kind;li.append(e)});
  list.append(li);$('playedCount').textContent=list.children.length+L('個',"");list.scrollLeft=list.scrollWidth;
 }
-function artPath(n){return n+(['guest1','letter','dawn'].includes(n)?'.webp':'.png')}
+function artPath(n){return n+(['guest4','guest5','guest1','letter','dawn'].includes(n)?'.webp':'.png')}
 function start(level=0, streak=0,lobby=false){
- stopCast();
+ stopCast();$('signature').className='';if(!lobby){track('b2f_match_start',{opponent:level,opponent_id:['kotetsu','midori','karasudo','host','shiranui','kamishiro'][level]})}
  $('board').classList.toggle('lobby',lobby);
  $('mainMenu').hidden=!lobby;
  $('newGame').hidden=!lobby;document.querySelector('header .langSwitch').hidden=!lobby;
  $('restart').hidden=lobby;
  $('path').hidden=lobby;
- $('path').disabled=free;
+ $('path').disabled=free&&level<4;$('path').onclick=()=>{(level>=4?$('guide'):$('lineup')).showModal()};
  document.querySelectorAll('.bolt,.spark').forEach(el=>el.remove());
  losses=streak;$('seat').hidden=true;Cinema.stop();
  stage=level;const [role,name,spirit,hp,style,greeting]=foes[stage];player[1]=name;
@@ -686,21 +806,21 @@ function start(level=0, streak=0,lobby=false){
  if(stage===3)$('movie').play().catch(()=>{});else{$('movie').pause();$('opponent').src=artPath('guest'+stage)}
  $('self').innerHTML=L('自ら運命を受け入れる','Accept my fate')+'<small>'+L('天照が開封','Amaterasu opens')+'</small>';
  $('other').innerHTML=L('相手に運命を委ねる','Pass fate to my rival')+'<small>'+spirit+L('が開封',' opens')+'</small>';
- $('roster').innerHTML=foes.map(([r,n,a,h,d],i)=>'<section class="rival '+(i===stage?'current':'')+'"><img src="'+artPath(i===3?'room':'guest'+i)+'" alt=""><div><b>'+(i<stage?'✓ ':i===stage?'▶ ':'')+(i+1)+'　'+r+'・'+n+L('</b><small>分身「',"</b><small>Avatar — ")+a +L('」　HP ',' · HP ')+h+'</small><div>'+d+'</div></div></section>').join('');
+ $('roster').innerHTML=foes.slice(0,4).map(([r,n,a,h,d],i)=>'<section class="rival '+(i===stage?'current':'')+'"><img src="'+artPath(i===3?'room':'guest'+i)+'" alt=""><div><b>'+(i<stage?'✓ ':i===stage?'▶ ':'')+(i+1)+'　'+r+'・'+n+L('</b><small>分身「',"</b><small>Avatar — ")+a +L('」　HP ',' · HP ')+h+'</small><div>'+d+'</div></div></section>').join('');
  $('intro').textContent=role+'　'+name+'　／　'+spirit;
  $('intro').hidden=false;
 
- clearTimeout(timer);$('playedList').replaceChildren();$('playedList').hidden=true;$('playedEmpty').hidden=false;$('playedCount').textContent=L('0個',"0");phase='idle';cardView='back';change=null;g={deck:fresh(),bonus:[0,0],skip:[0,0],mask:[false,false],poison:[0,0],eye:false,hp:[MAX_HP,hp],ward:[false,false],repeat:false,turn:0,boost:false,winner:null};round=1;busy=false;reveal=null;logs=[];itemUsed=false;stock=[0,1].map(()=>itemNames.map((_,i)=>i<3+stage));known=[null,null];mirrorNotice='';log(name+L('との対戦開始'," · Match started"));render();Lines.reset(stage,name,lobby);$('board').classList.toggle("lobby",!$('seat').hidden);if(!$('seat').hidden){$('cue').textContent=L('席に着くと音声が流れます',"Sound starts when you play");itemButtons.forEach(b=>b.disabled=true)}
+ clearTimeout(timer);$('playedList').replaceChildren();$('playedList').hidden=true;$('playedEmpty').hidden=false;$('playedCount').textContent=L('0個',"0");phase='idle';cardView='back';change=null;g={deck:fresh(),bonus:[0,0],skip:[0,0],mask:[false,false],poison:[0,0],eye:false,hp:[MAX_HP,hp],ward:[false,false],repeat:false,turn:0,boost:false,winner:null};round=1;busy=false;reveal=null;logs=[];itemUsed=false;stock=[0,1].map(()=>itemNames.map((_,i)=>i<3+stage));known=[null,null];mirrorNotice='';g.inputs=[];g.used=0;initDuel();log(name+L('との対戦開始'," · Match started"));openingV2(lobby);preparePlayer();render();if(lobby)$('choices').hidden=true;$('board').classList.toggle("lobby",!$('seat').hidden);if(!$('seat').hidden){$('cue').textContent=L('席に着くと音声が流れます',"Sound starts when you play");itemButtons.forEach(b=>b.disabled=true)}
 }
 function use(i,t){if(g.turn!==t||busy||g.winner!==null||itemUsed||!stock[t][i]||(i===1&&g.deck.length<2)||(i===3&&g.hp[t]>=cap(t)))return false;
- stock[t][i]=false;itemUsed=true;if(i===0){known[t]=g.deck[0];mirrorNotice=t===0?L('鏡に映った次の中身：',"Mirror — ")+N[known[t]]:player[1]+L('が次の中身を見た。'," peeked at the next box.")}else if(i===1){g.deck.push(g.deck.shift());known=[null,null];mirrorNotice=L('カットで先頭のケースが入れ替わった。',"First box moved to the back.")}else if(i===2){g.boost=true;mirrorNotice=''}
+ if(weekly?.token&&!t)g.used=i+1;stock[t][i]=false;itemUsed=true;if(i===0){known[t]=g.deck[0];mirrorNotice=t===0?L('鏡に映った次の中身：',"Mirror — ")+N[known[t]]:player[1]+L('が次の中身を見た。'," peeked at the next box.")}else if(i===1){g.deck.push(g.deck.shift());known=[null,null];mirrorNotice=L('カットで先頭のケースが入れ替わった。',"First box moved to the back.")}else if(i===2){g.boost=true;mirrorNotice=''}
  else if(i===3){g.hp[t]++;mirrorNotice=player[t]+L('のHPが1回復。'," recovered 1 HP.")}
  else if(i===4){g.ward[t]=true;mirrorNotice=player[t]+L('に護符。次の被ダメージを最大2軽減。'," can block up to 2 damage.")}
  else if(i===5){g.repeat=true;mirrorNotice=player[t]+L('は開封後にもう一手。',t===0?" get an extra turn.":" gets an extra turn.")}
  $('intro').hidden=true;
- if(t===1)Lines.item();log(player[t]+L('が「'," used ")+itemNames[i]+L('」を使った。',"."));play(['mirror','slide','coin','heal','mirror','coin'][i],.87,0,t ? .25 : -.25);render();return true;
+ if(t===1){if(stage>=4)speakV2(i===3?9:i===4?10:11);else Lines.item()}log(player[t]+L('が「'," used ")+itemNames[i]+L('」を使った。',"."));play(['mirror','slide','coin','heal','mirror','coin'][i],.87,0,t ? .25 : -.25);render();return true;
 }
-function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intro').hidden=true;busy=true;phase='deal';cardView='slide';before=[...g.hp];Lines.open(g.turn,p,itemUsed);const r=move(g,p);change=g.hp.map((v,i)=>v-before[i]);known=[null,null];mirrorNotice='';itemUsed=false;
+function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intro').hidden=true;busy=true;phase='deal';cardView='slide';before=[...g.hp];if(weekly?.token&&!g.turn){g.inputs.push((g.used*2+p).toString(16));g.used=0}beforeMove(p);const r=move(g,p);change=g.hp.map((v,i)=>v-before[i]);known=[null,null];mirrorNotice='';itemUsed=false;
  const opener=avatarName(p);
  let detail=r.note;
  if(g.winner===null&&g.turn===r.turn)detail+=' '+player[r.turn]+L('がもう一手！'," again!");
@@ -711,18 +831,19 @@ function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intr
  render();
  showFate(r);
  const settle=()=>{clearSeals();phase='settled';
- if(g.winner!==null)track('b2f_battle',{opponent:stage,result:['win','loss','draw'][g.winner]});
- if(endless&&g.winner===0)advanceRun();
+ if(g.winner!==null)track('b2f_battle',{opponent:stage,opponent_id:['kotetsu','midori','karasudo','host','shiranui','kamishiro'][stage],result:['win','loss','draw'][g.winner]});
+ finishV();if(endless&&g.winner===0)advanceRun();
  if(!free&&stage===3&&g.winner===0)saveClear();
  if(!free&&g.winner===1)losses++;
  else if(g.winner===0)losses=0;
  recordCard(r.card,player[p]);if(r.ghost!==null)recordCard(r.ghost,L('喰われた',"Devoured"),true);render();if(!wave)combat();if(!wave&&r.delta<0)play('strike',r.card===3 ? .88 : r.card>=4 ? .24 : .48,0,r.target ? .4 : -.4);
  if(r.delta>0&&r.card===0)play('heal',.64);
  if(g.winner!==null)play('end',.86,.64);
- const outcome=g.winner;timer=setTimeout(()=>{if(outcome!==2)Lines.result(r,outcome,g.hp[1],before[1]);timer=setTimeout(()=>{$('continue').disabled=false},free?520:outcome===0&&stage===0?4800:outcome===0&&stage===3?4050:520)},520);
+ const outcome=g.winner;timer=setTimeout(()=>{afterV2(r,outcome);timer=setTimeout(()=>{$('continue').disabled=false},free?520:outcome===0&&stage===0?4800:outcome===0&&stage===3?4050:520)},520);
  $('continue').disabled=true;
 
  };
+ if(wave&&stage>=4&&r.target===0&&!g.summoned){g.summoned=true;speakV2(2)}
  if(wave)timer=setTimeout(()=>castWave(r,settle),820);
  else timer=setTimeout(settle,r.card===BAKU?1640:([1300,0,0,890,1640][r.card]||1200));
  },1000);
@@ -730,6 +851,7 @@ function act(p){if(busy||g.winner!==null||phase!=='idle')return;unlock();$('intr
 function dealer(){
  if(busy||g.turn!==1||g.winner!==null)return;let w=counts(g.deck);
  const certain=w.filter(Boolean).length===1;
+ if(stage>=4)return rivalAI(w,certain);
  if(stage===0&&stock[1][1]&&g.deck.length>1&&g.hp[1]<=3)use(1,1);
  else if(stage===3&&stock[1][5]&&!certain)use(5,1);
  else if(stage>=2&&g.hp[1]<cap(1)&&stock[1][3])use(3,1);
@@ -744,7 +866,12 @@ function dealer(){
 $('self').onclick=()=>{if(g.turn===0)act(0)};
 $('other').onclick=()=>{if(g.turn===0)act(1)};
 $('continue').onclick=()=>{if(phase!=='settled')return;document.querySelectorAll('.bolt,.spark').forEach(el=>el.remove());unlock();if(g.winner!==null){
+ retryV2=stage>=4;
  if(g.winner===2)start(stage,losses);
+ else if(weekly){
+  if(g.winner===1&&weekly.token){menu();visitV(4);return}if(g.winner===1){if(weekAt().id!==weekly.id){menu();visitV(4);return}weekly.score=0}
+  retryV2=stage===weekFoe();start(weekFoe())
+ }
  else if(endless){if(session.sending)return;if(session.posted){menu();return}if(g.winner===0)start(wins%4);else results()}
  else if(free)start(stage);
  else if(g.winner===1&&losses<LOSS_LIMIT)start(stage,losses);
@@ -752,7 +879,7 @@ $('continue').onclick=()=>{if(phase!=='settled')return;document.querySelectorAll
  else if(g.winner===0&&stage<3)start(stage+1);
  else if(g.winner===0)beginEnding();
  else start();
- return}phase='idle';change=null;cardView='back';reveal=null;if(!g.deck.length){g.deck=fresh();round++;log(L('新しい黒箱が運ばれた。分身のHPはそのまま。',"New boxes. HP carries over."))}busy=false;render();if(g.turn===1)timer=setTimeout(dealer,g.eye?1700:520);};
+ return}phase='idle';change=null;cardView='back';reveal=null;if(!g.deck.length){g.deck=fresh();round++;log(L('新しい黒箱が運ばれた。分身のHPはそのまま。',"New boxes. HP carries over."))}busy=false;preparePlayer();render();if(g.turn===1)timer=setTimeout(dealer,g.eye?1700:520);};
 function requestTitle(){
  if(!$('mainMenu').hidden)return;
  if(phase==='settled'&&g.winner!==null){menu();return}
@@ -767,7 +894,7 @@ $('exitNow').onclick=()=>{$('exitMatch').close();menu()};
 $('backTitle').onclick=requestTitle;
 $('leave').onclick=()=>{
  if(phase!=='settled'||g.winner===null)return;
- if(endless&&g.winner===0)results();else requestTitle();
+ if(weekly?.token&&weekly.score)weekResult();else if(endless&&g.winner===0)results();else requestTitle();
 };
 $('restart').onclick=()=>{$('guide').close();if(endless&&wins&&phase==='settled'&&g.winner!==null)results();else if(free)requestTitle();else start()};
 document.querySelectorAll('dialog:not(#ending)').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
@@ -844,7 +971,7 @@ $('replay').onclick=()=>{Cinema.stop();showScene(0)};
 foes.forEach(([,name,,hp],i)=>{
  const btn=document.createElement('button');
  btn.innerHTML='<img src="'+artPath(i===3?'room':'guest'+i)+'" alt=""><strong>'+name+'</strong><small>HP '+hp+'</small>';
- btn.onclick=()=>{if(!cleared)return;unlock();free=true;track("b2f_start");start(i)};
+ btn.onclick=()=>{if(!unlockedV2())return;unlock();free=true;track("b2f_start");start(i)};
  $('fighters').append(btn);
 });
 $('seat').onclick=()=>{$('oathTitle').textContent=L('支配人','Host');$('oath').showModal()};
@@ -856,7 +983,7 @@ $('newGame').onclick=()=>{
   ?L('このブラウザのB2Fのクリア記録だけを消して、虎鉄戦から始めます。自由対戦と無限回廊は再クリアまで選べません。連勝記録は残ります。この操作は取り消せません。',"Erase your Story clear and start with Kotetsu? Free Duel and Endless will lock until you clear Story again. Streak records stay. This cannot be undone.")
   :L('まだクリア記録はありません。虎鉄戦から勝ち抜き戦を始めます。',"No clear saved. Story begins with Kotetsu.");
  $('confirmReset').textContent=cleared?L('記録を消して始める',"Reset and start"):L('第1戦から始める',"Start from Match 1");
- $('resetGame').showModal();
+ if(cleared)$('resetNote').textContent=previewV2?L('試遊版のクリア記録を消します。自由対戦と週替わりは試遊できます。','Reset the preview clear. Free Duel and Weekly remain available.'):L('クリア記録だけを消し、自由対戦・週替わり・無限回廊を再クリアまで閉じます。探索と連勝記録は残ります。取り消せません。','Erase the Story clear and lock Duel, Weekly and Endless until you clear Story again. Exploration and streaks remain. This cannot be undone.');$('resetGame').showModal();
 };
 $('cancelReset').onclick=()=>$('resetGame').close();
 $('confirmReset').onclick=()=>{
@@ -888,7 +1015,7 @@ function analytics(){
  window.gtag('config',ga,{cookie_prefix:'b2f',cookie_domain:'none',cookie_path:'/okaeri-0407-gen/b2f/',allow_google_signals:false,allow_ad_personalization_signals:false,page_location:publicGame,allow_enhanced_conversions:false});
  const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+ga;document.head.append(script)
 }
-function track(event,data={}){if(opted)window.gtag('event',event,{send_to:ga,game_title:'B2F',mode:endless?'endless':free?'duel':'story',...data})}
+function track(event,data={}){if(opted)window.gtag('event',event,{send_to:ga,game_title:'B2F',mode:weekly?'weekly':endless?'endless':free?'duel':'story',...data})}
 $('statsOpen').onclick=()=>$('privacy').showModal();
 for(const choice of ['yes','no'])$(choice+'Stats').onclick=()=>{opted=choice==='yes';storage.put('analytics',choice);analytics();$('privacy').close()};
 analytics();
@@ -1010,6 +1137,557 @@ $('getCard').onclick=async()=>{
  }catch{$('shareNote').textContent=L('画像を保存できませんでした。',"Could not save image.")}
 };
 
+const scriptsV2=[
+[
+['白縫よ。以前は外科医をしていたわ。','Shiranui. I used to be a surgeon.'],
+['それじゃあ、診察を始めましょう。','Let’s begin the examination.'],
+['白骸。執刀を開始して。','Hakugai. Make the first incision.'],
+['この確率なら、問題ないわ。','I can live with those odds.'],
+['あなたに任せるわ。','I’ll leave this one to you.'],
+['迷いが多いわね。','You hesitate too much.'],
+['そこが弱点ね。','There’s your weak spot.'],
+['切除するわ。','Time to cut it out.'],
+['予定通りね。','Right on schedule.'],
+['まだ処置は間に合う。','There’s still time to treat this.'],
+['想定の範囲内よ。','I planned for that.'],
+['次の処置に移るわ。','On to the next procedure.'],
+['興味深い症例ね。','An intriguing case.'],
+['少し計算が狂ったわね。','A slight miscalculation.'],
+['もう結果は見えているわ。','I know how this ends.'],
+['まだ手術は終わっていない。','The operation isn’t over.'],
+['精密診断。あなたの運命を切り開く。','Precision Diagnosis. I’ll lay your fate bare.'],
+['残念ね。救命できなかったわ。','A pity. I couldn’t save you.'],
+['そう……私の判断が間違っていたのね。','I see… I made the wrong call.'],
+['二人とも、処置不能ね。','We’re both beyond saving.'],
+['今度は違う方法を試しましょう。','Let’s try a different approach.']
+],[
+['出会いに感謝を。','I’m grateful our paths have crossed.'],
+['さあ、信じるものを証明してください。','Now, show me what you believe in.'],
+['偽神よ。迷える者に導きを。','Gishin, guide the lost.'],
+['すべては御導きのままに。','I shall follow where I’m led.'],
+['試練をお譲りしましょう。','I leave this trial to you.'],
+['迷いもまた、信仰の一部です。','Doubt, too, is part of faith.'],
+['これもまた試練です。','Another trial for you.'],
+['救済の時です。','The hour of salvation is here.'],
+['ありがたいことです。','What a blessing.'],
+['まだ私には使命がある。','I still have a mission.'],
+['恐れる必要はありません。','There’s nothing to fear.'],
+['祈りは届く。','Prayers are heard.'],
+['興味深い啓示ですね。','What an intriguing revelation.'],
+['ふふ……痛みもまた祝福です。','Heh… pain, too, is a blessing.'],
+['あなたにも救いが必要ですね。','You need salvation too.'],
+['信仰を試されているのですね。','My faith is being tested.'],
+['神託を授けましょう。選ぶのはあなたです。','Hear my prophecy. The choice is yours.'],
+['どうか、安らかに。','May you find peace.'],
+['なるほど……神は私を選ばなかった。','I see… I wasn’t chosen.'],
+['これもまた、神の御意思でしょう。','This too must be divine will.'],
+['再び巡り会えたことに感謝を。','I’m grateful we meet again.']
+]];
+function quoteV2(s,n){return scriptsV2[s-4][n][Number(english)]}
+function afterV2(r,outcome){
+ if(stage<4){if(outcome!==2)Lines.result(r,outcome,g.hp[1],before[1]);return}
+ if(outcome!==null)return speakV2([18,17,19][outcome],true);
+ if(g.hp[1]<=3&&before[1]>3)speakV2(15);
+ else if(r.card>=4)speakV2(12);
+ else if(r.card===0&&r.p===1)speakV2(8);
+ else if(r.delta<0)speakV2(r.target?13:r.delta<=-2?7:g.hp[1]-g.hp[0]>=3?14:6);
+}
+
+// Clip table is shared by the bundled preview and the site build.
+const guestCues={"4-1":{"name":"shiranui-01","in":0,"out":2.53,"next":1.022,"offset":0,"len":41004,"lufs":-18.4,"peak":-3.0},"4-3":{"name":"shiranui-03","in":3.08,"out":5.4,"next":0,"offset":41004,"len":37660,"lufs":-18.4,"peak":-2.9},"4-4":{"name":"shiranui-04","in":6.04,"out":7.59,"next":0,"offset":78664,"len":25539,"lufs":-18.3,"peak":-2.3},"4-5":{"name":"shiranui-05","in":8.09,"out":9.71,"next":0,"offset":104203,"len":26793,"lufs":-18.7,"peak":-3.3},"4-6":{"name":"shiranui-06","in":10.32,"out":11.88,"next":0,"offset":130996,"len":25539,"lufs":-18.4,"peak":-2.9},"4-7":{"name":"shiranui-07","in":12.46,"out":13.75,"next":0,"offset":156535,"len":21359,"lufs":-19.6,"peak":-2.2},"4-8":{"name":"shiranui-08","in":14.32,"out":15.71,"next":0,"offset":177894,"len":23031,"lufs":-18.4,"peak":-4.6},"4-9":{"name":"shiranui-09","in":16.26,"out":17.8,"next":0,"offset":200925,"len":25121,"lufs":-18.6,"peak":-2.3},"4-10":{"name":"shiranui-10","in":18.35,"out":20.1,"next":0,"offset":226046,"len":28465,"lufs":-18.4,"peak":-3.4},"4-12":{"name":"shiranui-12","in":20.65,"out":22.39,"next":0,"offset":254511,"len":28465,"lufs":-18.4,"peak":-3.9},"4-13":{"name":"shiranui-13","in":22.49,"out":24.6,"next":0,"offset":282976,"len":34316,"lufs":-18.5,"peak":-2.3},"4-14":{"name":"shiranui-14","in":25.16,"out":27.09,"next":0,"offset":317292,"len":31390,"lufs":-18.2,"peak":-2.8},"4-15":{"name":"shiranui-15","in":27.66,"out":29.62,"next":0,"offset":348682,"len":32226,"lufs":-18.5,"peak":-2.3},"4-17":{"name":"shiranui-17","in":30.26,"out":33.38,"next":1.545,"offset":380908,"len":50617,"lufs":-18.3,"peak":-2.5},"4-18":{"name":"shiranui-18","in":34.03,"out":37.99,"next":1.495,"offset":431525,"len":63991,"lufs":-18.3,"peak":-2.5},"5-0":{"name":"kamishiro-00","in":0,"out":1.52,"next":0,"offset":495516,"len":25121,"lufs":-18.7,"peak":-5.0},"5-1":{"name":"kamishiro-01","in":2.04,"out":5.24,"next":1.125,"offset":520637,"len":51870,"lufs":-18.4,"peak":-2.8},"5-4":{"name":"kamishiro-04","in":5.74,"out":7.73,"next":0,"offset":572507,"len":32644,"lufs":-18.7,"peak":-3.5},"5-5":{"name":"kamishiro-05","in":8.18,"out":11.16,"next":1.445,"offset":605151,"len":48527,"lufs":-18.4,"peak":-3.1},"5-7":{"name":"kamishiro-07","in":11.78,"out":13.29,"next":0,"offset":653678,"len":24703,"lufs":-18.4,"peak":-3.1},"5-8":{"name":"kamishiro-08","in":13.72,"out":15.16,"next":0,"offset":678381,"len":23867,"lufs":-18.4,"peak":-2.8},"5-9":{"name":"kamishiro-09","in":15.86,"out":18.06,"next":0,"offset":702248,"len":35988,"lufs":-18.3,"peak":-4.4},"5-10":{"name":"kamishiro-10","in":18.56,"out":20.42,"next":0,"offset":738236,"len":30555,"lufs":-18.5,"peak":-3.7},"5-11":{"name":"kamishiro-11","in":20.68,"out":22.16,"next":0,"offset":768791,"len":24285,"lufs":-18.2,"peak":-4.2},"5-12":{"name":"kamishiro-12","in":22.49,"out":24.47,"next":0,"offset":793076,"len":32226,"lufs":-18.4,"peak":-4.4},"5-13":{"name":"kamishiro-13","in":24.78,"out":28.46,"next":1.755,"offset":825302,"len":59394,"lufs":-18.7,"peak":-2.4},"5-14":{"name":"kamishiro-14","in":29.1,"out":31.37,"next":0,"offset":884696,"len":36824,"lufs":-18.6,"peak":-2.3},"5-17":{"name":"kamishiro-17","in":31.95,"out":33.87,"next":1.065,"offset":921520,"len":31390,"lufs":-18.6,"peak":-2.4},"5-18":{"name":"kamishiro-18","in":34.07,"out":38.1387,"next":1.935,"offset":952910,"len":65663,"lufs":-18.6,"peak":-2.7}};
+const guestCache=new Map();
+for(const [k,row] of Object.entries(guestCues)){
+ clipOffsets['new/'+k]=['guests21',row.offset,row.offset+row.len];
+}
+const guestStarts={
+ '4-1':['それじゃあ、','Let’s begin'],
+ '4-17':['残念ね。','A pity.'],
+ '4-18':['そう……','I see…'],
+ '5-1':['さあ、','Now,'],
+ '5-5':['迷いもまた、','Doubt, too,'],
+ '5-13':['ふふ……','Heh…'],
+ '5-17':['どうか、','May you'],
+ '5-18':['なるほど……','I see…']
+};
+let guestLine=null,idleTimer,quietUntil=0;
+function guestGain(){return $('sound').checked?Number($('voiceVol').value)/100:0}
+function adjustGuest(){
+ const line=guestLine;
+ if(!line?.node)return;
+ const now=line.ctx.currentTime;
+ line.gain.gain.setTargetAtTime(guestGain(),now,.008);
+ Cinema.duck(guestGain()>0);
+}
+function stopGuest(){
+ const line=guestLine;
+ if(!line)return;
+ guestLine=null;
+ cancelAnimationFrame(line.frame);
+ if(line.mode==='match')$('caption').hidden=true;
+ if(line.mode==='review')$('reviewText').textContent='';
+ if(line.node){
+  const now=line.ctx.currentTime;
+  line.gain.gain.cancelScheduledValues(now);
+  line.gain.gain.setTargetAtTime(0,now,.006);
+  line.node.stop(now+.035);Cinema.duck(false)
+ }
+}
+function drawGuest(line){
+ if(guestLine!==line)return;
+ const show=$('captions').checked;
+ if(line.mode==='match'){
+  $('speaker').textContent=foes[line.s][1];$('quote').textContent=line.text;
+  $('caption').hidden=!show;
+ }else if(line.mode==='review')$('reviewText').textContent=show?line.text:'';
+ else if($('barVoice'))$('barVoice').textContent=show?foes[line.s][1]+'「'+line.text+'」':'';
+}
+async function guestBuffer(key,ctx){
+ if(!guestCache.has(key)){
+  const p=readClip('new/'+key).then(data=>{
+   if(!data)throw Error('Guest bank unavailable');
+   return new Promise((ok,no)=>ctx.decodeAudioData(data,ok,no))
+  }).catch(()=>{guestCache.delete(key);soundBanks.delete('guests21');return null});
+  guestCache.set(key,p);
+ }
+ return guestCache.get(key);
+}
+async function guestSay(s,n,mode){
+ stopGuest();
+ const key=s+'-'+n, cue=guestCues[key], full=quoteV2(s,n);
+ const line=guestLine={s,n,mode,key,text:guestStarts[key]?.[Number(english)]||full};
+ const ctx=Cinema.context();
+ if(cue&&ctx&&guestGain()>0){
+  const clip=await guestBuffer(key,ctx);
+  if(guestLine!==line)return;
+  if(clip&&guestGain()>0&&ctx.state==='running'){
+   line.ctx=ctx;line.node=ctx.createBufferSource();line.node.buffer=clip;
+   line.gain=ctx.createGain();line.gain.gain.value=guestGain();
+   line.node.connect(line.gain);line.gain.connect(ctx.destination);
+   Cinema.duck(true);line.started=ctx.currentTime;line.node.start(line.started);
+  }
+ }
+ const wall=performance.now();
+ const total=Math.max(1.25,line.node?.buffer.duration??(cue?cue.out-cue.in+.05:2.4));
+ function tick(){
+  if(guestLine!==line)return;
+  const elapsed=line.node?ctx.currentTime-line.started:(performance.now()-wall)/1000;
+  if(elapsed>total+.06){stopGuest();return}
+  if(!line.drawn||line.text!==full&&elapsed>=cue.next){
+   if(elapsed>=(cue?.next||0))line.text=full;
+   drawGuest(line);line.drawn=true;
+  }
+  line.frame=requestAnimationFrame(tick);
+ }
+ tick()
+}
+$('captions').addEventListener('change',()=>{if(guestLine)drawGuest(guestLine);else if($('barVoice'))$('barVoice').hidden=!$('captions').checked});
+$('sound').addEventListener('change',adjustGuest);
+$('voiceVol').addEventListener('input',adjustGuest);
+function speakV2(n,force=false){
+ if(stage<4)return;
+ if(!force&&(guestLine||performance.now()<quietUntil))return;
+ // Never replace the guest's opening audio with an unvoiced skill tooltip.
+ if(n===16&&guestLine?.n===1)return;
+ quietUntil=performance.now()+1550;
+ guestSay(stage,n,'match')
+}
+function openingV2(lobby){
+ stopGuest();clearTimeout(idleTimer);Lines.stop();quietUntil=0;
+ if($('reviewV'))$('reviewV').hidden=!lobby;
+ if(stage<4)return Lines.reset(stage,player[1],lobby);
+ $('seat').hidden=true;$('choices').hidden=false;
+ speakV2(retryV2?20:1);retryV2=false;
+}
+
+const previewV2=false;
+const unlockedV2=()=>previewV2||cleared;
+let weekly=null,retryV2=false;
+const rulesV2=[
+ [L('白と黒','Black & White'),L('白縫と神代が交互に現れる。両者HP4。','Alternate Shiranui and Kamishiro. Both start at 4 HP.')],
+ [L('一撃必死','One Life'),L('両者HP1。食餌と回復系の箱、薬、護符は出ない。','1 HP each. No healing boxes, tonic or ward.')],
+ [L('二重奏','Duet'),L('直接ダメージが2倍。','Direct damage is doubled.')],
+ [L('飢えた卓','Famine'),L('食餌3個が波動弾に変化。','Three Blessings become Pulse Orbs.')],
+ [L('無防備','Defenseless'),L('護符と白い仮面がない。','No wards or White Masks.')],
+ [L('神託の夜','Night of Prophecy'),L('相手は神代のみ。両者HP3。','Only Kamishiro. Both start at 3 HP.')],
+ [L('無影灯','Operating Light'),L('相手は白縫のみ。銀の鏡は使えない。','Only Shiranui. No Silver Mirrors.')],
+ [L('消耗戦','Attrition'),L('勝つたびに自分の初期HPが1減少。最低1。','Start with 1 less HP per win, down to 1.')]
+];
+function weekAt(now=Date.now()){
+ const date=new Date(now+32400000);
+ date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);
+ date.setUTCHours(0,0,0,0);
+ const k=(date-Date.UTC(2026,11,21))/604800000;
+ return {id:date.toISOString().slice(0,10),rule:((k%8)+8)%8};
+}
+const ruleIs=n=>weekly?.rule===n;
+function weekFoe(){return ruleIs(5)?5:ruleIs(6)?4:4+weekly.score%2}
+function weekDeck(){
+ const bag=Array.from({length:11},(_,i)=>i+4).filter(i=>!(ruleIs(1)&&[5,10].includes(i)||ruleIs(4)&&i===13));
+ slot=bag[Math.floor(weekRandom()*bag.length)];
+ const meals=ruleIs(1)?0:ruleIs(3)?1:4;
+ const a=[...Array(meals).fill(0),...Array(7-meals).fill(1),2,3,slot];
+ for(let i=a.length-1;i;i--){let j=Math.floor(weekRandom()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
+}
+function initDuel(){
+ g.reads=[];g.skillUsed=false;g.prophecy=null;g.prevent=false;
+ if(weekly){
+  if(ruleIs(0)||ruleIs(1)||ruleIs(5))g.hp.fill(ruleIs(0)?4:ruleIs(1)?1:3);
+  if(ruleIs(7))g.hp[0]=Math.max(1,6-weekly.score);
+  stock.forEach(hand=>{if(ruleIs(1))hand[3]=false;if(ruleIs(1)||ruleIs(4))hand[4]=false;if(ruleIs(6))hand[0]=false});
+ }
+}
+function preparePlayer(){
+ clearTimeout(idleTimer);
+ if(stage<4||g.turn!==0||g.winner!==null)return;
+ idleTimer=setTimeout(()=>{if(!busy&&g.turn===0&&phase==='idle')speakV2(5)},14500);
+ if(stage!==5||g.skillUsed||g.hp[1]>3)return;
+ const tendency=g.reads.slice(-3).reduce((a,p)=>a+(p?1:-1),0);
+ const dist=counts(g.deck);
+ g.prophecy=tendency?Number(tendency>0):Number(dist[1]+dist[2]>=dist[0]);
+ g.skillUsed=true;signatureFx(5);speakV2(16,true);
+ log(L('神託の予言　','Prophecy · ')+avatarName(g.prophecy));
+}
+function beforeMove(p){
+ clearTimeout(idleTimer);
+ if(stage<4){Lines.open(g.turn,p,itemUsed);return}
+ g.prevent=g.turn===0&&p===g.prophecy;
+ if(g.turn===0){g.reads.push(p);g.prophecy=null}
+ else if(!itemUsed)speakV2(p?3:4);
+}
+function oracleGuard(t,d){
+ if(t!==1||!g.prevent||!d)return d;
+ g.prevent=false;return d-1
+}
+function rivalAI(w,certain){
+ const scan=stage===4&&g.hp[1]<=3&&!g.skillUsed;
+ if(scan){
+  g.skillUsed=true;known[1]=g.deck[0];signatureFx(4);speakV2(16,true);
+  log(L('精密診断で白縫が中身を確認。','Shiranui inspected the box.'));
+ }
+ if(g.eye||certain)known[1]=g.deck[0];
+ const k=known[1],h=g.hp[1];
+ if(k!==null&&[1,2].includes(k)&&!g.mask[0]&&stock[1][2])use(2,1);
+ else if(h<=2&&stock[1][3])use(3,1);
+ else if(k===null&&stage===5&&stock[1][5]&&h>=4)use(5,1);
+ else if(k===null&&stock[1][0]&&(stage===4||h<=4))use(0,1);
+ else if(h<=4&&!g.ward[1]&&stock[1][4])use(4,1);
+ else if(h<cap(1)&&stock[1][3])use(3,1);
+ else if(stock[1][5])use(5,1);
+ if(scan){mirrorNotice=L('精密診断 · 白縫が箱を確認した。','Precision Diagnosis · Box inspected.');render()}
+ const seen=known[1];
+ if(seen!==null)w=D.map((_,i)=>Number(i===seen));
+ function value(p){
+  return w.reduce((s,n,i)=>{
+   if(!n)return s;
+   let v=0;
+   if(i<4){
+    const e=impact(i,g.hp,p,g.boost);
+    let t=e.target;
+    if(e.power<0){
+     if(g.mask[t])t=1-t;
+     const d=Math.max(0,-e.power-(g.ward[t]?2:0));
+     v=(t?-1:1)*(d>=g.hp[t]?24:d);
+    }else v=(t?1:-1)*e.delta+(p===1?.48:0);
+   }else v=(p?1:-1)*({4:Math.max(1,Math.floor(g.hp[p]/2))-g.hp[p],6:-1.8,7:-.6,8:stock[p].filter(Boolean).length<stock[1-p].filter(Boolean).length?1:-1,9:-1,10:1,13:1.8}[i]||0);
+   return s+n*v
+  },0)
+ }
+ const a=value(0),b=value(1),pick=a===b?(stage===5?1:0):Number(b>a);
+ timer=setTimeout(()=>act(pick),scan?2100:itemUsed?1450:950)
+}
+function renderDuel(result){
+ ['self','other'].forEach(id=>$(id).classList.remove('foretold'));if(stage<4)return;
+ if(result&&g.stamp)$('tip').textContent=!diskOK?L('保存できません。','Storage unavailable.'):completeV()?L('双印達成　バーの闇市場が開きました。','Twin Seals complete · Market open at the bar.'):L('契約「双印」に一つ目の印が刻まれた。','Twin Seals · First seal earned.');
+ const prophecy=phase==='idle'&&g.prophecy!==null;
+ ['self','other'].forEach((id,i)=>$(id).classList.toggle('foretold',prophecy&&i===g.prophecy));
+ if(prophecy)$('tip').textContent=L('神託「','Prophecy · ')+avatarName(g.prophecy)+L('が開封」的中で神代の被ダメージ−1。',' opens. If correct, Kamishiro blocks 1.')+' '+$('tip').textContent;
+ if(weekly){
+  if(weekly.unsaved)$('tip').textContent+=L(' 記録を保存できません。',' Score not saved.');
+  $('path').textContent=rulesV2[weekly.rule][0]+' · '+weekly.score+L('勝','W');
+  if(result&&g.winner!==2){
+   $('cue').textContent=weekly.score+L('連勝',' wins')+(g.winner===0?L('　次は',' · Next: ')+foes[weekFoe()][1]:L('で終了',' · Run over'));
+   $('continue').textContent=g.winner===0?L('次の対戦へ','Next duel'):L('もう一度挑戦','New run');
+  }
+ }
+}
+
+const roomsV2=[
+ [L('ロビー','Lobby'),L('赤い絨毯に、濡れた足跡が二人分。どちらも奥へ続いている。','Two sets of wet footprints cross the red carpet. Both lead further inside.')],
+ [L('対戦室','Duel room'),L('空いている席はひとつ。向かいに座る相手を選ぶ。','One empty chair. Choose who sits across from you.')],
+ [L('バー','Bar'),L('氷がひとつ、グラスの中で割れた。誰に声をかける？','Ice cracks in a glass. Who will you approach?')],
+ [L('呪具保管庫','Relic vault'),L('十一の呪具。通常の黒箱に混じるのは、このうち一つ。','Eleven relics. One hides among the ordinary boxes.')],
+ [L('支配人室','Host’s office'),L('台帳は、毎週月曜の午前零時に書き換わる。','The ledger turns a page every Monday at midnight.')],
+ [L('地下三階への扉','Door to B3F'),L('封鎖中。鎖は冷たいのに、鍵穴からは生ぬるい風が吹いている。','Sealed. The chains are cold, but a warm draft slips through the keyhole.')]
+];
+const explore=$('floorV2'),content=$('sceneV2');
+const keyV2='v2.floor.1';
+let diskOK=true;
+function loadV2(key,def){try{return JSON.parse(storage.get(key))??def}catch{return def}}
+let stateV2=loadV2(keyV2,{});
+if(!stateV2||typeof stateV2!=='object'||Array.isArray(stateV2))stateV2={};
+function persist(){diskOK=storage.put(keyV2,JSON.stringify(stateV2));syncTrim()}
+function syncTrim(){$('board').dataset.trim=['silver','gold'].includes(stateV2.trim)?stateV2.trim:''}
+function elV(tag,text,cls='',parent=content){
+ const a=document.createElement(tag);a.textContent=text;a.className=cls;parent.append(a);return a;
+}
+function buttonV(label,fn,parent,cls=''){const b=elV('button',label,cls,parent);b.onclick=fn;return b}
+function headingV(name){elV('h3',name)}
+function lockV(){if(unlockedV2())return false;elV('p',L('勝ち抜き戦をクリアすると解放。','Clear Story to unlock.'),'notice');return true}
+function fightV(i,w=null){
+ if(!unlockedV2())return;
+ explore.close();unlock();free=true;endless=false;weekly=w;if(w)track('b2f_week_start',{week_id:w.id,rule_id:w.rule,ranked:Number(!!w.token)});track('b2f_start');start(i);
+}
+function guestsV(talk){
+ const cards=elV('div','','guestsV');
+ for(const i of [4,5]){
+  const [role,name,avatar,hp,skill]=foes[i];
+  const box=elV('section','','guestV',cards);
+  const img=elV('img','','',box);img.src=artPath('guest'+i);img.alt=name;
+  elV('b',name+'  /  '+avatar,'',box);
+  elV('small',role+' · HP '+hp,'',box);
+  if(!talk)elV('p',skill,'',box);
+  const btn=buttonV(talk?L('話す','Talk'):L('対戦する','Duel'),()=>{
+   if(!talk)return fightV(i);
+   stateV2['bar'+i]=true;persist();
+   const tip=i===4?L('脈を取るのは、残り三つになった頃。怖いなら、先に護符を貼っておくことね。','At three or less, I check your pulse. Put up a ward beforehand if that scares you.'):L('同じ仕草を繰り返す方ほど、私の言葉をよく信じてくださいます。','People who repeat themselves are the first to believe my words.');
+   $('lineV').replaceChildren();
+   elV('span','','',$('lineV')).id='barVoice';
+   elV('small',L('手がかり　','Hint · ')+tip,'',$('lineV'));
+   unlock();guestSay(i,0,'bar');play('coin',.28);$('lineV').scrollIntoView({block:'nearest'});
+  },box);
+  btn.disabled=!talk&&!unlockedV2();
+ }
+ if(talk)elV('p','','notice').id='lineV';else lockV();
+}
+function contractV(){
+ headingV(L('契約書　双印','Contract · Twin Seals'));
+ elV('p',L('契約後、自由対戦で二人に各1勝。報酬は闇市場の特別な卓装。','After signing, beat both guests in Free Duel to unlock two table finishes.'));
+ if(!stateV2.signed)buttonV(L('署名する','Sign'),()=>{stateV2.signed=true;persist();visitV(0)});
+ else elV('p',[4,5].map(i=>(stateV2['win'+i]?'◆ ':'◇ ')+foes[i][1]).join('　')+(completeV()?L('　達成',' · Complete'):''),'notice');
+}
+const completeV=()=>stateV2.win4&&stateV2.win5;
+function marketV(){
+ headingV(L('闇市場　卓装','Black market · Finishes'));
+ if(!completeV()){elV('p',L('ロビーで契約「双印」を達成すると開店。','Complete Twin Seals in the lobby to open.'));return}
+ const row=elV('div','','vrow');
+ for(const [id,name] of [['',L('標準','Standard')],['silver',L('銀糸','Silver')],['gold',L('金環','Gold')]])
+ buttonV(((stateV2.trim||'')===id?'◆ ':'')+name,()=>{stateV2.trim=id;persist();visitV(2)},row);
+}
+function boardV(id){
+ const rows=loadV2('v2.week.'+id,[]);
+ return Array.isArray(rows)?rows.filter(r=>typeof r?.name==='string'&&Number.isInteger(r.score)&&r.score>0).slice(0,10):[]
+}
+function finishV(){
+ if(weekly?.token&&g.winner!==null&&g.winner!==1)weekly.rounds.push(g.inputs.join(''));
+ if(g.winner!==0||stage<4)return;
+ if(weekly){
+  weekly.score++;track('b2f_week_win',{week_id:weekly.id,rule_id:weekly.rule,streak:weekly.score});
+  const rows=boardV(weekly.id).filter(r=>r.name!==weekly.name||r.score>weekly.score);
+  if(!rows.some(r=>r.name===weekly.name))rows.push({score:weekly.score,name:weekly.name});
+  if(!storage.put('v2.week.'+weekly.id,JSON.stringify(rows.sort((a,b)=>b.score-a.score).slice(0,10))))weekly.unsaved=true;
+ }else if(free&&stateV2.signed){g.stamp=!stateV2['win'+stage];stateV2['win'+stage]=true;persist()}
+}
+function weekV(){
+ const w=weekAt(),[title,details]=rulesV2[w.rule];
+ headingV(L('週替わり　','Weekly · ')+title);
+ elV('p',w.id+L(' 開始 ／ 月曜 0時 更新（日本時間）',' · Mon 00:00 JST'),'notice');
+ elV('p',details+L(' 1敗で終了。引き分けは再戦。',' A loss ends the run. Replay draws.'));
+ if(!lockV())weekControls(w);
+ if(!previewV2){
+  headingV(L('週間ランキング　世界 TOP 50','Weekly · Global top 50'));
+  const panel=elV('section');panel.id='weekScores';panel.setAttribute('aria-live','polite');loadWeekScores(w,panel);
+ }
+ headingV(L('週間ランキング　端末内 TOP 10','Weekly top 10 · This device'));
+ const rows=boardV(w.id);
+ if(!rows.length)elV('p',L('まだ記録がありません。','No scores yet.'));
+ rows.forEach((r,i)=>elV('p',String(i+1).padStart(2,'0')+'　'+r.name+'　'+r.score+L('勝','W'),'scoreV'));
+}
+function visitV(i){
+ if(guestLine?.mode==='bar')stopGuest();
+ if(!explore.open){explore.showModal();track('b2f_explore')}
+ track('b2f_room',{room_id:['lobby','table','bar','vault','office','door'][i]});
+ stateV2.visited=(stateV2.visited|0)|(1<<i);persist();
+ explore.dataset.place=i;
+ $('viewV').style.backgroundPosition=(i%2?'100%':'0%')+' '+Math.floor(i/2)*50+'%';
+ $('nameV').textContent=roomsV2[i][0];$('countV').textContent='B2F   /   0'+(i+1)+'     ·     '+L('探索 ','Visited ')+((stateV2.visited&63).toString(2).split('1').length-1)+' / 6';
+ $('mapV').replaceChildren();content.replaceChildren();elV('p',roomsV2[i][1]);
+ roomsV2.forEach(([title],n)=>{
+  const b=buttonV((stateV2.visited&(1<<n)?'◆ ':'◇ ')+title,()=>visitV(n),$('mapV'));
+  b.setAttribute('aria-current',String(n===i));
+ });
+ if(!diskOK)elV('p',L('保存できません。この画面の間だけ有効です。','Storage unavailable. Changes are temporary.'),'notice');
+ if(i===0){
+  const row=elV('div','','vrow');
+  buttonV(L('対戦室へ','Duel room'),()=>visitV(1),row,'primeV');buttonV(L('バーで話す','Visit bar'),()=>visitV(2),row);
+  contractV();
+ }else if(i===1)guestsV(false);
+ else if(i===2){guestsV(true);marketV()}
+ else if(i===3){const grid=elV('div','','vaultV');grid.innerHTML=$('catalog').innerHTML}
+ else if(i===4)weekV();
+ else{
+  const feedback=elV('p','','notice');
+  buttonV(L('扉を叩く','Knock'),()=>{play('case',.8);play('case',.48,.55);feedback.textContent=L('二度目は、向こうから聞こえた。','The second knock came from the other side.');stateV2.knock=true;persist()});
+  if(stateV2.knock)feedback.textContent=L('扉は固く閉ざされている。','Still sealed.');
+ }
+ $('bodyV').scrollTop=0;
+}
+$('goV').textContent=L('地下賭博場を探索','Explore B2F');$('weekV').textContent=L('週替わり挑戦','Weekly run');
+$('goV').onclick=()=>visitV(0);$('weekV').onclick=()=>visitV(4);
+$('closeV').textContent=L('タイトルへ','Title');$('closeV').onclick=()=>explore.close();
+explore.addEventListener('close',()=>{if(guestLine?.mode==='bar')stopGuest()});
+syncTrim();
+const playGuide=$('guide').querySelector('ul');
+for(const text of [
+ L('探索 ｜ ロビーで「双印」に署名。自由対戦で白縫と神代に各1勝すると、バーの闇市場で卓装を選べます。','Explore · Sign Twin Seals in the lobby. Defeat both new guests in Free Duel for table finishes at the bar.'),
+ L('週替わり ｜ 勝ち抜き戦クリア後に解放。週の開始時刻は日本時間の月曜0時。週間記録は月曜0時まで任意で公開でき、支配人室で取り下げられます。','Weekly · Clear Story to unlock. Runs belong to the week they started in. Resets Monday 00:00 JST. Post before the reset or withdraw in the office.'),
+ ...[4,5].map(i=>foes[i][1]+' / '+foes[i][2]+' — '+foes[i][4])
+])elV('li',text,'',playGuide);
+
+// The server and game advance the same deck for ranked games only.
+function weekRandom(){
+ if(!weekly?.token)return Math.random();
+ weekly.rng=(Math.imul(1664525,weekly.rng)+1013904223)>>>0;
+ return weekly.rng/4294967296
+}
+const rankUrl=endpoint.replace(/\/api$/,'/weekly');
+async function weeklyAPI(data){
+ const aborter=new AbortController(),timeout=setTimeout(()=>aborter.abort(),6000);
+ try{
+  const r=await fetch(rankUrl,{method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,credentials:'omit',cache:'no-store',signal:aborter.signal});
+  const info=await r.json();
+  if(!r.ok||!info.week)throw Error(info.error||'unavailable');
+  return info
+ }finally{clearTimeout(timeout)}
+}
+const publishWeek=$('weekPublish');
+function weekResult(){
+ const run=weekly;
+ if(!run||!run.score||!run.token||run.published){menu();return}
+ publishWeek.replaceChildren();
+ heading('B2F  /  '+rulesV2[run.rule][0]);
+ function heading(t){elV('h2',t,'',publishWeek)}
+ elV('p',run.name+'　'+run.score+L('連勝',' wins'),'scoreV',publishWeek);
+ const info=elV('p',L('名前と連勝数を今週のランキングに公開します。検証用に対戦手順を送信し、この挑戦を終了します。同じ端末の最高記録だけが残ります。','Post your name and streak for this week. Your moves are sent for verification. This ends the run. Only your best on this device is kept.'),'',publishWeek);
+ const post=buttonV(L('記録を公開する','Post score'),async()=>{
+  post.disabled=cancel.disabled=back.disabled=run.sending=true;
+  try{
+   const player=storage.get('v21.owner')||crypto.randomUUID();
+   if(!storage.put('v21.owner',player))throw Error('storage');
+   const res=await weeklyAPI({action:'post',token:run.token,player,name:run.name,rounds:run.rounds,wins:run.score});
+   run.published=true;storage.put('v21.posted',run.id);
+   info.textContent=L('今週の最高記録　','Weekly best · ')+res.wins+L('連勝 ／ 第',' wins · #')+res.place+L('位','');
+   post.hidden=cancel.hidden=true;back.textContent=L('週間ランキングへ','Weekly standings');
+  }catch(e){
+   info.textContent=e.message==='storage'?L('端末に保存できないため登録できません。','Enable local storage to publish.'):e.message==='expired'?L('今週の受付は終了しました。','This week has ended.'):L('記録を確認できませんでした。端末の記録は残ります。','Could not verify. Your local score is kept.');
+   post.disabled=false
+  }finally{cancel.disabled=back.disabled=run.sending=false}
+ },publishWeek);
+ const cancel=buttonV(L('戻る','Back'),()=>publishWeek.close(),publishWeek);
+ const back=buttonV(L('公開せずタイトルへ','Exit without posting'),()=>{publishWeek.close();menu();if(run.published)visitV(4)},publishWeek);
+ publishWeek.showModal()
+}
+publishWeek.onclick=null;
+publishWeek.oncancel=e=>{if(weekly?.sending||weekly?.published)e.preventDefault()};
+async function loadWeekScores(w,panel){
+ panel.replaceChildren();
+ elV('p',L('記録を照合中…','Loading scores…'),'',panel);
+ try{
+  const data=await weeklyAPI();
+  if(!panel.isConnected)return;
+  panel.replaceChildren();
+  if(w.id!==data.week){elV('p',L('端末の日付を確認してください。','Check your device date.'),'',panel);return}
+  if(!data.rows.length)elV('p',L('今週の最初の勝者を待っています。','Waiting for the first win.'),'',panel);
+  let place=0;
+  data.rows.forEach((r,i)=>{if(!i||r.wins!==data.rows[i-1].wins)place=i+1;
+   const line=elV('div','','wRank',panel);
+   elV('span','#'+place,'',line);elV('b',r.name,'',line);elV('span',r.wins+L('勝',' W'),'',line)
+  });
+ }catch{panel.replaceChildren();elV('p',L('通信できません。端末内で遊べます。','Offline. Local play available.'),'',panel)}
+ buttonV(L('更新','Refresh'),()=>loadWeekScores(w,panel),panel);
+ if(storage.get('v21.owner')&&storage.get('v21.posted')===w.id)buttonV(L('自分の記録を取り下げる','Withdraw my score'),async e=>{
+  if(!confirm(L('今週の公開記録を取り下げますか？','Remove this week’s public score?')))return;
+  e.currentTarget.disabled=true;
+  try{await weeklyAPI({action:'remove',week:w.id,player:storage.get('v21.owner')});storage.put('v21.posted','');loadWeekScores(w,panel)}
+  catch{elV('p',L('取り下げ失敗。更新して再試行してください。','Removal failed. Refresh to retry.'),'',panel)}
+ },panel);
+}
+function weekControls(w){
+ const input=elV('input','','weekName');input.maxLength=16;input.placeholder=L('表示名・@アカウント名','Nickname or @handle');input.setAttribute('aria-label',input.placeholder);input.value=storage.get('v2.nick')||'';
+ const status=elV('p',L('勝利後「記録・公開」から任意で投稿。名前は自己申告です。','Post from Scores after a win. Names are self-reported.'),'notice');
+ const row=elV('div','','vrow');
+ async function begin(online){
+  if(weekAt().id!==w.id)return visitV(4);
+  const name=input.value.trim()||L('招待客','Guest');
+  if(online&&!/^@?[\p{L}\p{N}ー_. ・-]{1,16}$/u.test(name)){status.textContent=L('16文字以内の名前を入力してください。','Use letters, digits, spaces, _ or .');return}
+  let info={};
+  if(online){
+   go.disabled=local.disabled=true;input.disabled=true;status.textContent=L('卓を準備中…','Preparing…');
+   try{
+    const r=await weeklyAPI({action:'begin',week:w.id});
+    if(r.week!==w.id||r.rule!==w.rule||!r.token)throw Error();
+    if(!explore.open||!go.isConnected)return;
+    info={token:r.token,rng:r.seed,rounds:[]}
+   }catch{
+    go.disabled=local.disabled=input.disabled=false;
+    status.textContent=L('接続できません。再試行するか、端末内で挑戦してください。','Cannot connect. Retry or play locally.');return
+   }
+  }
+  storage.put('v2.nick',name);fightV(w.rule===5?5:4,{...w,...info,name,score:0});
+ }
+ const go=buttonV(L('ランキング挑戦','Ranked run'),()=>begin(true),row,'primeV');
+ const local=buttonV(L('端末内で挑戦','Local run'),()=>begin(false),row);
+ if(previewV2){go.hidden=true;local.classList.add('primeV');go.classList.remove('primeV')}
+}
+
+readClear();
+const bulletin=$('bulletin'),bulletinKey='v21.notice.1';
+function openBulletin(){
+ if(!bulletin.open)bulletin.showModal()
+}
+function closeBulletin(){storage.put(bulletinKey,'seen');bulletin.close()}
+bulletin.innerHTML='<div class="portraits"><figure><img alt="" src="'+artPath('guest4')+'"><figcaption>'+L('白縫','Shiranui')+'</figcaption></figure><figure><img alt="" src="'+artPath('guest5')+'"><figcaption>'+L('神代','Kamishiro')+'</figcaption></figure></div>';
+elV('small','B2F   /   UPDATE   2.1','',bulletin);
+elV('h2',L('新たな招待客が、地下二階に到着しました。','Two new guests have arrived on B2F.'),'',bulletin).id='bulletinTitle';
+elV('p',L('地下賭博場を探索し、バーで二人と話そう。ロビーで契約を結び、勝利の報酬は闇市場で。','Explore the casino and meet both guests at the bar. Sign a contract in the lobby and claim your reward at the black market.'),'',bulletin);
+elV('p',unlockedV2()?L('自由対戦と週替わり挑戦が解放済みです。','Free Duel and Weekly are unlocked.'):L('勝ち抜き戦クリアで、二人との自由対戦と週間ランキングに挑戦できます。','Clear Story for Free Duel and the weekly leaderboard.'),'',bulletin);
+buttonV(L('地下賭博場を探索','Explore B2F'),()=>{closeBulletin();visitV(0)},bulletin,'enterV');
+buttonV(L('タイトルへ','Title'),closeBulletin,bulletin);
+bulletin.oncancel=()=>storage.put(bulletinKey,'seen');
+bulletin.onclick=null;
+$('newsV').onclick=openBulletin;$('newsV').textContent=L('更新情報　2.1','What’s new · 2.1');
+function showNewsOnce(){
+ if(!storage.get(bulletinKey)&&!$('privacy').open&&!$('mainMenu').hidden)openBulletin()
+}
+$('privacy').addEventListener('close',showNewsOnce);
+$('privacyState').before(Object.assign(document.createElement('p'),{textContent:L('許可時は探索した場所、対戦相手、週間挑戦の開始と結果も集計します。表示名と対戦手順は解析に送りません。','If enabled, analytics also counts visited rooms, rivals and weekly runs. Names and move histories are excluded.')}));
+function signatureFx(s){
+ const aura=$('signature');clearTimeout(signatureFx.cleanup);signatureFx.cleanup=setTimeout(()=>aura.className='',1900);
+ aura.className='';void aura.offsetWidth;aura.className=s===4?'thread':'halo';
+ play(s===4?'heartbeat21':'bell21',.85,0,.12)
+}
+
+if(previewV2){
+ const review=elV('div','','',$('mixBox'));review.id='reviewV';
+ elV('h3',L('新キャラの声を試聴','Voice preview'),'',review);
+ const select=elV('select','','',review);select.id='reviewList';
+ select.setAttribute('aria-label',L('収録台詞','Recorded lines'));
+ for(const key of Object.keys(guestCues)){
+  const [i,n]=key.split('-').map(Number);
+  elV('option',foes[i][1]+'  /  '+quoteV2(i,n),'',select).value=key;
+ }
+ buttonV(L('再生','Play'),()=>{
+  if(!$('sound').checked||!Number($('voiceVol').value)){
+   $('reviewText').textContent=L('サウンドを有効にし、声の音量を上げてください。','Enable sound and raise voice volume.');return
+  }
+  unlock();const [i,n]=select.value.split('-').map(Number);
+  guestSay(i,n,'review')
+ },review).id='reviewPlay';
+ buttonV(L('停止','Stop'),stopGuest,review).id='reviewStop';
+ elV('p','','',review).id='reviewText';
+ select.onchange=stopGuest;
+ $('mixBox').addEventListener('close',()=>{if(guestLine?.mode==='review')stopGuest()});
+}
+
 menu();
 if(!['yes','no'].includes(savedAnalytics)){
  const privacy=$('privacy');
@@ -1017,5 +1695,5 @@ if(!['yes','no'].includes(savedAnalytics)){
   if(!opted&&storage.get('analytics')!=='no')storage.put('analytics','no');
  },{once:true});
  privacy.showModal();
-}
+}else showNewsOnce();
 </script></html>
