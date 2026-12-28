@@ -312,7 +312,7 @@ function specialFX(k){
  if(k==='breath'){specialNoise407(1.5,.06,460);specialNoise407(1.2,.05,340,0,1.65)}
 }
 let specialOpen=false;
-function specialStart(i){specialId=i;specialPage=0;specialSeconds=0;specialOpen=false;unlocked=true;unlockSound();score.currentTime=0;app.classList.add('special407');specialDraw()}
+function specialStart(i){roomMix407(false);specialId=i;specialPage=0;specialSeconds=0;specialOpen=false;unlocked=true;unlockSound();score.currentTime=0;app.classList.add('special407');specialDraw()}
 function specialChoice(open){specialOpen=open;specialNext()}
 function specialNext(){if(specialId<0||specialPage>=specialScenes[specialId].length-1)return;specialPage++;specialDraw()}
 const specialKo407=[["현관 / 18:04","마지막 초인종이 울렸다.\n이번엔 아무 목소리도 들리지 않는다.","나","아무도 없다.\n……문 너머에 문이 하나 더 있다.","문에 걸린 팻말","407호 귀가 관리 센터\n지금은 담당자가 자리를 비웠습니다.","휴게실","전기톱을 무릎에 얹고 대본을 읽는 남자.\n머리를 말리는 여자. 전화선을 푸는 남자.","전화기 남자","“아, 죄송합니다. 지금은 쉬는 시간이라……”","조종실","안쪽 자리에 딱 한 녀석만 일하고 있었다.","나","“……너였어?”","담당자","“야옹.”","조종실","말랑한 발바닥이 빨간 버튼에 닿았다.\n【 처음부터 】","나","나는 모든 걸 이해했다.","나","이해해 봤자\n내가 할 수 있는 일은 없었다.","나","상대가 고양이였으니까.","END 11","담당자 부재중"],["확인 완료 / 17:34","가족은 모두 돌아왔다.\n마지막 세 사람을 돌려보내자 방에 불이 꺼졌다.","방문자","“……안녕하세요.”","방문자","“어제도 찾아뵀는데요.”","방문자","“잠깐만 이야기 좀 나눌 수 있을까요?”","현관","","방문자","“문은 안 여셔도 됩니다.”\n“그 자리에서 들어 주세요.”","나","흰 테이프가 붙은 검은 수첩.\n남자는 조용히 수첩을 덮었다.","방문자","“마지막으로 누가 돌아왔는지\n기억하십니까?”","나","방금 그 사람은 누구지?\n어디서 본 적이 있던가…?\n우리 집엔 무슨 일로 온 걸까?","나","어제도 왔다고 했다.\n그런데 난 기억이 없다.\n……마지막으로 돌아온 게 누구였더라.","CASE FILE / 407","기록은 아직 끝나지 않았다.","END 12","임의동행"]]
@@ -542,6 +542,78 @@ function phoneCheck407(){
  if(!fx407('ring',0,pos,1.17)){tone(815,0,.32,.045);tone(970,.32,.4,.04)}
 }
 
+// Independent of BGM. The room continues between visitors, never across endings.
+let night407=null,loadingNight407=false,inRoom407=false,bed407=null
+function loop407(bank,offset,seconds){
+ const rate=bank.sampleRate,n=Math.round(seconds*rate),fade=Math.round(.8*rate)
+ const out=ac.createBuffer(1,n-fade,rate),y=out.getChannelData(0)
+ const x=bank.getChannelData(0).subarray(Math.round(offset*rate))
+ y.set(x.subarray(fade,n))
+ for(let i=0;i<fade;i++){
+  const a=i*Math.PI/(2*fade)
+  y[n-2*fade+i]=x[n-fade+i]*Math.cos(a)+x[i]*Math.sin(a)
+ }
+ return out
+}
+async function loadNight407(){
+ if(!ac||night407||loadingNight407)return
+ loadingNight407=true
+ try{
+  const res=await fetch('cast/night407.mp3')
+  if(!res.ok)return
+  const bank=await ac.decodeAudioData(await res.arrayBuffer())
+  if(bank.duration<27.9)return
+  night407={bank,rain:loop407(bank,0,12),fan:loop407(bank,12.1,8)}
+  roomMix407()
+ }catch{}finally{loadingNight407=false}
+}
+function nightSound407(buf,pos,vol,delay=0,offset=0,len=0,speed=1){
+ const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+delay
+ s.buffer=buf;s.playbackRate.value=speed;s.loop=!len
+ s.connect(g)
+ g.gain.value=vol
+ if(!len){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.85)}
+ route407(s,g,pos,t,len/speed)
+ if(len)s.start(t,offset,len)
+ else s.start(t)
+ return {s,g}
+}
+function roomMix407(wanted=inRoom407){
+ inRoom407=wanted
+ if(!wanted||!on||document.hidden||!night407){
+  if(!bed407)return
+  clearTimeout(bed407.timer)
+  for(const {s,g} of bed407.nodes){
+   const t=ac.currentTime
+   g.gain.cancelScheduledValues(t)
+   g.gain.setTargetAtTime(0,t,.025)
+   try{s.stop(on&&!document.hidden?t+.14:t)}catch{}
+  }
+  bed407=null
+  return
+ }
+ if(bed407)return
+ const bed=bed407={nodes:new Set(),timer:null}
+ bed.nodes.add(nightSound407(night407.rain,[-1.15,.15,-.65],.034))
+ bed.nodes.add(nightSound407(night407.fan,[1.2,.5,.55],.018))
+ function neighbor(){
+  if(bed!==bed407||document.hidden||!on)return
+  const node=nightSound407(night407.bank,[1.1,.3,1.6],.046,0,20.2,1.3,.92+Math.random()*.16)
+  bed.nodes.add(node)
+  node.s.addEventListener('ended',()=>bed.nodes.delete(node),{once:true})
+  bed.timer=setTimeout(neighbor,23000+Math.random()*17000)
+ }
+ bed.timer=setTimeout(neighbor,8500+Math.random()*5500)
+}
+function near407(k){
+ if(!night407||!on||document.hidden)return
+ const side=k%2?1:-1
+ if([6,8,10,15,17].includes(k))
+  activeClips.push(nightSound407(night407.bank,[side*.86,-.2,-.65,side*.26,0,.12],.088,1.65,25.2,2.7,.92).s)
+ if([6,7,9,11,15,16,18].includes(k))
+  activeClips.push(nightSound407(night407.bank,[side*.58,0,.38,side*.17,0,.04],.104,2.75,21.6,3.5,.96).s)
+}
+
 function silence(){
  voiceToken++
  for(const src of activeClips){try{src.stop()}catch{}}
@@ -565,7 +637,7 @@ function say(name,delay=.68,fx){
  if(fx&&!(fx==='phone'&&fx407('ring',.12,undefined,1,.76))&&!(fx==='keys'&&fx407('keys',.15)))playClip(fx==='keys'?'tick':fx,t,voiceToken)
  playClip(name,t+delay,voiceToken)
 }
-function dawn(page=0){
+function dawn(page=0){roomMix407(false);
  const scenes=[
  [
   L("湯気の立つ味噌汁","Steam rising from miso soup","김이 오르는 미소된장국"),
@@ -617,7 +689,7 @@ function dawn(page=0){
 function unlockSound(){
  unlocked=true
  try{
- ac??=new AudioContext();preload407();cacheVoices()
+ ac??=new AudioContext();preload407();cacheVoices();loadNight407()
  if(on)ac.resume().catch(()=>{})
  if(!mixNode){
  const source=ac.createMediaElementSource(score)
@@ -628,6 +700,7 @@ function unlockSound(){
  syncMusic()
 }
 function syncMusic(){
+ roomMix407()
  $('bgm').textContent='BGM '+(music&&on?'ON':'OFF')
  if(unlocked&&on&&music&&!document.hidden&&!(specialId===10&&specialPage>=3))score.play().catch(()=>{})
  else score.pause()
@@ -647,7 +720,7 @@ function init(){unlockSound();tone(170,0,.2)}
 function feed(n=0){stopSpecial407();lastPending=false;silence();scene.className='pic p'+n;scene.innerHTML='';app.className=n?'playing':''}
 let party=false
 function moreGames407(){return '<a class="pg407" href="https://possibility-games.github.io/okaeri-0407-gen/games/">Possibility Games · '+L('他のゲームで遊ぶ','More games',"다른 게임 하기")+'</a>'}
-function showGameTitle(){secretCat=0;catArmed=false;clockTaps=0;verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML=L('<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。<br><small>3D音響はイヤホン推奨</small></p><button class="start" onclick="guide(false)">','<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let your real family in.<br><small>3D audio · Headphones recommended</small></p><button class="start" onclick="guide(false)">',"<div class=\"home\"><nav class=\"lang407\" aria-label=\"Language / 言語 / 언어\"><button type=\"button\" lang=\"ja\" onclick=\"setLang(false)\">日本語</button><button type=\"button\" lang=\"en\" onclick=\"setLang(true)\">English</button><button type=\"button\" lang=\"ko\" onclick=\"setLang(2)\">한국어</button></nav><div class=\"tag\">ROOM 407</div><h1>어서 와<em>.</em></h1><p>진짜 가족에게만 문을 열어 줘.<br><small>3D 음향은 이어폰 권장</small></p><button class=\"start\" onclick=\"guide(false)\">")+key+L('通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　','Normal Mode</button><button class="start checkStart" onclick="verify=true;guide(false)">Family Check</button><button class="aux" onclick="records()">Endings ',"일반 모드</button><button class=\"start checkStart\" onclick=\"verify=true;guide(false)\">가족 확인 모드</button><button class=\"aux\" onclick=\"records()\">엔딩 기록 ")+seen.size+' / 12</button>'+(seen.has(3)?'<button id="cat407" onclick="catSecret()" aria-label="'+L('猫','Cat',"고양이")+'">🐈</button>':'')+(seen.has(3)?L('<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>','<button class="aux red" onclick="end(9)">Wait for morning again</button>',"<button class=\"aux red\" onclick=\"end(9)\">다시 아침을 기다린다</button>"):'')+moreGames407()+L('<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>','<button class="statsLink" onclick="openStats()">Analytics settings</button></div>',"<button class=\"statsLink\" onclick=\"openStats()\">이용 분석 설정</button></div>")}
+function showGameTitle(){roomMix407(false);secretCat=0;catArmed=false;clockTaps=0;verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML=L('<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。<br><small>3D音響はイヤホン推奨</small></p><button class="start" onclick="guide(false)">','<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let your real family in.<br><small>3D audio · Headphones recommended</small></p><button class="start" onclick="guide(false)">',"<div class=\"home\"><nav class=\"lang407\" aria-label=\"Language / 言語 / 언어\"><button type=\"button\" lang=\"ja\" onclick=\"setLang(false)\">日本語</button><button type=\"button\" lang=\"en\" onclick=\"setLang(true)\">English</button><button type=\"button\" lang=\"ko\" onclick=\"setLang(2)\">한국어</button></nav><div class=\"tag\">ROOM 407</div><h1>어서 와<em>.</em></h1><p>진짜 가족에게만 문을 열어 줘.<br><small>3D 음향은 이어폰 권장</small></p><button class=\"start\" onclick=\"guide(false)\">")+key+L('通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　','Normal Mode</button><button class="start checkStart" onclick="verify=true;guide(false)">Family Check</button><button class="aux" onclick="records()">Endings ',"일반 모드</button><button class=\"start checkStart\" onclick=\"verify=true;guide(false)\">가족 확인 모드</button><button class=\"aux\" onclick=\"records()\">엔딩 기록 ")+seen.size+' / 12</button>'+(seen.has(3)?'<button id="cat407" onclick="catSecret()" aria-label="'+L('猫','Cat',"고양이")+'">🐈</button>':'')+(seen.has(3)?L('<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>','<button class="aux red" onclick="end(9)">Wait for morning again</button>',"<button class=\"aux red\" onclick=\"end(9)\">다시 아침을 기다린다</button>"):'')+moreGames407()+L('<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>','<button class="statsLink" onclick="openStats()">Analytics settings</button></div>',"<button class=\"statsLink\" onclick=\"openStats()\">이용 분석 설정</button></div>")}
 function panel(tag,heading,body,btn){v.innerHTML='<section class="panel"><div class="tag">'+tag+'</div><h2>'+heading+'</h2>'+body+btn+'</section>'}
 const button=(label,fn)=>'<button onclick="'+fn.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+label+'</button>',back=()=>L('<button class="aux" onclick="showGameTitle()">タイトルへ</button>','<button class="aux" onclick="showGameTitle()">Title screen</button>',"<button class=\"aux\" onclick=\"showGameTitle()\">타이틀로</button>")
 let verify=false,plans=[],answers=[],asked=[],duration=15000
@@ -791,8 +864,9 @@ function invite(){
  q=shuffle([[4,6],[4,7],[4,8],[1,9],[3,10],[2,11]])
  next()
 }
-function next(){if(party&&index===q.length)return end(7);if(index===q.length)return last();now=q[index++];duration=verify?30000:15000;remaining=duration;seconds=index*(q.length===16?45:60);let [n,k]=now;setReply(n,k);feed(n);if(isCreature(k)){scene.className='pic monster m'+k;effect(k)}if(k===1)scene.classList.add('flip');if(k===2)scene.innerHTML='<i class="intruder"></i>';if(k===5){let [a,b,y]=eyes[n];scene.innerHTML=[a,b].map(x=>'<i class="eye" style="left:'+(x-1.5)+'%;top:'+(y-1)+'%"></i>').join('')}take=visitorVoice(n,k);say(take,.68,scares[k])
+function next(){roomMix407(true);if(party&&index===q.length)return end(7);if(index===q.length)return last();now=q[index++];duration=verify?30000:15000;remaining=duration;seconds=index*(q.length===16?45:60);let [n,k]=now;setReply(n,k);feed(n);if(isCreature(k)){scene.className='pic monster m'+k;effect(k)}if(k===1)scene.classList.add('flip');if(k===2)scene.innerHTML='<i class="intruder"></i>';if(k===5){let [a,b,y]=eyes[n];scene.innerHTML=[a,b].map(x=>'<i class="eye" style="left:'+(x-1.5)+'%;top:'+(y-1)+'%"></i>').join('')}take=visitorVoice(n,k);say(take,.68,scares[k])
  bell407()
+ if(isCreature(k))near407(k)
  if(k===9)fx407('knock',1.45)
  if(k===11||k===17)fx407('steps',1.28)
  render()}
@@ -967,7 +1041,7 @@ function outside(){
  v.innerHTML='<section class="ep">'+still(8)+L('<div class="copy"><div class="tag">CAM 01 / OUT</div><h2>鍵が、ない。</h2><p>ドアが背中で閉まった。<br>中から僕の声がする。<br>「誰か来たよ」</p>','<div class="copy"><div class="tag">CAM 01 / OUT</div><h2>My key is gone.</h2><p>The door shut behind me.<br>I heard my own voice inside.<br>“Someone’s here.”</p>',"<div class=\"copy\"><div class=\"tag\">CAM 01 / OUT</div><h2>열쇠가 없다.</h2><p>등 뒤에서 문이 닫혔다.<br>안에서 내 목소리가 들린다.<br>“누가 왔어.”</p>")+button(L('呼び鈴を押す','Ring the bell',"초인종 누르기"),'end(8)')+'</div></section>'
 }
 function finishLoop(){end(9,'',true)}
-function end(i,reason='',replay=false){
+function end(i,reason='',replay=false){roomMix407(false);
  catArmed=false;secretCat=0;clockTaps=0;
  if(!replay)finishStats(i)
  run=false;party=false;feed()
@@ -1001,7 +1075,7 @@ function end(i,reason='',replay=false){
 }
 function hint(i){panel('HINT / '+num(i),L('未発見の結末','Undiscovered ending',"미발견 엔딩"),'<p>'+hints[i]+'</p>',button(L('記録に戻る','Back to endings',"기록으로 돌아가기"),'records()')+back())}
 function invitation(){panel('407 / GUEST',L('差出人のない招待状','An unsigned invitation',"보낸 사람이 없는 초대장"),L('<p>今夜だけ、留守番の決まりを忘れて。<br>六人のお客様を、全員招き入れてください。<br>一人でも断れば、宴は終わり。</p>','<p>Just for tonight, forget the rules.<br>Welcome all six guests.<br>Turn even one away and the party ends.</p>',"<p>오늘 밤만은 집을 지키는 규칙을 잊으세요.<br>손님 여섯 명을 모두 맞아 주세요.<br>한 명이라도 거절하면 잔치는 끝납니다.</p>"),button(L('招待状を受け取る','Accept invitation',"초대장 받기"),'invite()')+back())}
-function records(){feed();run=false;v.innerHTML=L('<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>','<section class="panel library"><div class="libraryHead"><h2>Endings <small>',"<section class=\"panel library\"><div class=\"libraryHead\"><h2>엔딩 기록 <small>")+seen.size+' / 12</small></h2>'+back()+'</div><div class="entries">'+(seen.size?L('<button class="aux red" onclick="invitation()">封のされた招待状</button>','<button class="aux red" onclick="invitation()">Sealed invitation</button>',"<button class=\"aux red\" onclick=\"invitation()\">봉인된 초대장</button>"):'')+endings.map((x,i)=>'<div class="record407"><button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:L('？？？','???',"???"))+'<small>'+(seen.has(i)?L('再生','Replay',"다시 보기"):L('ヒント','Hint',"힌트"))+' 〉</small></button>'+share407(i,true)+'</div>').join('')+(seen.size?L('<button type="button" class="reset407" onclick="askReset407()">結末の記録をリセット</button>','<button type="button" class="reset407" onclick="askReset407()">Reset endings</button>',"<button type=\"button\" class=\"reset407\" onclick=\"askReset407()\">엔딩 기록 초기화</button>"):'')+'</div>'+moreGames407()+'</section>'}
+function records(){roomMix407(false);feed();run=false;v.innerHTML=L('<section class="panel library"><div class="libraryHead"><h2>結末の記録 <small>','<section class="panel library"><div class="libraryHead"><h2>Endings <small>',"<section class=\"panel library\"><div class=\"libraryHead\"><h2>엔딩 기록 <small>")+seen.size+' / 12</small></h2>'+back()+'</div><div class="entries">'+(seen.size?L('<button class="aux red" onclick="invitation()">封のされた招待状</button>','<button class="aux red" onclick="invitation()">Sealed invitation</button>',"<button class=\"aux red\" onclick=\"invitation()\">봉인된 초대장</button>"):'')+endings.map((x,i)=>'<div class="record407"><button class="archive" onclick="'+(seen.has(i)?'end('+i+',&quot;&quot;,true)':'hint('+i+')')+'"><b>'+num(i)+'</b>'+(seen.has(i)?x:L('？？？','???',"???"))+'<small>'+(seen.has(i)?L('再生','Replay',"다시 보기"):L('ヒント','Hint',"힌트"))+' 〉</small></button>'+share407(i,true)+'</div>').join('')+(seen.size?L('<button type="button" class="reset407" onclick="askReset407()">結末の記録をリセット</button>','<button type="button" class="reset407" onclick="askReset407()">Reset endings</button>',"<button type=\"button\" class=\"reset407\" onclick=\"askReset407()\">엔딩 기록 초기화</button>"):'')+'</div>'+moreGames407()+'</section>'}
 function askReset407(){
  if(!seen.size)return
  $('resetError').hidden=true
