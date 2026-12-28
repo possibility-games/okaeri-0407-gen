@@ -46,8 +46,8 @@ header,footer{position:absolute;left:4vw;right:4vw;display:flex;justify-content:
 #scene.loop~#view .home button:hover{background:#243235}
 #scene.loop~#view .home p{margin-bottom:4dvh}
 .mix{display:flex;align-items:center;background:#03090a80}
-#bgm{padding:12px 9px;font:12px monospace;letter-spacing:1px;border:0;border-left:1px solid #ffffff45;background:none;color:#fff}
-@media(max-width:480px){#audio,#bgm{font-size:10px;letter-spacing:0;padding:10px 7px;gap:5px}header{letter-spacing:1px}}
+#space407,#bgm{padding:12px 9px;font:12px monospace;letter-spacing:1px;border:0;border-left:1px solid #ffffff45;background:none;color:#fff}
+@media(max-width:480px){#audio,#bgm,#space407{font-size:10px;letter-spacing:0;padding:10px 7px;gap:5px}header{letter-spacing:1px}}
 .home:has(.checkStart){max-height:77dvh;overflow:auto;margin:0;padding:5px 0}.home:has(.checkStart) p{margin-bottom:5dvh}
 .checkStart{display:block;margin:12px auto 0;background:#213b39db;border-color:#a6d9c9}
 .checkNow{position:absolute;top:calc(12dvh + 50px);background:#17332ff2;border-color:#91d1bb;font:14px sans-serif;padding:12px 20px}
@@ -137,6 +137,9 @@ html[lang=ko] .thought{font-size:clamp(17px,4vw,24px);padding:0 6vw}
 html[lang=ko] .archive small{white-space:nowrap}
 @media(max-width:420px){html[lang=ko] .entries{padding:0 8px 10px}html[lang=ko] .record407 .archive{font-size:13px;gap:4px}html[lang=ko] .record407 .share407{padding:0 7px}}
 html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}.lang407 button,#stats407 .lang407 button{padding-inline:9px} .lang407{flex-wrap:wrap}
+#space407[aria-pressed=true]{color:#92efdb}
+@media(max-width:390px){header>div:first-child{font-size:0;letter-spacing:0}}
+@media(max-height:520px){#space407{padding:5px;font-size:10px}}
 </style><style>#clock.clockButton407{border:0;padding:7px 0;color:inherit;font:inherit;background:none;letter-spacing:inherit;min-height:44px}
 #cat407{font-size:16px;display:block;padding:6px 15px;margin:4px auto;border:0;background:transparent;min-height:36px}
 #app.special407 #scene,#app.special407 #back,#app.special407 .shade,#app.special407 #grain{visibility:hidden}
@@ -161,7 +164,7 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}.lang407 button,#s
 @media(max-width:650px){#view .specialScene407{max-height:78dvh;padding:8px}.specialCopy407{padding:8px 4px}.specialArt{width:100%}#specialStory407{font-size:16px;margin:10px auto 14px}.specialNav407 button{padding:9px 13px}.terminal407{font-size:12px;padding:10px}}
 @media(prefers-reduced-motion:reduce){.scan407{animation:none}}
 </style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
-<header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
+<header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="space407" onclick="toggle407()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
 <div id="view"></div><footer><button id="room" onclick="room()"><span class="jp407">407号室　玄関</span><span class="ko407">407호 현관</span><span class="en407">Room 407 · Entry</span></button><button id="clock" class="clockButton407" onclick="clockSecret()" aria-label="Time / 時刻 / 시각">23:47:00</button></footer></main>
 <dialog id="stats407" aria-labelledby="statsHeading"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav>
 <h2 id="statsHeading"><span class="jp407">アクセス解析の設定</span><span class="ko407">이용 분석 설정</span><span class="en407">Analytics settings</span></h2>
@@ -436,6 +439,67 @@ function cacheVoices(){
   voiceFiles[name]=fetch('cast/'+name+'.wav').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null)
  }
 }
+// Room 407: coordinates are metres, -Z faces the monitor.
+let spatial407=false
+const routes407=new Set()
+try{spatial407=localStorage.getItem('okaeri407Spatial')==='on'}catch{}
+function label407(){
+ const b=$('space407')
+ b.textContent='3D '+(spatial407?'ON':'OFF')
+ b.setAttribute('aria-pressed',String(spatial407))
+ b.title=L('立体音響・イヤホン推奨','Spatial audio · Headphones recommended','공간 음향 · 이어폰 권장')
+ b.setAttribute('aria-label',b.title)
+}
+function toggle407(){
+ spatial407=!spatial407
+ label407()
+ for(const update of routes407)update()
+ try{localStorage.setItem('okaeri407Spatial',spatial407?'on':'off')}catch{}
+ if(ac&&on)ac.resume().catch(()=>{})
+}
+function position407(name){
+ if(name==='phone')return [1.3,0,-2,.55,0,-.65]
+ if(name==='tick')return [-1.1,-.2,-2.1,-.55,-.1,-.5]
+ if(name==='message')return [.36,0,-.16]
+ if(name.startsWith('ghost'))return name==='ghost4'?[.8,0,-.6,.32,0,.08]:[-1.2,0,-1.7,-.32,0,.08]
+ return [0,-.08,-1]
+}
+function route407(source,output,xyz,start,duration){
+ if(!xyz||!ac.createPanner){output.connect(ac.destination);return}
+ let p,dry,wet
+ try{
+  p=ac.createPanner()
+  p.panningModel='HRTF'
+  p.rolloffFactor=.55
+  p.refDistance=1
+  if(!p.positionX)throw Error('position')
+  ;[p.positionX,p.positionY,p.positionZ].forEach((param,i)=>{
+   param.value=xyz[i]
+   if(xyz.length===6){
+    param.setValueAtTime(xyz[i],start)
+    param.linearRampToValueAtTime(xyz[i+3],start+duration*.88)
+   }
+  })
+  dry=ac.createGain();wet=ac.createGain()
+  dry.gain.value=spatial407?0:1
+  wet.gain.value=spatial407?1:0
+  output.connect(dry).connect(ac.destination)
+  output.connect(p).connect(wet).connect(ac.destination)
+ }catch{
+  dry?.disconnect();wet?.disconnect();output.connect(ac.destination)
+  return
+ }
+ function update(){
+  dry.gain.setTargetAtTime(spatial407?0:1,ac.currentTime,.012)
+  wet.gain.setTargetAtTime(spatial407?1:0,ac.currentTime,.012)
+ }
+ routes407.add(update)
+ source.addEventListener('ended',()=>{
+  routes407.delete(update)
+  setTimeout(()=>{output.disconnect();p.disconnect();dry.disconnect();wet.disconnect()},120)
+ },{once:true})
+}
+
 function silence(){
  voiceToken++
  for(const src of activeClips){try{src.stop()}catch{}}
@@ -446,9 +510,10 @@ async function playClip(name,when,token){
  if(!clip||token!==voiceToken||document.hidden||!on)return
  const src=ac.createBufferSource()
  src.buffer=clip
- src.connect(ac.destination)
+ const start=Math.max(ac.currentTime,when)
+ route407(src,src,position407(name),start,clip.duration)
  activeClips.push(src)
- src.start(Math.max(ac.currentTime,when))
+ src.start(start)
 }
 function say(name,delay=.68,fx){
  silence()
@@ -531,12 +596,16 @@ function toggleMusic(){
 }
 function mute(toggle=true){if(toggle)on=!on;if(!on){silence();if(catVoice)catVoice.pause()}$('audio').innerHTML=sound+' SOUND '+(on?'ON':'OFF');if(toggle&&on)unlockSound();else{if(ac&&!on)ac.suspend();syncMusic()}}
 mute(false)
-function tone(h,t=0,d=1,g=.08,type='sine'){if(!on||!ac)return;let o=ac.createOscillator(),a=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=h;a.gain.setValueAtTime(.0001,s);a.gain.exponentialRampToValueAtTime(g,s+.025);a.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(a).connect(ac.destination);o.start(s);o.stop(s+d)}
+function tone(h,t=0,d=1,g=.08,type='sine'){if(!on||!ac)return;let o=ac.createOscillator(),a=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=h;a.gain.setValueAtTime(.0001,s);a.gain.exponentialRampToValueAtTime(g,s+.025);a.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(a);
+ const bell=[660,524,740,587].includes(h)
+ const footsteps=h===138||h===74
+ const point=bell?[0,-.08,-1]:footsteps?[-.75,0,-Math.max(.5,2.7-t*2.8)]:null
+ route407(o,a,point,s,d);o.start(s);o.stop(s+d)}
 function init(){unlockSound();tone(170,0,.2)}
 function feed(n=0){stopSpecial407();lastPending=false;silence();scene.className='pic p'+n;scene.innerHTML='';app.className=n?'playing':''}
 let party=false
 function moreGames407(){return '<a class="pg407" href="https://possibility-games.github.io/okaeri-0407-gen/games/">Possibility Games · '+L('他のゲームで遊ぶ','More games',"다른 게임 하기")+'</a>'}
-function showGameTitle(){secretCat=0;catArmed=false;clockTaps=0;verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML=L('<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。</p><button class="start" onclick="guide(false)">','<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let your real family in.</p><button class="start" onclick="guide(false)">',"<div class=\"home\"><nav class=\"lang407\" aria-label=\"Language / 言語 / 언어\"><button type=\"button\" lang=\"ja\" onclick=\"setLang(false)\">日本語</button><button type=\"button\" lang=\"en\" onclick=\"setLang(true)\">English</button><button type=\"button\" lang=\"ko\" onclick=\"setLang(2)\">한국어</button></nav><div class=\"tag\">ROOM 407</div><h1>어서 와<em>.</em></h1><p>진짜 가족에게만 문을 열어 줘.</p><button class=\"start\" onclick=\"guide(false)\">")+key+L('通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　','Normal Mode</button><button class="start checkStart" onclick="verify=true;guide(false)">Family Check</button><button class="aux" onclick="records()">Endings ',"일반 모드</button><button class=\"start checkStart\" onclick=\"verify=true;guide(false)\">가족 확인 모드</button><button class=\"aux\" onclick=\"records()\">엔딩 기록 ")+seen.size+' / 12</button>'+(seen.has(3)?'<button id="cat407" onclick="catSecret()" aria-label="'+L('猫','Cat',"고양이")+'">🐈</button>':'')+(seen.has(3)?L('<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>','<button class="aux red" onclick="end(9)">Wait for morning again</button>',"<button class=\"aux red\" onclick=\"end(9)\">다시 아침을 기다린다</button>"):'')+moreGames407()+L('<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>','<button class="statsLink" onclick="openStats()">Analytics settings</button></div>',"<button class=\"statsLink\" onclick=\"openStats()\">이용 분석 설정</button></div>")}
+function showGameTitle(){secretCat=0;catArmed=false;clockTaps=0;verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML=L('<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。<br><small>3D音響はイヤホン推奨</small></p><button class="start" onclick="guide(false)">','<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let your real family in.<br><small>3D audio · Headphones recommended</small></p><button class="start" onclick="guide(false)">',"<div class=\"home\"><nav class=\"lang407\" aria-label=\"Language / 言語 / 언어\"><button type=\"button\" lang=\"ja\" onclick=\"setLang(false)\">日本語</button><button type=\"button\" lang=\"en\" onclick=\"setLang(true)\">English</button><button type=\"button\" lang=\"ko\" onclick=\"setLang(2)\">한국어</button></nav><div class=\"tag\">ROOM 407</div><h1>어서 와<em>.</em></h1><p>진짜 가족에게만 문을 열어 줘.<br><small>3D 음향은 이어폰 권장</small></p><button class=\"start\" onclick=\"guide(false)\">")+key+L('通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　','Normal Mode</button><button class="start checkStart" onclick="verify=true;guide(false)">Family Check</button><button class="aux" onclick="records()">Endings ',"일반 모드</button><button class=\"start checkStart\" onclick=\"verify=true;guide(false)\">가족 확인 모드</button><button class=\"aux\" onclick=\"records()\">엔딩 기록 ")+seen.size+' / 12</button>'+(seen.has(3)?'<button id="cat407" onclick="catSecret()" aria-label="'+L('猫','Cat',"고양이")+'">🐈</button>':'')+(seen.has(3)?L('<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>','<button class="aux red" onclick="end(9)">Wait for morning again</button>',"<button class=\"aux red\" onclick=\"end(9)\">다시 아침을 기다린다</button>"):'')+moreGames407()+L('<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>','<button class="statsLink" onclick="openStats()">Analytics settings</button></div>',"<button class=\"statsLink\" onclick=\"openStats()\">이용 분석 설정</button></div>")}
 function panel(tag,heading,body,btn){v.innerHTML='<section class="panel"><div class="tag">'+tag+'</div><h2>'+heading+'</h2>'+body+btn+'</section>'}
 const button=(label,fn)=>'<button onclick="'+fn.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+label+'</button>',back=()=>L('<button class="aux" onclick="showGameTitle()">タイトルへ</button>','<button class="aux" onclick="showGameTitle()">Title screen</button>',"<button class=\"aux\" onclick=\"showGameTitle()\">타이틀로</button>")
 let verify=false,plans=[],answers=[],asked=[],duration=15000
@@ -956,6 +1025,7 @@ function finishStats(i){
 }
 function setLang(english,save=true){
  en=english
+ label407()
  ;({names,extraLines,takes,places,details,prompts,monsters,thoughts,reasons,endings,hints,realNote,guestNote,describe}=packs[+en])
  document.documentElement.lang=L('ja','en',"ko")
  document.title=L('おかえりなさい。｜407号室のインターホン心理ホラー｜Possibility Games','Welcome Home. | Room 407 | Possibility Games',"어서 와. ｜ 407호 인터폰 심리 공포 게임 ｜ Possibility Games")
