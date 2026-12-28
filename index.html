@@ -440,9 +440,8 @@ function cacheVoices(){
  }
 }
 // Room 407: coordinates are metres, -Z faces the monitor.
-let spatial407=false
+let spatial407=true
 const routes407=new Set()
-try{spatial407=localStorage.getItem('okaeri407Spatial')==='on'}catch{}
 function label407(){
  const b=$('space407')
  b.textContent='3D '+(spatial407?'ON':'OFF')
@@ -454,7 +453,6 @@ function toggle407(){
  spatial407=!spatial407
  label407()
  for(const update of routes407)update()
- try{localStorage.setItem('okaeri407Spatial',spatial407?'on':'off')}catch{}
  if(ac&&on)ac.resume().catch(()=>{})
 }
 function position407(name){
