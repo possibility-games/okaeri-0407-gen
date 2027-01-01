@@ -166,6 +166,32 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}.lang407 button,#s
 .case407 h2{margin:8px 0 13px;font-size:27px;letter-spacing:.15em}.case407 p{font-size:11px;text-align:right;color:#799382;margin:9px 0 0}
 @media(max-width:650px){#view .specialScene407{max-height:78dvh;padding:8px}.specialCopy407{padding:8px 4px}.specialArt{width:100%}#specialStory407{font-size:16px;margin:10px auto 14px}.specialNav407 button{padding:9px 13px}.terminal407{font-size:12px;padding:10px}}
 @media(prefers-reduced-motion:reduce){.scan407{animation:none}}
+/* Fixed hallway exposure. Keep the face, door and any clues unobscured. */
+#scene.pic:not(.loop,.m11){
+ --tube407:59%;--beam407:21%;--wall407:17%;
+ --floor407:transparent;--rail407:rgba(179,221,232,.16)
+}
+#scene.pic:is(.m6,.m7,.m8,.m9,.m10){--tube407:55%;--beam407:16%}
+#scene.pic:is(.m8,.m9,.m17){--rail407:transparent}
+#scene.pic:is(.m15,.m16,.m17,.m18){--tube407:57%;--beam407:15%}
+#scene.pic.p0{--floor407:rgba(190,227,243,.145)}
+#scene.pic:not(.loop,.m11)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+ radial-gradient(ellipse 6% 35% at 55% 68%,var(--floor407),transparent 94%),
+ radial-gradient(ellipse 15% 16% at var(--tube407) 7%,rgba(220,245,255,.26),transparent 88%),
+ radial-gradient(ellipse 34% var(--beam407) at var(--tube407) 4%,rgba(136,202,223,.14),transparent),
+ radial-gradient(ellipse 17% 46% at 5% 54%,rgba(5,10,16,.21),transparent),
+ linear-gradient(101deg,transparent 8%,rgba(3,10,15,.17) var(--wall407),transparent 24%),
+ radial-gradient(ellipse 17% 30% at 94% 39%,rgba(111,158,187,.09),transparent),
+ radial-gradient(ellipse 26% 32% at 95% 80%,rgba(0,6,10,.23),transparent)
+}
+#scene.pic:not(.loop,.m11,.m8,.m9,.m17)::before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(20deg,transparent 56.9%,var(--rail407) 58.1%,transparent 58.8%);
+ mask-image:radial-gradient(ellipse 15% 12% at 91% 54%,black,transparent);
+ -webkit-mask-image:radial-gradient(ellipse 15% 12% at 91% 54%,black,transparent)
+}
 </style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
 <header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="space407" onclick="toggle407()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
 <div id="view"></div><footer><button id="room" onclick="room()"><span class="jp407">407号室　玄関</span><span class="ko407">407호 현관</span><span class="en407">Room 407 · Entry</span></button><button id="clock" class="clockButton407" onclick="clockSecret()" aria-label="Time / 時刻 / 시각">23:47:00</button></footer></main>
@@ -343,7 +369,26 @@ function specialDraw(){
 }
 
 const $=s=>document.getElementById(s),app=$('app'),scene=$('scene'),v=$('view'),ctx=$('grain').getContext('2d'),noise=ctx.createImageData(340,220)
-setInterval(()=>{let d=new Uint32Array(noise.data.buffer);for(let i=0;i<d.length;i++)d[i]=0xff000000|Math.random()*255*65793;ctx.putImageData(noise,0,0)},95)
+const reduce407=matchMedia('(prefers-reduced-motion: reduce)')
+const lightDevice407=navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4
+const grainPixels407=new Uint32Array(noise.data.buffer)
+const grainLut407=Uint32Array.from({length:256},(_,i)=>0xff000000|i*65793)
+let lastGrain407=-Infinity
+function grain407(){
+ if(document.hidden||specialId>=0)return
+ const now=performance.now()
+ if((reduce407.matches&&lastGrain407>=0)||now-lastGrain407<(lightDevice407?170:85))return
+ lastGrain407=now
+ for(let i=0;i<grainPixels407.length;i+=4){
+  const r=Math.random()*4294967296>>>0
+  grainPixels407[i]=grainLut407[r&255]
+  grainPixels407[i+1]=grainLut407[(r>>>8)&255]
+  grainPixels407[i+2]=grainLut407[(r>>>16)&255]
+  grainPixels407[i+3]=grainLut407[r>>>24]
+ }
+ ctx.putImageData(noise,0,0)
+}
+
 const icon=path=>'<svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>',key=icon('M7 8a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M12 13h10v4m-5-4v3'),sound=icon('M3 9h4l5-4v14l-5-4H3Z M15 8q4 4 0 8 M18 5q7 7 0 14')
 let ac,on=true,home=[],q=[],now,index,remaining,run=false,after,seen=new Set(),seconds=0
 try{seen=new Set(JSON.parse(localStorage.okaeri407||'[]'))}catch{}
@@ -436,10 +481,13 @@ function reaction(open){
  return clip
 }
 let voiceToken=0,activeClips=[],voiceFiles={}
+function voice407(name){
+ return voiceFiles[name]??=fetch('cast/'+name+'.wav').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>{delete voiceFiles[name];return null})
+}
 function cacheVoices(){
  if(!ac||voiceFiles.mom0)return
- for(const name of [...Object.keys(takes),'message','tick','phone']){
-  voiceFiles[name]=fetch('cast/'+name+'.wav').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null)
+ for(const name of [...Object.keys(takes),'tick','phone']){
+  voice407(name)
  }
 }
 // Room 407: coordinates are metres, -Z faces the monitor.
@@ -623,7 +671,7 @@ function silence(){
  activeClips=[]
 }
 async function playClip(name,when,token){
- const clip=await voiceFiles[name]
+ const clip=await voice407(name)
  if(!clip||token!==voiceToken||document.hidden||!on)return
  const src=ac.createBufferSource()
  src.buffer=clip
@@ -683,6 +731,7 @@ function dawn(page=0){roomMix407(false);
  const photo='<div role="img" aria-label="'+alt+'" class="still'+(page===4?' voicemail':page===5?' recording':'')+'" style="--col:'+page%3*50+'%;--row:'+Math.floor(page/3)*50+'%"></div>'
  silence()
  if(page===0){unlockSound();tone(294,0,3,.032);tone(440,.6,3,.02)}
+ if(page===3&&on&&ac)voice407('message')
  if(page===4)say('message',.12)
  const nav=(page===4?button(L('もう一度聞く','Listen again',"다시 듣기"),'dawn(4)')+' ':'')+(page<scenes.length-1?button(page===3?L('留守電を再生する','Play voicemail',"음성 메시지 듣기"):L('次へ','Next',"다음"),'dawn('+(page+1)+')'):button(L('もう一度','Play again',"다시 하기"),'guide(false)'))
  v.innerHTML='<section class="ep sunrise">'+photo+L('<div class="copy"><div class="tag">END 04　/　','<div class="copy"><div class="tag">END 04 / ',"<div class=\"copy\"><div class=\"tag\">END 04 / ")+(page+1)+' OF '+scenes.length+L('</div><h2>おかえりなさい。</h2><p id="story"></p>','</div><h2>Welcome Home.</h2><p id="story"></p>',"</div><h2>어서 와.</h2><p id=\"story\"></p>")+(page===scenes.length-1?share407(3):'')+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+L(')">前へ</button>',')">Back</button>',")\">이전</button>"):'')+L('<button class="aux" onclick="records()">結末の記録</button>','<button class="aux" onclick="records()">Endings</button>',"<button class=\"aux\" onclick=\"records()\">엔딩 기록</button>")+back()+moreGames407()+'</div></section>'
@@ -723,34 +772,106 @@ function init(){unlockSound();tone(170,0,.2)}
 // Silent, single-pass inserts. The original sprite remains behind the video.
 const clips407={6:'ghost',15:'spiral',17:'keys'}
 let motion407=null
-function clearMotion407(){
- const video=motion407
+const motionAllowed407=()=>!reduce407.matches&&!navigator.connection?.saveData
+let warm407=null
+function release407(video){
  if(!video)return
- motion407=null
- video.onplaying=video.onerror=null
+ stopLinked407(video)
+ video.onplaying=video.onerror=video.onwaiting=video.onpause=null
  video.pause()
  video.remove()
  video.removeAttribute('src')
  video.load()
 }
+function video407(k){
+ const video=document.createElement('video')
+ video.className='motion407'
+ video.muted=video.defaultMuted=video.playsInline=true
+ video.setAttribute('aria-hidden','true')
+ video.disablePictureInPicture=true
+ video.dataset.kind=k
+ video.src='motion407/'+clips407[k]+'.mp4'
+ return video
+}
+function prime407(){
+ const k=q[index]?.[1]
+ if(!clips407[k]||warm407||document.hidden||!motionAllowed407()||
+    navigator.connection?.effectiveType?.includes('2g')||navigator.deviceMemory<=2)return
+ warm407=video407(k)
+ warm407.preload='auto'
+}
+function clearMotion407(keep=0){
+ release407(motion407)
+ motion407=null
+ if(warm407&&+warm407.dataset.kind!==keep){
+  release407(warm407);warm407=null
+ }
+}
+// Events reference the actual MP4 timeline, in seconds. Never use the game clock.
+// [time, sample, path in metres, speed, gain]
+const motionCues407={
+ 6:[[1.71,'fabric',[-.56,-.25,-.85,.09,.08,-.42],.94,.078],
+    [2.32,'air',[-.52,.02,-.62,.22,.14,-.15],.96,.089]],
+ 15:[[1.23,'air',[.38,.05,-.84,-.21,-.03,-.35],.91,.081],
+     [2.26,'fabric',[-.32,-.1,-.53,.33,.03,-.22],1.03,.064]],
+ 17:[[1.49,'keys',[-.19,-.23,-1,.44,-.13,-.7],1,.88],
+     [1.7,'fabric',[.42,-.23,-1,-.27,-.16,-.63],.97,.065],
+     [3.03,'keys',[-.04,-.18,-.76,-.45,-.24,-1],.89,.59]]
+}
+function stopLinked407(video){
+ if(!video)return
+ video.syncing=false
+ for(const src of video.linked||[])try{src.stop()}catch{}
+ video.linked?.clear()
+}
+function follow407(){
+ const video=motion407
+ if(!run||!video?.syncing||video.paused||video.ended||document.hidden||!ac||!on)return
+ const t=video.currentTime
+ for(const cue of motionCues407[video.dataset.kind]){
+  const [at,sample,pos,speed,volume]=cue
+  const dt=at-t
+  if(dt>.11||dt<-.18||video.fired.has(at))continue
+  let src
+  if(sample==='keys'){
+   if(!fx407('keys',Math.max(0,dt),pos,speed,volume))continue
+   src=activeClips[activeClips.length-1]
+  }else{
+   if(!night407)continue
+   const fabric=sample==='fabric'
+   src=nightSound407(night407.bank,pos,volume,Math.max(0,dt),fabric?25.2:21.6,fabric?2.7:3.5,speed).s
+   activeClips.push(src)
+  }
+  video.linked.add(src)
+  video.fired.add(at)
+ }
+}
+function fallback407(video,k){
+ if(video!==motion407)return
+ const restore=run&&!video.fired.size&&video.currentTime<1.2
+ clearMotion407()
+ if(!restore)return
+ near407(k)
+ if(k===17)fx407('keys',.15)
+}
 function playMotion407(k){
- if(!clips407[k]||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)return
+ if(!clips407[k]||!motionAllowed407())return
+ if(warm407?.error){release407(warm407);warm407=null}
  if(!motion407){
-  const video=document.createElement('video')
+  const video=warm407&&+warm407.dataset.kind===k?warm407:video407(k)
+  if(video===warm407)warm407=null
   motion407=video
-  video.className='motion407'
-  video.muted=video.defaultMuted=video.playsInline=true
-  video.setAttribute('aria-hidden','true')
-  video.disablePictureInPicture=true
-  video.onplaying=()=>video.classList.add('ready')
-  video.onerror=()=>{if(video===motion407)clearMotion407()}
-  video.src='motion407/'+clips407[k]+'.mp4'
+  video.fired=new Set()
+  video.linked=new Set()
+  video.onplaying=()=>{video.classList.add('ready');video.syncing=true;follow407()}
+  video.onwaiting=video.onpause=()=>stopLinked407(video)
+  video.onerror=()=>fallback407(video,k)
   scene.append(video)
  }
  const clip=motion407
- if(!clip.ended)clip.play().catch(()=>{if(clip===motion407&&run&&clip.paused)clearMotion407()})
+ if(!clip.ended)clip.play().catch(()=>{if(run&&clip.paused)fallback407(clip,k)})
 }
-function feed(n=0){clearMotion407();stopSpecial407();lastPending=false;silence();scene.className='pic p'+n;scene.innerHTML='';app.className=n?'playing':''}
+function feed(n=0){clearMotion407(n?now?.[1]:0);stopSpecial407();lastPending=false;silence();scene.className='pic p'+n;scene.innerHTML='';app.className=n?'playing':''}
 let party=false
 function moreGames407(){return '<a class="pg407" href="https://possibility-games.github.io/okaeri-0407-gen/games/">Possibility Games · '+L('他のゲームで遊ぶ','More games',"다른 게임 하기")+'</a>'}
 function showGameTitle(){roomMix407(false);secretCat=0;catArmed=false;clockTaps=0;verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML=L('<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。<br><small>3D音響はイヤホン推奨</small></p><button class="start" onclick="guide(false)">','<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let your real family in.<br><small>3D audio · Headphones recommended</small></p><button class="start" onclick="guide(false)">',"<div class=\"home\"><nav class=\"lang407\" aria-label=\"Language / 言語 / 언어\"><button type=\"button\" lang=\"ja\" onclick=\"setLang(false)\">日本語</button><button type=\"button\" lang=\"en\" onclick=\"setLang(true)\">English</button><button type=\"button\" lang=\"ko\" onclick=\"setLang(2)\">한국어</button></nav><div class=\"tag\">ROOM 407</div><h1>어서 와<em>.</em></h1><p>진짜 가족에게만 문을 열어 줘.<br><small>3D 음향은 이어폰 권장</small></p><button class=\"start\" onclick=\"guide(false)\">")+key+L('通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　','Normal Mode</button><button class="start checkStart" onclick="verify=true;guide(false)">Family Check</button><button class="aux" onclick="records()">Endings ',"일반 모드</button><button class=\"start checkStart\" onclick=\"verify=true;guide(false)\">가족 확인 모드</button><button class=\"aux\" onclick=\"records()\">엔딩 기록 ")+seen.size+' / 12</button>'+(seen.has(3)?'<button id="cat407" onclick="catSecret()" aria-label="'+L('猫','Cat',"고양이")+'">🐈</button>':'')+(seen.has(3)?L('<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>','<button class="aux red" onclick="end(9)">Wait for morning again</button>',"<button class=\"aux red\" onclick=\"end(9)\">다시 아침을 기다린다</button>"):'')+moreGames407()+L('<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>','<button class="statsLink" onclick="openStats()">Analytics settings</button></div>',"<button class=\"statsLink\" onclick=\"openStats()\">이용 분석 설정</button></div>")}
@@ -898,22 +1019,23 @@ function invite(){
  q=shuffle([[4,6],[4,7],[4,8],[1,9],[3,10],[2,11]])
  next()
 }
-function next(){roomMix407(true);if(party&&index===q.length)return end(7);if(index===q.length)return last();now=q[index++];duration=verify?30000:15000;remaining=duration;seconds=index*(q.length===16?45:60);let [n,k]=now;setReply(n,k);feed(n);if(isCreature(k)){scene.className='pic monster m'+k;effect(k)}if(k===1)scene.classList.add('flip');if(k===2)scene.innerHTML='<i class="intruder"></i>';if(k===5){let [a,b,y]=eyes[n];scene.innerHTML=[a,b].map(x=>'<i class="eye" style="left:'+(x-1.5)+'%;top:'+(y-1)+'%"></i>').join('')}take=visitorVoice(n,k);say(take,.68,scares[k])
+function next(){roomMix407(true);if(party&&index===q.length)return end(7);if(index===q.length)return last();now=q[index++];duration=verify?30000:15000;remaining=duration;seconds=index*(q.length===16?45:60);let [n,k]=now;setReply(n,k);feed(n);if(isCreature(k)){scene.className='pic monster m'+k;effect(k)}if(k===1)scene.classList.add('flip');if(k===2)scene.innerHTML='<i class="intruder"></i>';if(k===5){let [a,b,y]=eyes[n];scene.innerHTML=[a,b].map(x=>'<i class="eye" style="left:'+(x-1.5)+'%;top:'+(y-1)+'%"></i>').join('')}take=visitorVoice(n,k);const linked=clips407[k]&&motionAllowed407();say(take,.68,k===17&&linked?undefined:scares[k])
  bell407()
- if(isCreature(k))near407(k)
+ if(isCreature(k)&&!linked)near407(k)
  if(k===9)fx407('knock',1.45)
  if(k===11||k===17)fx407('steps',1.28)
  render()}
 function render(){let [n,k]=now;v.innerHTML=L('<button id="roster" onclick="guide(true)">家族のメモ　','<button id="roster" onclick="guide(true)">Family notes · ',"<button id=\"roster\" onclick=\"guide(true)\">가족 메모 ")+[1,2,3].map(x=>home.includes(x)?'<span>'+names[x]+' ✓</span>':names[x]).join(' ')+L(' 〉</button><div class="controls"><p>「',' 〉</button><div class="controls"><p>“'," 〉</button><div class=\"controls\"><p>“")+line(n,k)+L('」</p>','”</p>',"”</p>")+button(L('見送る','Turn away',"돌려보내기"),'decide(false)')+'<button class="open" onclick="decide(true)">'+key+L(' 解錠</button><div id="bar"><div id="fill"></div></div></div>',' Unlock</button><div id="bar"><div id="fill"></div></div></div>'," 잠금 해제</button><div id=\"bar\"><div id=\"fill\"></div></div></div>");if(party)$('roster').textContent=L('招待状　','Invitation · ',"초대장 ")+(index-1)+' / 6'
 else if(k===9)$('roster').insertAdjacentHTML('afterend',L('<button class="mother" onclick="end(6)">お母さん、助けて</button>','<button class="mother" onclick="end(6)">Mom, help me</button>',"<button class=\"mother\" onclick=\"end(6)\">엄마, 도와줘</button>"))
 if(verify&&n<=3&&!(k>=6&&k<=11))$('roster').insertAdjacentHTML('afterend',L('<button class="checkNow" onclick="inspectVisitor()">照合する　','<button class="checkNow" onclick="inspectVisitor()">Verify · ',"<button class=\"checkNow\" onclick=\"inspectVisitor()\">확인하기 ")+asked.filter(Boolean).length+' / 3</button>')
-run=true;playMotion407(k);tick(0)}
+run=true;playMotion407(k);prime407();tick(0)}
 function tick(dt){if(!run)return;remaining-=dt;$('fill').style.transform='scaleX('+Math.max(0,remaining/duration)+')';if(remaining<=0)decide(false)}
-setInterval(()=>{if(!document.hidden){tick(100);if(run)seconds+=.1;$('clock').textContent=lastPending&&verify&&clockTaps>=4?'17:34:00':new Date((85620+seconds)*1000).toISOString().slice(11,19);if(specialId===11){specialTick++;drawMonitorNoise407();if(specialTick%10===0)specialSeconds++;const c=$('specialClock407');if(c)c.textContent='17:34:'+String(specialSeconds%60).padStart(2,'0')}}},100)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)silence();if(document.hidden&&run)guide(true);syncMusic()})
+setInterval(()=>{if(!document.hidden){tick(100);grain407();if(run){seconds+=.1;follow407()}const clockText=lastPending&&verify&&clockTaps>=4?'17:34:00':new Date((85620+seconds)*1000).toISOString().slice(11,19);if($('clock').textContent!==clockText)$('clock').textContent=clockText;if(specialId===11){specialTick++;drawMonitorNoise407();if(specialTick%10===0)specialSeconds++;const c=$('specialClock407');if(c)c.textContent='17:34:'+String(specialSeconds%60).padStart(2,'0')}}},100)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();release407(warm407);warm407=null}if(document.hidden&&run)guide(true);syncMusic()})
 
 function decide(open){
  if(!run)return
+ motion407?.pause()
  silence();run=false
  const [n,k]=now
  if(party){
