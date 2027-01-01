@@ -192,6 +192,26 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}.lang407 button,#s
  mask-image:radial-gradient(ellipse 15% 12% at 91% 54%,black,transparent);
  -webkit-mask-image:radial-gradient(ellipse 15% 12% at 91% 54%,black,transparent)
 }
+/* Post-credits links */
+.pgHub407,.pgShelf407 a{font-family:system-ui,sans-serif;text-decoration:none;letter-spacing:0;pointer-events:auto}
+.pgHub407{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;max-width:400px;margin:14px auto 0;padding:11px 16px;background:#c7e6df;color:#081916;border-radius:4px;box-shadow:0 0 17px #89d8c11c}
+.pgHub407 strong{font-size:clamp(16px,4.4vw,19px);line-height:1.2}
+.pgHub407 span{font-size:12px;font-weight:650;text-align:right}
+.pgHub407:hover,.pgHub407:focus-visible{background:#f1fffb}
+.pgShelf407{grid-column:1/-1;flex:none;width:100%;padding:15px 16px 20px;border-top:1px solid #abc9c426;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}
+.pgShelf407 a{display:block;background:#0d1617;color:#f0f6f4;border:1px solid #283837;border-radius:4px;overflow:hidden}
+.pgShelf407 a:hover,.pgShelf407 a:focus-visible{border-color:#c7e6df;background:#162626}
+.pgShelf407 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pgShelf407 span{display:block;padding:10px;font-size:12px;line-height:1.5;color:#c1cfcb;overflow-wrap:anywhere}
+.pgShelf407 strong{display:block;color:#f3fafa;font-size:14px;margin-bottom:4px}
+#view .specialScene407:has(.pgShelf407)>*{flex-shrink:0}
+@media(max-width:650px){
+ .pgShelf407{grid-template-columns:1fr;padding:12px 9px 16px;gap:8px}
+ .pgShelf407 a{display:grid;grid-template-columns:38% 1fr;align-items:center}
+ .pgShelf407 span{padding:8px}
+ .pgShelf407 strong{font-size:13px;margin-bottom:2px}
+ .pgHub407{padding:12px}
+}
 </style><main id="app"><div id="back"></div><div class="pic" id="scene"></div><div class="shade"></div><canvas id="grain" width="340" height="220"></canvas><div class="frame"></div>
 <header><div><i class="dot"></i>REC &nbsp; CAM 01</div><div class="mix"><button id="audio" onclick="mute()"></button><button id="space407" onclick="toggle407()"></button><button id="bgm" onclick="toggleMusic()">BGM ON</button></div></header>
 <div id="view"></div><footer><button id="room" onclick="room()"><span class="jp407">407号室　玄関</span><span class="ko407">407호 현관</span><span class="en407">Room 407 · Entry</span></button><button id="clock" class="clockButton407" onclick="clockSecret()" aria-label="Time / 時刻 / 시각">23:47:00</button></footer></main>
@@ -362,7 +382,7 @@ function specialDraw(){
  if(k==='credits')more='<pre class="terminal407">'+L('POSSIBILITY GAMES / STAFF ROLL\n帰宅管理　猫\n怪異出演　休憩中の皆さん\n操作補助　僕（無給）\nTHANK YOU FOR PLAYING','POSSIBILITY GAMES / STAFF ROLL\nHomecoming operator: CAT\nCreature cast: Everyone on break\nAssistant: Me (unpaid)\nTHANK YOU FOR PLAYING',"POSSIBILITY GAMES / STAFF ROLL\n귀가 관리　고양이\n괴이 역　휴식 중인 여러분\n조작 보조　나 (무급)\nTHANK YOU FOR PLAYING")+'</pre>';
  if(k==='case')more='<div class="terminal407 case407">CONFIDENTIAL / CASE FILE<h2>FILE.0407</h2>'+L('担当捜査官：真壁<br>事件区分：████████<br>記録時刻：17:34<br>調査状況：継続中','Investigator: Makabe<br>Case category: ████████<br>Record time: 17:34<br>Status: Ongoing',"담당 수사관: 마카베<br>사건 분류: ████████<br>기록 시각: 17:34<br>수사 상황: 진행 중")+'<p>CONNECTION LOST_</p></div>';
  const nav=final?share407(id)+button(L('もう一度','Replay',"다시 보기"),'end('+id+',&quot;&quot;,true)'.replaceAll('&quot;','"'))+button(L('結末の記録','Endings',"엔딩 기록"),'records()'):id===11&&specialPage===3?button(L('解錠する','Unlock',"잠금 해제"),'specialChoice(true)')+' '+button(L('見送る','Turn away',"돌려보내기"),'specialChoice(false)'):button(id===10&&specialPage===0?L('解錠する','Unlock',"잠금 해제"):id===10&&specialPage===2?L('中に入る','Enter',"들어가기"):id===11&&specialPage===0?L('モニターを見る','View monitor',"모니터 보기"):L('次へ','Next',"다음"),'specialNext()');
- v.innerHTML='<section class="specialScene407">'+body+'<div class="specialCopy407"><div class="tag">'+L(ja,enTitle,koTitle)+(final?' / 12':'')+'</div><p id="specialStory407"></p>'+more+'<div class="specialNav407">'+nav+' '+back()+'</div></div></section>';
+ v.innerHTML='<section class="specialScene407">'+body+'<div class="specialCopy407"><div class="tag">'+L(ja,enTitle,koTitle)+(final?' / 12':'')+'</div><p id="specialStory407"></p>'+more+'<div class="specialNav407">'+nav+' '+back()+'</div>'+(final?gamesHub407():'')+'</div>'+(final?otherTitles407():'')+'</section>';
  $('specialStory407').textContent=L(jp,eng,koStory);
  if(monitor){$('specialClock407').textContent='17:34:'+String(specialSeconds%60).padStart(2,'0');drawMonitorNoise407()}
  specialFX(k);syncMusic();
@@ -734,7 +754,7 @@ function dawn(page=0){roomMix407(false);
  if(page===3&&on&&ac)voice407('message')
  if(page===4)say('message',.12)
  const nav=(page===4?button(L('もう一度聞く','Listen again',"다시 듣기"),'dawn(4)')+' ':'')+(page<scenes.length-1?button(page===3?L('留守電を再生する','Play voicemail',"음성 메시지 듣기"):L('次へ','Next',"다음"),'dawn('+(page+1)+')'):button(L('もう一度','Play again',"다시 하기"),'guide(false)'))
- v.innerHTML='<section class="ep sunrise">'+photo+L('<div class="copy"><div class="tag">END 04　/　','<div class="copy"><div class="tag">END 04 / ',"<div class=\"copy\"><div class=\"tag\">END 04 / ")+(page+1)+' OF '+scenes.length+L('</div><h2>おかえりなさい。</h2><p id="story"></p>','</div><h2>Welcome Home.</h2><p id="story"></p>',"</div><h2>어서 와.</h2><p id=\"story\"></p>")+(page===scenes.length-1?share407(3):'')+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+L(')">前へ</button>',')">Back</button>',")\">이전</button>"):'')+L('<button class="aux" onclick="records()">結末の記録</button>','<button class="aux" onclick="records()">Endings</button>',"<button class=\"aux\" onclick=\"records()\">엔딩 기록</button>")+back()+moreGames407()+'</div></section>'
+ v.innerHTML='<section class="ep sunrise">'+photo+L('<div class="copy"><div class="tag">END 04　/　','<div class="copy"><div class="tag">END 04 / ',"<div class=\"copy\"><div class=\"tag\">END 04 / ")+(page+1)+' OF '+scenes.length+L('</div><h2>おかえりなさい。</h2><p id="story"></p>','</div><h2>Welcome Home.</h2><p id="story"></p>',"</div><h2>어서 와.</h2><p id=\"story\"></p>")+(page===scenes.length-1?share407(3):'')+nav+'<br>'+(page?'<button class="aux" onclick="dawn('+(page-1)+L(')">前へ</button>',')">Back</button>',")\">이전</button>"):'')+L('<button class="aux" onclick="records()">結末の記録</button>','<button class="aux" onclick="records()">Endings</button>',"<button class=\"aux\" onclick=\"records()\">엔딩 기록</button>")+back()+(page===scenes.length-1?gamesHub407():'')+'</div>'+(page===scenes.length-1?otherTitles407():'')+'</section>'
  $('story').textContent=story
 }
 
@@ -873,6 +893,17 @@ function playMotion407(k){
 }
 function feed(n=0){clearMotion407(n?now?.[1]:0);stopSpecial407();lastPending=false;silence();scene.className='pic p'+n;scene.innerHTML='';app.className=n?'playing':''}
 let party=false
+function gamesHub407(){
+ return '<a class="pgHub407" href="./games/" target="_blank" rel="noopener"><strong>Possibility Games</strong><span>'+L('全作品を見る','All games','전체 게임 보기')+' ↗</span></a>'
+}
+function otherTitles407(){
+ const titles=[
+  ['./b2f/','games/b2f.webp',L('B2F -地下二階の招待状-','B2F · Invitation to B2','B2F · 지하 2층의 초대장'),L('黒箱を開けるか、相手に渡すか。','Open the black box or pass it on?','검은 상자를 열까, 상대에게 넘길까?')],
+  ['./quokka/','quokka/art/cover-wide.webp',L('はらぺこクオッカの大冒険','Hungry Quokka’s Adventure','배고픈 쿼카의 대모험'),L('カメラをかわして、ごはんを巣まで！','Dodge the cameras and bring food home!','카메라를 피해 먹이를 둥지로!')],
+  ['https://possibility-games.github.io/curse-jenga/','games/jenga.webp',L('呪いのジェンガ','Cursed Jenga','저주받은 젠가'),L('一本抜くたび、呪いが増える。','Every block you pull adds a curse.','블록을 뺄 때마다 저주가 늘어난다.')]
+ ]
+ return '<nav class="pgShelf407" aria-label="'+L('他の作品','More games','다른 게임')+'">'+titles.map(([href,img,title,desc])=>'<a href="'+href+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="'+img+'"><span><strong>'+title+'</strong>'+desc+'</span></a>').join('')+'</nav>'
+}
 function moreGames407(){return '<a class="pg407" href="https://possibility-games.github.io/okaeri-0407-gen/games/">Possibility Games · '+L('他のゲームで遊ぶ','More games',"다른 게임 하기")+'</a>'}
 function showGameTitle(){roomMix407(false);secretCat=0;catArmed=false;clockTaps=0;verify=false;score.pause();unlocked=false;party=false;run=false;feed();seconds=0;v.innerHTML=L('<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>おかえりなさい<em>。</em></h1><p>本物の家族だけ、家に入れて。<br><small>3D音響はイヤホン推奨</small></p><button class="start" onclick="guide(false)">','<div class="home"><nav class="lang407" aria-label="Language / 言語 / 언어"><button type="button" lang="ja" onclick="setLang(false)">日本語</button><button type="button" lang="en" onclick="setLang(true)">English</button><button type="button" lang="ko" onclick="setLang(2)">한국어</button></nav><div class="tag">ROOM 407</div><h1>Welcome Home<em>.</em></h1><p>Only let your real family in.<br><small>3D audio · Headphones recommended</small></p><button class="start" onclick="guide(false)">',"<div class=\"home\"><nav class=\"lang407\" aria-label=\"Language / 言語 / 언어\"><button type=\"button\" lang=\"ja\" onclick=\"setLang(false)\">日本語</button><button type=\"button\" lang=\"en\" onclick=\"setLang(true)\">English</button><button type=\"button\" lang=\"ko\" onclick=\"setLang(2)\">한국어</button></nav><div class=\"tag\">ROOM 407</div><h1>어서 와<em>.</em></h1><p>진짜 가족에게만 문을 열어 줘.<br><small>3D 음향은 이어폰 권장</small></p><button class=\"start\" onclick=\"guide(false)\">")+key+L('通常モード</button><button class="start checkStart" onclick="verify=true;guide(false)">家族照合モード</button><button class="aux" onclick="records()">結末の記録　','Normal Mode</button><button class="start checkStart" onclick="verify=true;guide(false)">Family Check</button><button class="aux" onclick="records()">Endings ',"일반 모드</button><button class=\"start checkStart\" onclick=\"verify=true;guide(false)\">가족 확인 모드</button><button class=\"aux\" onclick=\"records()\">엔딩 기록 ")+seen.size+' / 12</button>'+(seen.has(3)?'<button id="cat407" onclick="catSecret()" aria-label="'+L('猫','Cat',"고양이")+'">🐈</button>':'')+(seen.has(3)?L('<button class="aux red" onclick="end(9)">もう一度、朝を待つ</button>','<button class="aux red" onclick="end(9)">Wait for morning again</button>',"<button class=\"aux red\" onclick=\"end(9)\">다시 아침을 기다린다</button>"):'')+moreGames407()+L('<button class="statsLink" onclick="openStats()">アクセス解析の設定</button></div>','<button class="statsLink" onclick="openStats()">Analytics settings</button></div>',"<button class=\"statsLink\" onclick=\"openStats()\">이용 분석 설정</button></div>")}
 function panel(tag,heading,body,btn){v.innerHTML='<section class="panel"><div class="tag">'+tag+'</div><h2>'+heading+'</h2>'+body+btn+'</section>'}
@@ -1226,7 +1257,7 @@ function end(i,reason='',replay=false){roomMix407(false);
  L('タイトルに戻ったはずだった。\n画面の中の僕が、僕より先に笑った。\n\n「次はそっちが、帰ってくる番だよ」','I thought I was back at the title screen.\nThe me on the screen smiled before I did.\n\n“Next time, it’s your turn to come home.”',"타이틀로 돌아온 줄 알았다.\n화면 속 내가 나보다 먼저 웃었다.\n\n“다음엔 네가 돌아올 차례야.”")]
  const pitch=[66,440,110,392,294,86,330,262,660,98][i]
  tone(pitch,0,2);tone(i===8?524:pitch*(i===3||i===7?1.5:1.024),.38,2)
- v.innerHTML='<section class="ep">'+still(i)+'<div class="copy"><div class="tag">END '+num(i)+' / 12</div><h2>'+endings[i]+'</h2><p id="story"></p>'+share407(i)+button(L('もう一度','Play again',"다시 하기"),'guide(false)')+L('<br><button class="aux" onclick="records()">結末の記録</button>','<br><button class="aux" onclick="records()">Endings</button>',"<br><button class=\"aux\" onclick=\"records()\">엔딩 기록</button>")+back()+moreGames407()+'</div></section>'
+ v.innerHTML='<section class="ep">'+still(i)+'<div class="copy"><div class="tag">END '+num(i)+' / 12</div><h2>'+endings[i]+'</h2><p id="story"></p>'+share407(i)+button(L('もう一度','Play again',"다시 하기"),'guide(false)')+L('<br><button class="aux" onclick="records()">結末の記録</button>','<br><button class="aux" onclick="records()">Endings</button>',"<br><button class=\"aux\" onclick=\"records()\">엔딩 기록</button>")+back()+gamesHub407()+'</div>'+otherTitles407()+'</section>'
  $('story').textContent=words[i]
 }
 function hint(i){panel('HINT / '+num(i),L('未発見の結末','Undiscovered ending',"미발견 엔딩"),'<p>'+hints[i]+'</p>',button(L('記録に戻る','Back to endings',"기록으로 돌아가기"),'records()')+back())}
