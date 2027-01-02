@@ -120,27 +120,26 @@ dialog img[src*="cover-wide"]{aspect-ratio:16/9}
 #channels{padding:0 var(--pad) clamp(32px,5vw,90px)}
 #channels h2{margin-bottom:22px}
 .channelShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.6vw,36px)}
-.pgChannel{width:100%;min-width:0;display:flex;position:relative;isolation:isolate;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:flex-end;aspect-ratio:1.95;min-height:216px;container-type:inline-size;border-radius:14px;background:#310b0a;color:white;box-shadow:0 0 0 1px #ffffff20;transition:box-shadow .3s,transform .3s}
+.pgChannel{width:100%;min-width:0;display:flex;position:relative;isolation:isolate;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:flex-end;aspect-ratio:16/9;min-height:225px;container-type:inline-size;border-radius:14px;background:#310b0a;color:white;box-shadow:0 0 0 1px #ffffff20;transition:box-shadow .3s,transform .3s}
 .pgChannel.film{background:#062126}
 .pgChannel:before,.pgChannel:after{content:"";position:absolute;inset:0;z-index:-2}
-.pgChannel:before{background:url(pg-channels.webp) 50% top/cover no-repeat;background-size:auto 202%;transform:scale(1.012);transition:transform .65s ease}
-.pgChannel.film:before{background-position:50% bottom}
-.pgChannel:after{z-index:-1;background:linear-gradient(90deg,rgba(4,5,8,.62),transparent 80%),linear-gradient(0deg,rgba(1,3,6,.88),transparent 76%)}
+.pgChannel:before{background:url(yt-kasasagi.webp) center 44%/cover no-repeat;filter:url(#kasasagi-grade);transform:scale(1.005);transition:transform .65s ease}
+.pgChannel.film:before{background-image:url(yt-journey.webp);background-position:center 57%;filter:url(#journey-grade)}
+.pgChannel:after{z-index:-1;background:linear-gradient(0deg,#030509ed,rgba(3,5,9,.62) 20%,transparent 50%),linear-gradient(180deg,#040508a8,transparent 27%)}
 .pgChannel .ytTop{display:flex;align-items:center;gap:5px;position:absolute;top:9%;left:5.5%;font:700 clamp(14px,3.3cqw,25px)/1 Arial,sans-serif;letter-spacing:-.06em;text-shadow:0 2px 6px #0008}
 .pgChannel .ytTop svg{width:1.54em;height:1.1em;stroke:none}
-.ytCopy{margin:0 5.5% 5%;display:grid;justify-items:start;gap:clamp(9px,2.3cqw,24px);text-shadow:0 2px 12px #0008}
-.ytCopy small{font:700 clamp(10px,2.1cqw,18px)/1.2 Arial,sans-serif;letter-spacing:.18em}
+.ytCopy{margin:0 5.5% 5%;display:grid;justify-items:start;gap:clamp(7px,1.8cqw,24px);text-shadow:0 2px 12px #0008}
+.ytCopy small{position:absolute;top:8%;right:5.5%;text-shadow:0 1px 5px #000;line-height:1; padding:.32em .55em;border:1px solid #ffffff67;border-radius:4px;background:#08091066;font:700 clamp(10px,2.1cqw,18px)/1.2 Arial,sans-serif;letter-spacing:.18em}
 .ytCopy strong{display:flex;gap:.2em;align-items:center;font:800 clamp(23px,6.4cqw,80px)/1.1 Arial,sans-serif;letter-spacing:-.05em}
 .ytCopy strong b{font:900 1.35em/1 "Yu Mincho","Hiragino Mincho ProN",serif}
 .ytCopy strong i{font-size:.76em;letter-spacing:-.03em}
-.ytCopy .watch{display:flex;align-items:center;gap:9px;background:#fff;color:#080b0e;text-shadow:none;font-size:clamp(12px,2.35cqw,18px);font-weight:bold;border-radius:6px;min-height:38px;padding:.7em 1.15em;margin-top:1cqw;transition:background .24s}
+.ytCopy .watch{display:flex;align-items:center;gap:9px;background:#fff;color:#080b0e;text-shadow:none;font-size:clamp(12px,2.35cqw,18px);font-weight:bold;border-radius:6px;min-height:35px;padding:.65em 1.1em;transition:background .24s}
 .watch svg{fill:currentColor;stroke:none;width:1em;height:1em}
 .pgChannel:focus-visible{outline:3px solid var(--g);outline-offset:5px}
 .pgChannel:focus-visible .watch{background:var(--g)}
 @media(hover:hover){.pgChannel:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #ffffff60,0 12px 26px #0008}.pgChannel:hover:before{transform:scale(1.07)}.pgChannel:hover .watch{background:var(--g)}}
 
-@media(max-width:800px){.channelShelf{grid-template-columns:1fr}.pgChannel{min-height:0;aspect-ratio:1.8}.pgChannel:before{background-size:auto 202%}#channels h2{margin-bottom:18px}}
-@media(max-width:450px){.pgChannel{min-height:190px}.ytCopy{gap:10px;margin-bottom:6%}.pgChannel:before{background-position:55% top}.pgChannel.film:before{background-position:55% bottom}}
+@media(max-width:800px){.channelShelf{grid-template-columns:1fr}.pgChannel{min-height:210px;aspect-ratio:1.63}#channels h2{margin-bottom:18px}}
 @media(prefers-reduced-motion:reduce){.pgChannel,.pgChannel:before,.ytCopy .watch{transition:none!important;transform:none!important}}
 </style></head>
 <body id="top"><header><h1 style="margin:0" aria-label="Possibility Games"><a class="brand" href="#top"><svg viewBox="0 0 70 40"><path fill-rule="evenodd" d="M0 38 11 2H39L33 24H15L11 38ZM18 16H26L28 10H20ZM44 2H70L67 11H51L45 29H54L56 23H49L52 15H68L61 38H31Z"/></svg><span>POSSIBILITY<small>GAMES</small></span></a></h1><nav><a href="#top">ホーム</a><a href="#news">ニュース</a><a href="#games" onclick="filterBy(0)">ゲーム一覧</a><a href="#about">ABOUT</a></nav><div class="sound"><audio id="music" preload="none" loop playsinline src="kasasagi.m4a"></audio><button id="bgmSwitch" aria-pressed="false" aria-label="鵲-kasasagi- BGMの再生・一時停止"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="track">BGM OFF</span></button><button id="skip" aria-label="次の曲"><svg viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M19 4V20"/></svg></button></div><button id="fav" aria-label="お気に入り" onclick="filterBy(-1);location.hash='games';document.querySelector('#games').scrollIntoView()">お気に入り</button></header>
@@ -186,6 +185,26 @@ dialog img[src*="cover-wide"]{aspect-ratio:16/9}
 </section>
 <section id="games"><div class="row"><h2>GAMES <small>ゲーム一覧</small></h2><div class="filters"></div></div><div class="grid"></div></section>
 <section id="channels" aria-labelledby="channelHeading">
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0">
+<defs>
+  <filter id="kasasagi-grade" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="1.22"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".013 .135 .32 .49 .66 .795 .92 .98 1"/>
+      <feFuncG type="table" tableValues=".011 .106 .226 .36 .486 .604 .71 .82 .946"/>
+      <feFuncB type="table" tableValues=".024 .09 .184 .294 .401 .515 .632 .748 .867"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="journey-grade" color-interpolation-filters="sRGB">
+    <feColorMatrix values="1.56 -.53 -.03 0 0  .04 .99 -.03 0 0  -.41 .63 .78 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0 .023 .122 .325 .505 .677 .842 .966 1"/>
+      <feFuncG type="table" tableValues=".018 .147 .285 .423 .53 .64 .746 .854 .976"/>
+      <feFuncB type="table" tableValues=".026 .195 .358 .445 .514 .591 .675 .798 .93"/>
+    </feComponentTransfer>
+  </filter>
+</defs>
+</svg>
 <h2 id="channelHeading">YOUTUBE <small>公式チャンネル</small></h2>
 <div class="channelShelf">
 <a class="pgChannel" href="https://youtube.com/@kasasagi_band?si=VdJ-jDlKMy9PbfCh" target="_blank" rel="noopener noreferrer" aria-label="鵲-kasasagi- のYouTubeチャンネルを見る（新しいタブ）">
