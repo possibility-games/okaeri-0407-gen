@@ -116,6 +116,32 @@ dialog img[src*="cover-wide"]{aspect-ratio:16/9}
  .newsToggle{grid-column:1/-1;justify-content:space-between;padding:4px 5px 0 0}
  .newsBody .btn{width:100%}
 }
+/* YouTube channel features */
+#channels{padding:0 var(--pad) clamp(32px,5vw,90px)}
+#channels h2{margin-bottom:22px}
+.channelShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.6vw,36px)}
+.pgChannel{width:100%;min-width:0;display:flex;position:relative;isolation:isolate;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:flex-end;aspect-ratio:1.95;min-height:216px;container-type:inline-size;border-radius:14px;background:#310b0a;color:white;box-shadow:0 0 0 1px #ffffff20;transition:box-shadow .3s,transform .3s}
+.pgChannel.film{background:#062126}
+.pgChannel:before,.pgChannel:after{content:"";position:absolute;inset:0;z-index:-2}
+.pgChannel:before{background:url(pg-channels.webp) 50% top/cover no-repeat;background-size:auto 202%;transform:scale(1.012);transition:transform .65s ease}
+.pgChannel.film:before{background-position:50% bottom}
+.pgChannel:after{z-index:-1;background:linear-gradient(90deg,rgba(4,5,8,.62),transparent 80%),linear-gradient(0deg,rgba(1,3,6,.88),transparent 76%)}
+.pgChannel .ytTop{display:flex;align-items:center;gap:5px;position:absolute;top:9%;left:5.5%;font:700 clamp(14px,3.3cqw,25px)/1 Arial,sans-serif;letter-spacing:-.06em;text-shadow:0 2px 6px #0008}
+.pgChannel .ytTop svg{width:1.54em;height:1.1em;stroke:none}
+.ytCopy{margin:0 5.5% 5%;display:grid;justify-items:start;gap:clamp(9px,2.3cqw,24px);text-shadow:0 2px 12px #0008}
+.ytCopy small{font:700 clamp(10px,2.1cqw,18px)/1.2 Arial,sans-serif;letter-spacing:.18em}
+.ytCopy strong{display:flex;gap:.2em;align-items:center;font:800 clamp(23px,6.4cqw,80px)/1.1 Arial,sans-serif;letter-spacing:-.05em}
+.ytCopy strong b{font:900 1.35em/1 "Yu Mincho","Hiragino Mincho ProN",serif}
+.ytCopy strong i{font-size:.76em;letter-spacing:-.03em}
+.ytCopy .watch{display:flex;align-items:center;gap:9px;background:#fff;color:#080b0e;text-shadow:none;font-size:clamp(12px,2.35cqw,18px);font-weight:bold;border-radius:6px;min-height:38px;padding:.7em 1.15em;margin-top:1cqw;transition:background .24s}
+.watch svg{fill:currentColor;stroke:none;width:1em;height:1em}
+.pgChannel:focus-visible{outline:3px solid var(--g);outline-offset:5px}
+.pgChannel:focus-visible .watch{background:var(--g)}
+@media(hover:hover){.pgChannel:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #ffffff60,0 12px 26px #0008}.pgChannel:hover:before{transform:scale(1.07)}.pgChannel:hover .watch{background:var(--g)}}
+
+@media(max-width:800px){.channelShelf{grid-template-columns:1fr}.pgChannel{min-height:0;aspect-ratio:1.8}.pgChannel:before{background-size:auto 202%}#channels h2{margin-bottom:18px}}
+@media(max-width:450px){.pgChannel{min-height:190px}.ytCopy{gap:10px;margin-bottom:6%}.pgChannel:before{background-position:55% top}.pgChannel.film:before{background-position:55% bottom}}
+@media(prefers-reduced-motion:reduce){.pgChannel,.pgChannel:before,.ytCopy .watch{transition:none!important;transform:none!important}}
 </style></head>
 <body id="top"><header><h1 style="margin:0" aria-label="Possibility Games"><a class="brand" href="#top"><svg viewBox="0 0 70 40"><path fill-rule="evenodd" d="M0 38 11 2H39L33 24H15L11 38ZM18 16H26L28 10H20ZM44 2H70L67 11H51L45 29H54L56 23H49L52 15H68L61 38H31Z"/></svg><span>POSSIBILITY<small>GAMES</small></span></a></h1><nav><a href="#top">ホーム</a><a href="#news">ニュース</a><a href="#games" onclick="filterBy(0)">ゲーム一覧</a><a href="#about">ABOUT</a></nav><div class="sound"><audio id="music" preload="none" loop playsinline src="kasasagi.m4a"></audio><button id="bgmSwitch" aria-pressed="false" aria-label="鵲-kasasagi- BGMの再生・一時停止"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="track">BGM OFF</span></button><button id="skip" aria-label="次の曲"><svg viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M19 4V20"/></svg></button></div><button id="fav" aria-label="お気に入り" onclick="filterBy(-1);location.hash='games';document.querySelector('#games').scrollIntoView()">お気に入り</button></header>
 <main><div class="hero"><div class="art"></div><div id="feature" aria-live="polite"></div><div class="bars"><button onclick="show(0)" aria-label="はらぺこクオッカの大冒険"></button><button onclick="show(1)" aria-label="B2F -地下二階の招待状-"></button><button onclick="show(2)" aria-label="おかえりなさい。"></button><button onclick="show(3)" aria-label="呪いのジェンガ"></button></div><div class="pager"><button class="circle" aria-label="前の作品" onclick="show((current+titles.length-1)%titles.length)"></button><div class="number"></div><button class="circle" aria-label="次の作品" onclick="show((current+1)%titles.length)"></button></div></div>
@@ -159,6 +185,20 @@ dialog img[src*="cover-wide"]{aspect-ratio:16/9}
 </article>
 </section>
 <section id="games"><div class="row"><h2>GAMES <small>ゲーム一覧</small></h2><div class="filters"></div></div><div class="grid"></div></section>
+<section id="channels" aria-labelledby="channelHeading">
+<h2 id="channelHeading">YOUTUBE <small>公式チャンネル</small></h2>
+<div class="channelShelf">
+<a class="pgChannel" href="https://youtube.com/@kasasagi_band?si=VdJ-jDlKMy9PbfCh" target="_blank" rel="noopener noreferrer" aria-label="鵲-kasasagi- のYouTubeチャンネルを見る（新しいタブ）">
+<span class="ytTop" aria-hidden="true"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="6" fill="#ff0033"/><path fill="white" d="M11 5.5v9l8-4.5z"/></svg>YouTube</span>
+<span class="ytCopy"><small>MUSIC VIDEO</small><strong><b>鵲</b> <i>-kasasagi-</i></strong>
+<span class="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1v14l12-7Z"/></svg>チャンネルを見る</span></span>
+</a>
+<a class="pgChannel film" href="https://youtube.com/@gengenjourney?si=_bVxR4aTZJ6zrqxC" target="_blank" rel="noopener noreferrer" aria-label="GEN×gen journey のYouTubeチャンネルを見る（新しいタブ）">
+<span class="ytTop" aria-hidden="true"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="6" fill="#ff0033"/><path fill="white" d="M11 5.5v9l8-4.5z"/></svg>YouTube</span>
+<span class="ytCopy"><small>SHORT FILM</small><strong>GEN×gen journey</strong>
+<span class="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1v14l12-7Z"/></svg>チャンネルを見る</span></span>
+</a>
+</div></section>
 <section id="about"><h2>ABOUT <small>Possibility Games について</small></h2>
 <div class="artist">
 <img src="gen.webp" width="1536" height="1025" loading="lazy" alt="ピンクとブルーのネオン街でマイクを握るgen">
@@ -217,7 +257,7 @@ $('#skip').onclick=()=>{
  try{localStorage.pgMusic='on'}catch{}
  startMusic()
 }
-for(const event of ['click','auxclick'])document.addEventListener(event,e=>{if(e.target.closest('a.primary'))silence()},true)
+for(const event of ['click','auxclick'])document.addEventListener(event,e=>{if(e.target.closest('a.primary, a.pgChannel'))silence()},true)
 window.addEventListener('pagehide',silence)
 musicUI()
 try{if(localStorage.pgMusic!=='off')startMusic()}catch{}
